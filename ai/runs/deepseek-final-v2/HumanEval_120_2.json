@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/120",
+  "entry_point": "maximum",
+  "repeat": 2,
+  "fingerprint": "9ac302de54157a433cd9a52fa640fa30cfd31da61241a7af01d5459126d9f57b",
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Implement the Python task below and specify its behavior using a PEP 316 contract\nin the target function's docstring. Return exactly one fenced Python code block\ncontaining a standalone module with imports, type annotations, the function, and\nany helpers needed by the implementation or contract.\n\nUse `pre:` for input assumptions supported by the task, and `post:` for output\nrequirements. In postconditions, `__return__` denotes the return value. Contract\nexpressions must be executable Python expressions. Put each complete pre: or\npost: expression on ONE physical line. Use Python conditional expressions, not\nif/else statement blocks, inside contracts. Use multiple separate post: lines\nwhen needed. Do not call the target\nfunction recursively from its contract. Do not exclude task-valid inputs merely\nto simplify checking. Do not add input-size bounds absent from the task.\nDo not use files, network access, or external packages. You are not given human\nreference contracts, canonical solutions, hidden tests, or verifier feedback.\n\nTask:\n\ndef maximum(arr, k):\n    \"\"\"\n    Given an array arr of integers and a positive integer k, return a sorted list \n    of length k with the maximum k numbers in arr.\n\n    Example 1:\n\n        Input: arr = [-3, -4, 5], k = 3\n        Output: [-4, -3, 5]\n\n    Example 2:\n\n        Input: arr = [4, -4, 4], k = 2\n        Output: [4, 4]\n\n    Example 3:\n\n        Input: arr = [-3, 2, 1, 2, -1, -2, 1], k = 1\n        Output: [2]\n\n    Note:\n        1. The length of the array will be in the range of [1, 1000].\n        2. The elements in the array will be in the range of [-1000, 1000].\n        3. 0 <= k <= len(arr)\n    \"\"\"\n\n"
+      }
+    ],
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "low"
+  },
+  "started_utc": "2026-12-03T23:29:08.358688+00:00",
+  "response_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 452,
+    "completion_tokens": 2571,
+    "total_tokens": 3023,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2420
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 196
+  },
+  "finish_reason": "stop",
+  "extraction": {
+    "status": "extracted",
+    "preconditions": [
+      "len(arr) >= 1 and len(arr) <= 1000",
+      "all(isinstance(x, int) and -1000 <= x <= 1000 for x in arr)",
+      "isinstance(k, int) and 0 <= k <= len(arr)"
+    ],
+    "postconditions": [
+      "isinstance(__return__, list)",
+      "len(__return__) == k",
+      "__return__ == sorted(arr)[len(arr) - k:]"
+    ],
+    "note": "AST extraction only; not execution, semantic validation, or CrossHair compatibility"
+  },
+  "status": "response_received",
+  "elapsed_seconds": 13.25
+}

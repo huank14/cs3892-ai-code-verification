@@ -1,0 +1,48 @@
+{
+  "task_id": "HumanEval/87",
+  "entry_point": "get_row",
+  "repeat": 1,
+  "fingerprint": "4e8da08e1abce9d3338f52b5d8ffb43d64867d02d8b791ad75d09b59b4b4227b",
+  "request": {
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Implement the Python task below and specify its behavior using a PEP 316 contract\nin the target function's docstring. Return exactly one fenced Python code block\ncontaining a standalone module with imports, type annotations, the function, and\nany helpers needed by the implementation or contract.\n\nUse `pre:` for input assumptions supported by the task, and `post:` for output\nrequirements. In postconditions, `__return__` denotes the return value. Contract\nexpressions must be executable Python expressions. Put each complete pre: or\npost: expression on ONE physical line. Use Python conditional expressions, not\nif/else statement blocks, inside contracts. Use multiple separate post: lines\nwhen needed. Do not call the target\nfunction recursively from its contract. Do not exclude task-valid inputs merely\nto simplify checking. Do not add input-size bounds absent from the task.\nDo not use files, network access, or external packages. You are not given human\nreference contracts, canonical solutions, hidden tests, or verifier feedback.\n\nTask:\n\ndef get_row(lst, x):\n    \"\"\"\n    You are given a 2 dimensional data, as a nested lists,\n    which is similar to matrix, however, unlike matrices,\n    each row may contain a different number of columns.\n    Given lst, and integer x, find integers x in the list,\n    and return list of tuples, [(x1, y1), (x2, y2) ...] such that\n    each tuple is a coordinate - (row, columns), starting with 0.\n    Sort coordinates initially by rows in ascending order.\n    Also, sort coordinates of the row by columns in descending order.\n    \n    Examples:\n    get_row([\n      [1,2,3,4,5,6],\n      [1,2,3,4,1,6],\n      [1,2,3,4,5,1]\n    ], 1) == [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n    get_row([], 1) == []\n    get_row([[], [1], [1, 2, 3]], 3) == [(2, 2)]\n    \"\"\"\n\n"
+      }
+    ],
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "started_utc": "2026-12-03T23:32:01.131791+00:00",
+  "response_model": "Qwen/Qwen3.8-27B-FP8",
+  "usage": {
+    "prompt_tokens": 500,
+    "total_tokens": 1141,
+    "completion_tokens": 641,
+    "prompt_tokens_details": null
+  },
+  "finish_reason": "stop",
+  "extraction": {
+    "status": "extracted",
+    "preconditions": [
+      "isinstance(lst, list)",
+      "all(isinstance(row, list) for row in lst)",
+      "all(isinstance(item, int) for row in lst for item in row)",
+      "isinstance(x, int)"
+    ],
+    "postconditions": [
+      "isinstance(__return__, list)",
+      "all(isinstance(t, tuple) and len(t) == 2 and isinstance(t[0], int) and isinstance(t[1], int) for t in __return__)",
+      "all(lst[r][c] == x for (r, c) in __return__ if r < len(lst) and c < len(lst[r]))",
+      "len(__return__) == sum(1 for i in range(len(lst)) for j in range(len(lst[i])) if lst[i][j] == x)",
+      "all(__return__[i][0] <= __return__[i+1][0] for i in range(len(__return__)-1))",
+      "all(not (__return__[i][0] == __return__[i+1][0] and __return__[i][1] < __return__[i+1][1]) for i in range(len(__return__)-1))"
+    ],
+    "note": "AST extraction only; not execution, semantic validation, or CrossHair compatibility"
+  },
+  "status": "response_received",
+  "elapsed_seconds": 43.938
+}

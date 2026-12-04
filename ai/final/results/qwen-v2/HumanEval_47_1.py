@@ -1,0 +1,25 @@
+from typing import List, Union
+
+
+def median(l: List[Union[int, float]]) -> Union[int, float]:
+    """Return the median of elements in the list l.
+
+    The median is defined as:
+    - If the list has an odd number of elements, the middle element after sorting.
+    - If the list has an even number of elements, the average (float) of the two middle elements after sorting.
+
+    pre:
+        len(l) > 0
+        all(isinstance(x, (int, float)) for x in l)
+        all(not (isinstance(x, float) and (x != x or x == float('inf') or x == float('-inf'))) for x in l)
+    post:
+        (len(l) % 2 == 1) and (__return__ == sorted(l)[len(l) // 2])
+        (len(l) % 2 == 0) and (__return__ == (sorted(l)[len(l) // 2 - 1] + sorted(l)[len(l) // 2]) / 2)
+    """
+    s = sorted(l)
+    n = len(s)
+    mid = n // 2
+    if n % 2 == 1:
+        return s[mid]
+    else:
+        return (s[mid - 1] + s[mid]) / 2.0

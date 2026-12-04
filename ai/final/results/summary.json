@@ -1,0 +1,132 @@
+{
+  "Qwen/Qwen3.8-27B-FP8": {
+    "all": {
+      "planned": 90,
+      "attempted": 90,
+      "responses": 90,
+      "strict_extracted": 67,
+      "code_tests_passed": 89,
+      "code_tests_completed": 89,
+      "contract_parser_status": {
+        "parsed": 67,
+        "syntax_error": 14,
+        "missing_postcondition": 8,
+        "missing_target": 1
+      },
+      "response_models": [
+        "Qwen/Qwen3.8-27B-FP8"
+      ],
+      "finish_reasons": {
+        "stop": 90
+      },
+      "probe_findings_by_kind": {
+        "reference_rejected": 13,
+        "precondition_excluded": 1,
+        "contract_probe_error": 1
+      }
+    },
+    "development": {
+      "planned": 18,
+      "attempted": 18,
+      "responses": 18,
+      "strict_extracted": 11,
+      "code_tests_passed": 18,
+      "code_tests_completed": 18,
+      "contract_parser_status": {
+        "parsed": 13,
+        "syntax_error": 3,
+        "missing_postcondition": 2
+      },
+      "response_models": [
+        "Qwen/Qwen3.8-27B-FP8"
+      ],
+      "finish_reasons": {
+        "stop": 18
+      },
+      "probe_findings_by_kind": {
+        "reference_rejected": 2
+      }
+    },
+    "new": {
+      "planned": 72,
+      "attempted": 72,
+      "responses": 72,
+      "strict_extracted": 56,
+      "code_tests_passed": 71,
+      "code_tests_completed": 71,
+      "contract_parser_status": {
+        "parsed": 54,
+        "missing_postcondition": 6,
+        "syntax_error": 11,
+        "missing_target": 1
+      },
+      "response_models": [
+        "Qwen/Qwen3.8-27B-FP8"
+      ],
+      "finish_reasons": {
+        "stop": 72
+      },
+      "probe_findings_by_kind": {
+        "reference_rejected": 11,
+        "precondition_excluded": 1,
+        "contract_probe_error": 1
+      }
+    }
+  },
+  "deepseek-flash": {
+    "all": {
+      "planned": 90,
+      "attempted": 90,
+      "responses": 90,
+      "strict_extracted": 89,
+      "code_tests_passed": 90,
+      "code_tests_completed": 90,
+      "contract_parser_status": {
+        "parsed": 90
+      },
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "finish_reasons": {
+        "stop": 90
+      },
+      "probe_findings_by_kind": {}
+    },
+    "development": {
+      "planned": 18,
+      "attempted": 18,
+      "responses": 18,
+      "strict_extracted": 17,
+      "code_tests_passed": 18,
+      "code_tests_completed": 18,
+      "contract_parser_status": {
+        "parsed": 18
+      },
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "finish_reasons": {
+        "stop": 18
+      },
+      "probe_findings_by_kind": {}
+    },
+    "new": {
+      "planned": 72,
+      "attempted": 72,
+      "responses": 72,
+      "strict_extracted": 72,
+      "code_tests_passed": 72,
+      "code_tests_completed": 72,
+      "contract_parser_status": {
+        "parsed": 72
+      },
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "finish_reasons": {
+        "stop": 72
+      },
+      "probe_findings_by_kind": {}
+    }
+  }
+}

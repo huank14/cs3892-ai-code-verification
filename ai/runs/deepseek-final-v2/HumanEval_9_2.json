@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/9",
+  "entry_point": "rolling_max",
+  "repeat": 2,
+  "fingerprint": "9ac302de54157a433cd9a52fa640fa30cfd31da61241a7af01d5459126d9f57b",
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Implement the Python task below and specify its behavior using a PEP 316 contract\nin the target function's docstring. Return exactly one fenced Python code block\ncontaining a standalone module with imports, type annotations, the function, and\nany helpers needed by the implementation or contract.\n\nUse `pre:` for input assumptions supported by the task, and `post:` for output\nrequirements. In postconditions, `__return__` denotes the return value. Contract\nexpressions must be executable Python expressions. Put each complete pre: or\npost: expression on ONE physical line. Use Python conditional expressions, not\nif/else statement blocks, inside contracts. Use multiple separate post: lines\nwhen needed. Do not call the target\nfunction recursively from its contract. Do not exclude task-valid inputs merely\nto simplify checking. Do not add input-size bounds absent from the task.\nDo not use files, network access, or external packages. You are not given human\nreference contracts, canonical solutions, hidden tests, or verifier feedback.\n\nTask:\nfrom typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n\n"
+      }
+    ],
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "low"
+  },
+  "started_utc": "2026-12-03T23:27:31.361087+00:00",
+  "response_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 338,
+    "completion_tokens": 1482,
+    "total_tokens": 1820,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1247
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 210
+  },
+  "finish_reason": "stop",
+  "extraction": {
+    "status": "extracted",
+    "preconditions": [
+      "isinstance(numbers, list)",
+      "all(isinstance(x, int) for x in numbers)"
+    ],
+    "postconditions": [
+      "isinstance(__return__, list)",
+      "len(__return__) == len(numbers)",
+      "all(__return__[i] == max(numbers[:i + 1]) for i in range(len(numbers)))",
+      "all(isinstance(y, int) for y in __return__)"
+    ],
+    "note": "AST extraction only; not execution, semantic validation, or CrossHair compatibility"
+  },
+  "status": "response_received",
+  "elapsed_seconds": 7.493
+}

@@ -1,0 +1,20 @@
+from typing import Any, List
+
+
+def sort_even(l: List[Any]) -> List[Any]:
+    """Return a copy of l with the values at even indices sorted.
+
+    pre: isinstance(l, list)
+    post: isinstance(__return__, list)
+    post: len(__return__) == len(l)
+    post: __return__[1::2] == l[1::2]
+    post: __return__[::2] == sorted(l[::2])
+
+    >>> sort_even([1, 2, 3])
+    [1, 2, 3]
+    >>> sort_even([5, 6, 3, 4])
+    [3, 6, 5, 4]
+    """
+    result = list(l)
+    result[::2] = sorted(l[::2])
+    return result

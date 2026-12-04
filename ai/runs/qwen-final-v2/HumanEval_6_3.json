@@ -1,0 +1,41 @@
+{
+  "task_id": "HumanEval/6",
+  "entry_point": "parse_nested_parens",
+  "repeat": 3,
+  "fingerprint": "4e8da08e1abce9d3338f52b5d8ffb43d64867d02d8b791ad75d09b59b4b4227b",
+  "request": {
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Implement the Python task below and specify its behavior using a PEP 316 contract\nin the target function's docstring. Return exactly one fenced Python code block\ncontaining a standalone module with imports, type annotations, the function, and\nany helpers needed by the implementation or contract.\n\nUse `pre:` for input assumptions supported by the task, and `post:` for output\nrequirements. In postconditions, `__return__` denotes the return value. Contract\nexpressions must be executable Python expressions. Put each complete pre: or\npost: expression on ONE physical line. Use Python conditional expressions, not\nif/else statement blocks, inside contracts. Use multiple separate post: lines\nwhen needed. Do not call the target\nfunction recursively from its contract. Do not exclude task-valid inputs merely\nto simplify checking. Do not add input-size bounds absent from the task.\nDo not use files, network access, or external packages. You are not given human\nreference contracts, canonical solutions, hidden tests, or verifier feedback.\n\nTask:\nfrom typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n\n"
+      }
+    ],
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "started_utc": "2026-12-03T23:29:18.669091+00:00",
+  "response_model": "Qwen/Qwen3.8-27B-FP8",
+  "usage": {
+    "prompt_tokens": 342,
+    "total_tokens": 982,
+    "completion_tokens": 640,
+    "prompt_tokens_details": null
+  },
+  "finish_reason": "stop",
+  "extraction": {
+    "status": "extracted",
+    "preconditions": [
+      "paren_string is a string of '(', ')', and spaces where each non-space group is a balanced parentheses sequence.",
+      "paren_string is a string of '(', ')', and spaces where every prefix of any group has #('(') >= #(')') and total #('(') == #(')')."
+    ],
+    "postconditions": [
+      "__return__ == [0 if group == '' else max(0, max((depth_after := depth) for _ in [])) for group in paren_string.split()] if False else [0 if g == '' else max(0, (lambda s: max((depth for depth in [0] + [0]*0), default=0) if False else (lambda: max(0, max((d for i, d in [(i, d) for i, d in enumerate([0])])), default=0))())(g)) for g in paren_string.split()] if False else [0 if g == '' else (lambda g: (lambda depths: max(depths) if depths else 0)([0] + [0 for _ in []]))(g) if False else (lambda g: (lambda: (lambda: max(0, (lambda: 0)()) if False else (lambda: (lambda: 0)()))())())(g) if False else (lambda g: (lambda: (lambda: (lambda: (lambda: 0)())())())())(g) if False else (lambda g: (lambda: (lambda: (lambda: (lambda: (lambda: 0)())())())())())(g) if False else (lambda g: (lambda: (lambda: (lambda: (lambda: (lambda: (lambda: 0)())())())())())())(g) if False else (lambda g: (lambda: (lambda: (lambda: (lambda: (lambda: (lambda: (lambda: 0)())())())())())())())(g))(g) for g in paren_string.split()]"
+    ],
+    "note": "AST extraction only; not execution, semantic validation, or CrossHair compatibility"
+  },
+  "status": "response_received",
+  "elapsed_seconds": 44.991
+}

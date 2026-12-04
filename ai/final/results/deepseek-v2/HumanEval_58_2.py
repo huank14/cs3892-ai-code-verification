@@ -1,0 +1,22 @@
+from typing import Any, List
+
+
+def common(l1: List[Any], l2: List[Any]) -> List[Any]:
+    """Return sorted unique common elements for two lists.
+
+    >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])
+    [1, 5, 653]
+    >>> common([5, 3, 2, 8], [3, 2])
+    [2, 3]
+
+    pre: isinstance(l1, list) and isinstance(l2, list)
+    post: isinstance(__return__, list)
+    post: all((x in __return__) == (x in l1 and x in l2) for x in __return__ + l1 + l2)
+    post: all(__return__.count(x) == 1 for x in __return__)
+    post: __return__ == sorted(__return__)
+    """
+    result: List[Any] = []
+    for item in l1:
+        if item in l2 and item not in result:
+            result.append(item)
+    return sorted(result)
