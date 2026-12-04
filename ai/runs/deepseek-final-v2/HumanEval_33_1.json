@@ -1,0 +1,50 @@
+{
+  "task_id": "HumanEval/33",
+  "entry_point": "sort_third",
+  "repeat": 1,
+  "fingerprint": "9ac302de54157a433cd9a52fa640fa30cfd31da61241a7af01d5459126d9f57b",
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Implement the Python task below and specify its behavior using a PEP 316 contract\nin the target function's docstring. Return exactly one fenced Python code block\ncontaining a standalone module with imports, type annotations, the function, and\nany helpers needed by the implementation or contract.\n\nUse `pre:` for input assumptions supported by the task, and `post:` for output\nrequirements. In postconditions, `__return__` denotes the return value. Contract\nexpressions must be executable Python expressions. Put each complete pre: or\npost: expression on ONE physical line. Use Python conditional expressions, not\nif/else statement blocks, inside contracts. Use multiple separate post: lines\nwhen needed. Do not call the target\nfunction recursively from its contract. Do not exclude task-valid inputs merely\nto simplify checking. Do not add input-size bounds absent from the task.\nDo not use files, network access, or external packages. You are not given human\nreference contracts, canonical solutions, hidden tests, or verifier feedback.\n\nTask:\n\n\ndef sort_third(l: list):\n    \"\"\"This function takes a list l and returns a list l' such that\n    l' is identical to l in the indicies that are not divisible by three, while its values at the indicies that are divisible by three are equal\n    to the values of the corresponding indicies of l, but sorted.\n    >>> sort_third([1, 2, 3])\n    [1, 2, 3]\n    >>> sort_third([5, 6, 3, 4, 8, 9, 2])\n    [2, 6, 3, 4, 8, 9, 5]\n    \"\"\"\n\n"
+      }
+    ],
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "low"
+  },
+  "started_utc": "2026-12-03T23:28:01.932341+00:00",
+  "response_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 391,
+    "completion_tokens": 1550,
+    "total_tokens": 1941,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1315
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 391
+  },
+  "finish_reason": "stop",
+  "extraction": {
+    "status": "extracted",
+    "preconditions": [
+      "isinstance(l, list)"
+    ],
+    "postconditions": [
+      "len(__return__) == len(l)",
+      "all(__return__[i] == l[i] for i in range(len(l)) if i % 3 != 0)",
+      "[__return__[i] for i in range(0, len(l), 3)] == sorted([l[i] for i in range(0, len(l), 3)])"
+    ],
+    "note": "AST extraction only; not execution, semantic validation, or CrossHair compatibility"
+  },
+  "status": "response_received",
+  "elapsed_seconds": 8.593
+}

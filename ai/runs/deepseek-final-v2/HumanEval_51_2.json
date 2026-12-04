@@ -1,0 +1,49 @@
+{
+  "task_id": "HumanEval/51",
+  "entry_point": "remove_vowels",
+  "repeat": 2,
+  "fingerprint": "9ac302de54157a433cd9a52fa640fa30cfd31da61241a7af01d5459126d9f57b",
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Implement the Python task below and specify its behavior using a PEP 316 contract\nin the target function's docstring. Return exactly one fenced Python code block\ncontaining a standalone module with imports, type annotations, the function, and\nany helpers needed by the implementation or contract.\n\nUse `pre:` for input assumptions supported by the task, and `post:` for output\nrequirements. In postconditions, `__return__` denotes the return value. Contract\nexpressions must be executable Python expressions. Put each complete pre: or\npost: expression on ONE physical line. Use Python conditional expressions, not\nif/else statement blocks, inside contracts. Use multiple separate post: lines\nwhen needed. Do not call the target\nfunction recursively from its contract. Do not exclude task-valid inputs merely\nto simplify checking. Do not add input-size bounds absent from the task.\nDo not use files, network access, or external packages. You are not given human\nreference contracts, canonical solutions, hidden tests, or verifier feedback.\n\nTask:\n\n\ndef remove_vowels(text):\n    \"\"\"\n    remove_vowels is a function that takes string and returns string without vowels.\n    >>> remove_vowels('')\n    ''\n    >>> remove_vowels(\"abcdef\\nghijklm\")\n    'bcdf\\nghjklm'\n    >>> remove_vowels('abcdef')\n    'bcdf'\n    >>> remove_vowels('aaaaa')\n    ''\n    >>> remove_vowels('aaBAA')\n    'B'\n    >>> remove_vowels('zbcd')\n    'zbcd'\n    \"\"\"\n\n"
+      }
+    ],
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "low"
+  },
+  "started_utc": "2026-12-03T23:28:28.089901+00:00",
+  "response_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 354,
+    "completion_tokens": 2618,
+    "total_tokens": 2972,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2399
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 354
+  },
+  "finish_reason": "stop",
+  "extraction": {
+    "status": "extracted",
+    "preconditions": [
+      "isinstance(text, str)"
+    ],
+    "postconditions": [
+      "isinstance(__return__, str)",
+      "__return__ == \"\".join(ch for ch in text if not _is_vowel(ch))"
+    ],
+    "note": "AST extraction only; not execution, semantic validation, or CrossHair compatibility"
+  },
+  "status": "response_received",
+  "elapsed_seconds": 13.025
+}

@@ -1,0 +1,29 @@
+from typing import List
+
+
+def rolling_max(numbers: List[int]) -> List[int]:
+    """Return the rolling maximum of a list of integers.
+
+    pre: isinstance(numbers, list)
+    pre: all(isinstance(x, int) for x in numbers)
+    post: isinstance(__return__, list)
+    post: len(__return__) == len(numbers)
+    post: all(__return__[i] == max(numbers[:i + 1]) for i in range(len(numbers)))
+    post: all(isinstance(y, int) for y in __return__)
+
+    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])
+    [1, 2, 3, 3, 3, 4, 4]
+    """
+    result: List[int] = []
+    if not numbers:
+        return result
+
+    current_max: int = numbers[0]
+    result.append(current_max)
+
+    for number in numbers[1:]:
+        if number > current_max:
+            current_max = number
+        result.append(current_max)
+
+    return result

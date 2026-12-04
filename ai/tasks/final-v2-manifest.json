@@ -1,0 +1,165 @@
+{
+  "protocol": "30 deterministic function tasks selected by inspection of statements for diverse semantic requirements amenable to verifier evaluation. No final responses were available when selected.",
+  "source": "https://github.com/openai/human-eval/tree/b9453e8f1865df0a0057a1383767caa400acfbcf",
+  "source_sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+  "prompt": "ai/prompt-format-v2.txt",
+  "prompt_sha256": "3b7847fd1579952e97f57c484cfed53aaae2a4260d5cf89ed3c37a4e9902e4b5",
+  "generation_tasks_sha256": "625e38feabfe1f54cc071aa5a59f462a11a9b7c0cc892fd1b4ab4f10c66f24a1",
+  "repetitions": 3,
+  "models": [
+    "Qwen/Qwen3.8-27B-FP8",
+    "deepseek-flash"
+  ],
+  "tasks": [
+    {
+      "task_id": "HumanEval/0",
+      "split": "development",
+      "selection_reason": "strict float threshold and distinct positions"
+    },
+    {
+      "task_id": "HumanEval/3",
+      "split": "new",
+      "selection_reason": "negative prefix versus negative final balance"
+    },
+    {
+      "task_id": "HumanEval/5",
+      "split": "new",
+      "selection_reason": "delimiter positions and empty/singleton"
+    },
+    {
+      "task_id": "HumanEval/6",
+      "split": "development",
+      "selection_reason": "group ordering and maximum nesting depth"
+    },
+    {
+      "task_id": "HumanEval/7",
+      "split": "new",
+      "selection_reason": "substring membership, order, and duplicates"
+    },
+    {
+      "task_id": "HumanEval/8",
+      "split": "development",
+      "selection_reason": "empty sum/product identities"
+    },
+    {
+      "task_id": "HumanEval/9",
+      "split": "new",
+      "selection_reason": "prefix maximum with ties and negative values"
+    },
+    {
+      "task_id": "HumanEval/12",
+      "split": "development",
+      "selection_reason": "first maximum on ties and empty result"
+    },
+    {
+      "task_id": "HumanEval/14",
+      "split": "new",
+      "selection_reason": "nonempty prefixes in length order"
+    },
+    {
+      "task_id": "HumanEval/16",
+      "split": "new",
+      "selection_reason": "case normalization and distinctness"
+    },
+    {
+      "task_id": "HumanEval/18",
+      "split": "new",
+      "selection_reason": "overlapping substring matches"
+    },
+    {
+      "task_id": "HumanEval/26",
+      "split": "new",
+      "selection_reason": "remove all repeated values while preserving order"
+    },
+    {
+      "task_id": "HumanEval/27",
+      "split": "new",
+      "selection_reason": "case transformation with nonletters"
+    },
+    {
+      "task_id": "HumanEval/28",
+      "split": "development",
+      "selection_reason": "concatenation order and multiplicity"
+    },
+    {
+      "task_id": "HumanEval/29",
+      "split": "new",
+      "selection_reason": "prefix versus substring and order preservation"
+    },
+    {
+      "task_id": "HumanEval/33",
+      "split": "new",
+      "selection_reason": "selective reordering at indices divisible by three"
+    },
+    {
+      "task_id": "HumanEval/34",
+      "split": "new",
+      "selection_reason": "sorted uniqueness and duplicate removal"
+    },
+    {
+      "task_id": "HumanEval/37",
+      "split": "new",
+      "selection_reason": "parity-index selective sorting"
+    },
+    {
+      "task_id": "HumanEval/40",
+      "split": "development",
+      "selection_reason": "three distinct positions and duplicate values"
+    },
+    {
+      "task_id": "HumanEval/43",
+      "split": "new",
+      "selection_reason": "pair sum with distinct positions"
+    },
+    {
+      "task_id": "HumanEval/47",
+      "split": "new",
+      "selection_reason": "odd/even median, sorted order, and duplicates"
+    },
+    {
+      "task_id": "HumanEval/51",
+      "split": "new",
+      "selection_reason": "case-insensitive vowel removal and preservation of other text"
+    },
+    {
+      "task_id": "HumanEval/54",
+      "split": "new",
+      "selection_reason": "set equality regardless of multiplicity"
+    },
+    {
+      "task_id": "HumanEval/57",
+      "split": "new",
+      "selection_reason": "both monotonic directions, allowing ties"
+    },
+    {
+      "task_id": "HumanEval/58",
+      "split": "new",
+      "selection_reason": "intersection, uniqueness, and sorted order"
+    },
+    {
+      "task_id": "HumanEval/62",
+      "split": "new",
+      "selection_reason": "coefficient shifts, constants, and signs"
+    },
+    {
+      "task_id": "HumanEval/68",
+      "split": "new",
+      "selection_reason": "smallest even value, first tie, and no match"
+    },
+    {
+      "task_id": "HumanEval/87",
+      "split": "new",
+      "selection_reason": "ragged rows and mixed coordinate ordering"
+    },
+    {
+      "task_id": "HumanEval/90",
+      "split": "new",
+      "selection_reason": "second distinct value and missing result"
+    },
+    {
+      "task_id": "HumanEval/120",
+      "split": "new",
+      "selection_reason": "top-k multiplicity, sorting, and k=0"
+    }
+  ]
+}

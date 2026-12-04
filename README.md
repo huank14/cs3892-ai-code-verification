@@ -52,6 +52,12 @@ handoff are in [`ai/`](ai/README.md). Readable contracts were 6/18 for V1 and
 [`ai/DIFFICULTY.md`](ai/DIFFICULTY.md) for the proposed ceiling-effect diagnosis;
 generation compatibility must not be reported as contract strength.
 
+The final V2 AI generation and output audit are complete. The repository contains all
+180 responses (30 tasks, 2 model configurations, 3 attempts each) and the input index
+for CrossHair. See the [final AI handoff](ai/final/README.md) for the frozen task list,
+per-configuration results, and the command to run the final FM matrix after task fixtures
+are ready.
+
 ## Reproducibility
 
 Prompts, model settings, contracts, mutants, verifier outputs, runtimes,

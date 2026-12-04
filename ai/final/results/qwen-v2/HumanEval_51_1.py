@@ -1,0 +1,24 @@
+def remove_vowels(text):
+    """
+    remove_vowels is a function that takes string and returns string without vowels.
+
+    pre: isinstance(text, str)
+    post: isinstance(__return__, str)
+    post: all(c not in "aeiouAEIOU" for c in __return__)
+    post: len(__return__) == sum(1 for c in text if c not in "aeiouAEIOU")
+    post: __return__ == "".join(c for c in text if c not in "aeiouAEIOU")
+
+    >>> remove_vowels('')
+    ''
+    >>> remove_vowels("abcdef\\nghijklm")
+    'bcdf\\nghjklm'
+    >>> remove_vowels('abcdef')
+    'bcdf'
+    >>> remove_vowels('aaaaa')
+    ''
+    >>> remove_vowels('aaBAA')
+    'B'
+    >>> remove_vowels('zbcd')
+    'zbcd'
+    """
+    return "".join(c for c in text if c not in "aeiouAEIOU")

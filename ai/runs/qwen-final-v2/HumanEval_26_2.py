@@ -1,0 +1,26 @@
+from typing import List
+
+
+def remove_duplicates(numbers: List[int]) -> List[int]:
+    """
+    From a list of integers, remove all elements that occur more than once.
+    Keep order of elements left the same as in the input.
+
+    >>> remove_duplicates([1, 2, 3, 2, 4])
+    [1, 3, 4]
+
+    pre: isinstance(numbers, list)
+    post: isinstance(__return__, list)
+    post: all(isinstance(x, int) for x in __return__)
+    post: __return__ == [x for x in numbers if numbers.count(x) == 1]
+    post: all(x in numbers for x in __return__)
+    post: len(__return__) == len([x for x in numbers if numbers.count(x) == 1])
+    post: __return__ == [x for i, x in enumerate(numbers) if numbers.count(x) == 1]
+    post: [x for x in __return__ if numbers.count(x) > 1] == []
+    post: all(x not in __return__ for x in numbers if numbers.count(x) > 1)
+    post: __return__ == [x for x in numbers if numbers.count(x) == 1]
+    """
+    counts = {}
+    for n in numbers:
+        counts[n] = counts.get(n, 0) + 1
+    return [n for n in numbers if counts[n] == 1]
