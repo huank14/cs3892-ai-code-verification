@@ -1,0 +1,103 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "same position may be used twice",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          0
+        ]
+      ],
+      "expected": false,
+      "actual": true
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "only adjacent pairs checked",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2,
+          -1
+        ]
+      ],
+      "expected": true,
+      "actual": false
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "last element never used as the second element",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "expected": true,
+      "actual": false
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "looks for equal values instead of opposite values",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          1
+        ]
+      ],
+      "expected": false,
+      "actual": true
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "value-based check (a single 0 counts as a pair)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          0
+        ]
+      ],
+      "expected": false,
+      "actual": true
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "negative sum accepted (== 0 becomes <= 0)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          -2
+        ]
+      ],
+      "expected": false,
+      "actual": true
+    },
+    "witness_within_analysis_bound": true
+  }
+]

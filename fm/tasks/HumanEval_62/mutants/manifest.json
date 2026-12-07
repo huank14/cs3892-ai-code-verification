@@ -1,0 +1,129 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "constant term kept",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": [],
+      "actual": [
+        0
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "exponent off by one ((i + 1) * x)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "actual": [
+        2
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "coefficients not multiplied by the exponent",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "actual": [
+        0,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "last term dropped",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "actual": []
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "each exponent multiplied with the previous coefficient",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          0
+        ]
+      ],
+      "expected": [
+        0
+      ],
+      "actual": [
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "result reversed",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "actual": [
+        2,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  }
+]

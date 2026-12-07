@@ -1,0 +1,116 @@
+[
+  {
+    "id": "m1",
+    "category": "non-overlapping count (str.count)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 2,
+      "mutant": 1,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_18.reference.how_many_times tasks.HumanEval_18.mutants.m1.how_many_times --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 129 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m2",
+    "category": "last start position never checked",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 1,
+      "mutant": 0,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_18.reference.how_many_times tasks.HumanEval_18.mutants.m2.how_many_times --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string='\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x01\\x00', substring=''),\n   tasks.HumanEval_18.reference.how_many_times : returns 22\n  tasks.HumanEval_18.mutants.m2.how_many_times : returns 21"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "stops after the first occurrence",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 2,
+      "mutant": 1,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_18.reference.how_many_times tasks.HumanEval_18.mutants.m3.how_many_times --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string='\\x00\\x01\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', substring=''),\n   tasks.HumanEval_18.reference.how_many_times : returns 26\n  tasks.HumanEval_18.mutants.m3.how_many_times : returns 1"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "case-insensitive comparison",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 0,
+      "mutant": 1,
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_18.reference.how_many_times tasks.HumanEval_18.mutants.m4.how_many_times --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 84 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m5",
+    "category": "scan advances by len(substring)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 1,
+      "mutant": 0,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_18.reference.how_many_times tasks.HumanEval_18.mutants.m5.how_many_times --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string='\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', substring=''),\n   tasks.HumanEval_18.reference.how_many_times : returns 24\n  tasks.HumanEval_18.mutants.m5.how_many_times : raises ValueError()"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "counts characters of string that occur in substring",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 1,
+      "mutant": 2,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_18.reference.how_many_times tasks.HumanEval_18.mutants.m6.how_many_times --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string='\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x02\\x00\\x00\\x00\\x00\\x00\\x00', substring=''),\n   tasks.HumanEval_18.reference.how_many_times : returns 20\n  tasks.HumanEval_18.mutants.m6.how_many_times : returns 0\nGiven: (string='\\x01\\x00', substring='\\x00\\x01'),\n   tasks.HumanEval_18.reference.how_many_times : returns 0\n  tasks.HumanEval_18.mutants.m6.how_many_times : returns 2"
+    }
+  }
+]

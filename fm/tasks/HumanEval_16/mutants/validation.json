@@ -1,0 +1,116 @@
+[
+  {
+    "id": "m1",
+    "category": "case-sensitive count",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 1,
+      "mutant": 2,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_16.reference.count_distinct_characters tasks.HumanEval_16.mutants.m1.count_distinct_characters --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string='\u1ebf\u1ebe'),\n   tasks.HumanEval_16.reference.count_distinct_characters : returns 1\n  tasks.HumanEval_16.mutants.m1.count_distinct_characters : returns 2"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "length counted instead of distinct characters",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 1,
+      "mutant": 2,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_16.reference.count_distinct_characters tasks.HumanEval_16.mutants.m2.count_distinct_characters --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string='\u0135\u0135\u0129\\x00'),\n   tasks.HumanEval_16.reference.count_distinct_characters : returns 3\n  tasks.HumanEval_16.mutants.m2.count_distinct_characters : returns 4"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "only letters counted",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 2,
+      "mutant": 1,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_16.reference.count_distinct_characters tasks.HumanEval_16.mutants.m3.count_distinct_characters --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string='\\ua7d4'),\n   tasks.HumanEval_16.reference.count_distinct_characters : returns 1\n  tasks.HumanEval_16.mutants.m3.count_distinct_characters : returns 0"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "empty string counted as 1",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 0,
+      "mutant": 1,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_16.reference.count_distinct_characters tasks.HumanEval_16.mutants.m4.count_distinct_characters --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string=''),\n   tasks.HumanEval_16.reference.count_distinct_characters : returns 0\n  tasks.HumanEval_16.mutants.m4.count_distinct_characters : returns 1"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "only characters that occur once are counted",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 2,
+      "mutant": 1,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_16.reference.count_distinct_characters tasks.HumanEval_16.mutants.m5.count_distinct_characters --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string='@@\\x01\\x00'),\n   tasks.HumanEval_16.reference.count_distinct_characters : returns 3\n  tasks.HumanEval_16.mutants.m5.count_distinct_characters : returns 2"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "spaces not counted",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 3,
+      "mutant": 2,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_16.reference.count_distinct_characters tasks.HumanEval_16.mutants.m6.count_distinct_characters --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string='\\x00 '),\n   tasks.HumanEval_16.reference.count_distinct_characters : returns 2\n  tasks.HumanEval_16.mutants.m6.count_distinct_characters : returns 1"
+    }
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "m1",
+    "category": "upper-case vowels kept",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": "",
+      "mutant": "A",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_51.reference.remove_vowels tasks.HumanEval_51.mutants.m1.remove_vowels --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (text='Ei'),\n   tasks.HumanEval_51.reference.remove_vowels : returns ''\n  tasks.HumanEval_51.mutants.m1.remove_vowels : returns 'E'"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "\"y\" treated as a vowel",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": "y",
+      "mutant": "",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_51.reference.remove_vowels tasks.HumanEval_51.mutants.m2.remove_vowels --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (text='y'),\n   tasks.HumanEval_51.reference.remove_vowels : returns 'y'\n  tasks.HumanEval_51.mutants.m2.remove_vowels : returns ''"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "keeps only the vowels",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": "b",
+      "mutant": "",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_51.reference.remove_vowels tasks.HumanEval_51.mutants.m3.remove_vowels --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (text='\u011b\ua7f6'),\n   tasks.HumanEval_51.reference.remove_vowels : returns '\u011b\ua7f6'\n  tasks.HumanEval_51.mutants.m3.remove_vowels : returns ''\nGiven: (text='E'),\n   tasks.HumanEval_51.reference.remove_vowels : returns ''\n  tasks.HumanEval_51.mutants.m3.remove_vowels : returns 'E'"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "\"u\" missing from the vowel list",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": "",
+      "mutant": "u",
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_51.reference.remove_vowels tasks.HumanEval_51.mutants.m4.remove_vowels --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (text='u\u1e2f'),\n   tasks.HumanEval_51.reference.remove_vowels : returns '\u1e2f'\n  tasks.HumanEval_51.mutants.m4.remove_vowels : returns 'u\u1e2f'\nGiven: (text='ui'),\n   tasks.HumanEval_51.reference.remove_vowels : returns ''\n  tasks.HumanEval_51.mutants.m4.remove_vowels : returns 'u'"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "whitespace removed as well",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": "b c",
+      "mutant": "bc",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_51.reference.remove_vowels tasks.HumanEval_51.mutants.m5.remove_vowels --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (text='\\u3000'),\n   tasks.HumanEval_51.reference.remove_vowels : returns '\\u3000'\n  tasks.HumanEval_51.mutants.m5.remove_vowels : returns ''"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "first character always dropped",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": "b",
+      "mutant": "",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_51.reference.remove_vowels tasks.HumanEval_51.mutants.m6.remove_vowels --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (text='\ua733\ua77a'),\n   tasks.HumanEval_51.reference.remove_vowels : returns '\ua733\ua77a'\n  tasks.HumanEval_51.mutants.m6.remove_vowels : returns '\ua77a'\nGiven: (text='@I'),\n   tasks.HumanEval_51.reference.remove_vowels : returns '@'\n  tasks.HumanEval_51.mutants.m6.remove_vowels : returns ''"
+    }
+  }
+]

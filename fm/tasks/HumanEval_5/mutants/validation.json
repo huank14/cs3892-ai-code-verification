@@ -1,0 +1,150 @@
+[
+  {
+    "id": "m1",
+    "category": "trailing delimiter after the last element",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        0,
+        2
+      ],
+      "mutant": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_5.reference.intersperse tasks.HumanEval_5.mutants.m1.intersperse --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], delimeter=0),\n   tasks.HumanEval_5.reference.intersperse : returns [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\n  tasks.HumanEval_5.mutants.m1.intersperse : returns [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "empty-list guard removed (crashes on [])",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [],
+      "mutant_raised": "IndexError: list index out of range",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_5.reference.intersperse tasks.HumanEval_5.mutants.m2.intersperse --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[], delimeter=0),\n   tasks.HumanEval_5.reference.intersperse : returns []\n  tasks.HumanEval_5.mutants.m2.intersperse : raises IndexError()"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "last element dropped",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        4,
+        2
+      ],
+      "mutant": [
+        1,
+        4
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_5.reference.intersperse tasks.HumanEval_5.mutants.m3.intersperse --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], delimeter=0),\n   tasks.HumanEval_5.reference.intersperse : returns [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\n  tasks.HumanEval_5.mutants.m3.intersperse : returns [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "delimiter placed before each element instead of after",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        4,
+        2
+      ],
+      "mutant": [
+        4,
+        1,
+        2
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_5.reference.intersperse tasks.HumanEval_5.mutants.m4.intersperse --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[19, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 21, 20], delimeter=22),\n   tasks.HumanEval_5.reference.intersperse : returns [19, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 21, 22, 20]\n  tasks.HumanEval_5.mutants.m4.intersperse : returns [22, 19, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 21, 20]"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "single-element list returns []",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        7
+      ],
+      "mutant": [],
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_5.reference.intersperse tasks.HumanEval_5.mutants.m5.intersperse --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[0], delimeter=0),\n   tasks.HumanEval_5.reference.intersperse : returns [0]\n  tasks.HumanEval_5.mutants.m5.intersperse : returns []"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "element repeated instead of the delimiter",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        4,
+        2
+      ],
+      "mutant": [
+        1,
+        1,
+        2
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_5.reference.intersperse tasks.HumanEval_5.mutants.m6.intersperse --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[19, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 21, 20], delimeter=22),\n   tasks.HumanEval_5.reference.intersperse : returns [19, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 20, 22, 21, 22, 20]\n  tasks.HumanEval_5.mutants.m6.intersperse : returns [19, 19, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 21, 21, 20]"
+    }
+  }
+]

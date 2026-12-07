@@ -1,0 +1,143 @@
+[
+  {
+    "id": "m1",
+    "category": "unique values in input order, not sorted",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        2
+      ],
+      "mutant": [
+        2,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_34.reference.unique tasks.HumanEval_34.mutants.m1.unique --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['multi-flag aliases may not contain unnamed flags', <EnumCheck.NAMED_FLAGS: 'multi-flag aliases may not contain unnamed flags'>, '']),\n   tasks.HumanEval_34.reference.unique : returns ['', 'multi-flag aliases may not contain unnamed flags']\n  tasks.HumanEval_34.mutants.m1.unique : returns ['multi-flag aliases may not contain unnamed flags', '']"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "sorted without removing duplicates",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1
+      ],
+      "mutant": [
+        1,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_34.reference.unique tasks.HumanEval_34.mutants.m2.unique --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=[5, 5, <AddressInfo.AI_NUMERICHOST: 4>, <AddressInfo.AI_PASSIVE: 1>]),\n   tasks.HumanEval_34.reference.unique : returns [<AddressInfo.AI_PASSIVE: 1>, <AddressInfo.AI_NUMERICHOST: 4>, 5]\n  tasks.HumanEval_34.mutants.m2.unique : returns [<AddressInfo.AI_PASSIVE: 1>, <AddressInfo.AI_NUMERICHOST: 4>, 5, 5]"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "sorted in descending order",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        2
+      ],
+      "mutant": [
+        2,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_34.reference.unique tasks.HumanEval_34.mutants.m3.unique --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['', <FlagBoundary.EJECT: 'eject'>, 'f', 'g\\x00', <FlagBoundary.EJECT: 'eject'>, 'eject', '', 'f', <FlagBoundary.EJECT: 'eject'>]),\n   tasks.HumanEval_34.reference.unique : returns ['', <FlagBoundary.EJECT: 'eject'>, 'f', 'g\\x00']\n  tasks.HumanEval_34.mutants.m3.unique : returns ['g\\x00', 'f', <FlagBoundary.EJECT: 'eject'>, '']"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "repeated values removed entirely",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_34.reference.unique tasks.HumanEval_34.mutants.m4.unique --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['multi-flag aliases may not contain unnamed flags', <EnumCheck.NAMED_FLAGS: 'multi-flag aliases may not contain unnamed flags'>, '', <EnumCheck.NAMED_FLAGS: 'multi-flag aliases may not contain unnamed flags'>]),\n   tasks.HumanEval_34.reference.unique : returns ['', 'multi-flag aliases may not contain unnamed flags']\n  tasks.HumanEval_34.mutants.m4.unique : returns ['']"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "first element ignored",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1
+      ],
+      "mutant": [],
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_34.reference.unique tasks.HumanEval_34.mutants.m5.unique --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['', '\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00']),\n   tasks.HumanEval_34.reference.unique : returns ['', '\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00']\n  tasks.HumanEval_34.mutants.m5.unique : returns ['\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00']"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "sorted by absolute value",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        -2,
+        1
+      ],
+      "mutant": [
+        1,
+        -2
+      ],
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_34.reference.unique tasks.HumanEval_34.mutants.m6.unique --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=[-1, <_ParameterKind.POSITIONAL_ONLY: 0>, <_ParameterKind.POSITIONAL_ONLY: 0>, 1]),\n   tasks.HumanEval_34.reference.unique : returns [-1, <_ParameterKind.POSITIONAL_ONLY: 0>, 1]\n  tasks.HumanEval_34.mutants.m6.unique : returns [<_ParameterKind.POSITIONAL_ONLY: 0>, -1, 1]"
+    }
+  }
+]

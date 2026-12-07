@@ -1,0 +1,50 @@
+# HumanEval/14 input domain (`all_prefixes`)
+
+Owner: Zoey (C). Decided 6 December 2026. Applies to the human reference contract,
+mutant witnesses, and the interpretation of every contract verdict on this task.
+Executable form: `input_domain.py` (`in_domain(string)`).
+
+## Legal inputs
+
+`string`: any string, including the empty string.
+
+Expected result: `[string[:1], string[:2], ..., string]`: the non-empty prefixes from shortest to longest (`[]` for the empty string).
+
+## Illegal inputs (outside the precondition; no behaviour required)
+
+| Input kind | Example |
+|---|---|
+| Non-string input | `None`, `["a"]` |
+
+## Rationale (from the task text, the canonical solution and the official tests)
+
+1. The empty string is legal and has no non-empty prefixes (official test `"" -> []`).
+2. Only non-empty prefixes are listed: `"abc" -> ["a", "ab", "abc"]` omits `""`.
+3. Case is preserved (official test `"WWW"`).
+
+## Suggested precondition (for the human contract; D may rewrite)
+
+```
+pre: isinstance(string, str)
+```
+
+Use it. Declare precise parameter types (e.g. `List[int]`)
+so that CrossHair generates inputs of the right type (`--contract-signature`).
+
+## Analysis bound B_T
+
+```
+len(string) <= 4
+```
+
+Inserted as the first `pre:` in bounded and combined runs; a proof then holds only within it.
+
+## Disclosure
+
+Written after the final V2 AI responses were generated and before any contract was run on
+this task. The AI contracts for this task were not read while writing this domain or the mutants.
+
+## Consistency checks (6 December 2026)
+
+- All 3 official-test inputs are legal.
+- All six mutant witnesses in `mutants/manifest.json` are legal; all lie within B_T.

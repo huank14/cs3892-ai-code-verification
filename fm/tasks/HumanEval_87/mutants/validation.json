@@ -1,0 +1,186 @@
+[
+  {
+    "id": "m1",
+    "category": "columns sorted in ascending order",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "mutant": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_87.reference.get_row tasks.HumanEval_87.mutants.m1.get_row --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 106 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m2",
+    "category": "coordinates returned as (column, row)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        [
+          1,
+          0
+        ]
+      ],
+      "mutant": [
+        [
+          0,
+          1
+        ]
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_87.reference.get_row tasks.HumanEval_87.mutants.m2.get_row --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (lst='\\x02\\x04\\x06\\x08\\x00\\x00\\x00\\x07\\x07', x='\\x07'),\n   tasks.HumanEval_87.reference.get_row : returns [(7, 0), (8, 0)]\n  tasks.HumanEval_87.mutants.m2.get_row : returns [(0, 8), (0, 7)]"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "rows sorted in descending order",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "mutant": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_87.reference.get_row tasks.HumanEval_87.mutants.m3.get_row --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (lst='\\x00\\x00\\x01\\x03\\x00\\x04\\x00\\x04\\x04', x='\\x04'),\n   tasks.HumanEval_87.reference.get_row : returns [(5, 0), (7, 0), (8, 0)]\n  tasks.HumanEval_87.mutants.m3.get_row : returns [(8, 0), (7, 0), (5, 0)]"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "only the first occurrence in each row",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "mutant": [
+        [
+          0,
+          0
+        ]
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_87.reference.get_row tasks.HumanEval_87.mutants.m4.get_row --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (lst='\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', x=''),\n   tasks.HumanEval_87.reference.get_row : returns []\n  tasks.HumanEval_87.mutants.m4.get_row : returns [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0)]\nGiven: (lst='\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x02\\x00\\x00\\x00\\x00\\x00', x=0),\n   tasks.HumanEval_87.reference.get_row : returns []\n  tasks.HumanEval_87.mutants.m4.get_row : raises TypeError(\"object of type 'int' has no len()\")"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "every row assumed as long as the first row",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        [
+          1,
+          0
+        ]
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_87.reference.get_row tasks.HumanEval_87.mutants.m5.get_row --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 159 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m6",
+    "category": "last row never searched",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        [
+          0,
+          0
+        ]
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_87.reference.get_row tasks.HumanEval_87.mutants.m6.get_row --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (lst='\\x00\\x01\\x01\\x01', x='\\x01'),\n   tasks.HumanEval_87.reference.get_row : returns [(1, 0), (2, 0), (3, 0)]\n  tasks.HumanEval_87.mutants.m6.get_row : returns [(1, 0), (2, 0)]"
+    }
+  }
+]

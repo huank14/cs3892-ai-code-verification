@@ -1,0 +1,139 @@
+[
+  {
+    "id": "m1",
+    "category": "keeps one copy of each value (deduplication)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [],
+      "mutant": [
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_26.reference.remove_duplicates tasks.HumanEval_26.mutants.m1.remove_duplicates --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),\n   tasks.HumanEval_26.reference.remove_duplicates : returns []\n  tasks.HumanEval_26.mutants.m1.remove_duplicates : returns [0]"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "count threshold wrong: nothing survives (<= 1 becomes < 1)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_26.reference.remove_duplicates tasks.HumanEval_26.mutants.m2.remove_duplicates --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[0]),\n   tasks.HumanEval_26.reference.remove_duplicates : returns [0]\n  tasks.HumanEval_26.mutants.m2.remove_duplicates : returns []"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "filter removed: every element kept",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [],
+      "mutant": [
+        1,
+        1,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_26.reference.remove_duplicates tasks.HumanEval_26.mutants.m3.remove_duplicates --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),\n   tasks.HumanEval_26.reference.remove_duplicates : returns []\n  tasks.HumanEval_26.mutants.m3.remove_duplicates : returns [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "output sorted instead of in input order",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        2,
+        1
+      ],
+      "mutant": [
+        1,
+        2
+      ],
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_26.reference.remove_duplicates tasks.HumanEval_26.mutants.m4.remove_duplicates --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 63 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m5",
+    "category": "only adjacent duplicates removed",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        2
+      ],
+      "mutant": [
+        1,
+        2,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_26.reference.remove_duplicates tasks.HumanEval_26.mutants.m5.remove_duplicates --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 56 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m6",
+    "category": "values occurring twice are kept",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [],
+      "mutant": [
+        1,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_26.reference.remove_duplicates tasks.HumanEval_26.mutants.m6.remove_duplicates --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[0, 0]),\n   tasks.HumanEval_26.reference.remove_duplicates : returns []\n  tasks.HumanEval_26.mutants.m6.remove_duplicates : returns [0, 0]"
+    }
+  }
+]

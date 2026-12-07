@@ -1,0 +1,195 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "columns sorted in ascending order",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          [
+            1,
+            1
+          ]
+        ],
+        1
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "coordinates returned as (column, row)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        1
+      ],
+      "expected": [
+        [
+          1,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "rows sorted in descending order",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        1
+      ],
+      "expected": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "only the first occurrence in each row",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          [
+            1,
+            1
+          ]
+        ],
+        1
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "every row assumed as long as the first row",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          [],
+          [
+            1
+          ]
+        ],
+        1
+      ],
+      "expected": [
+        [
+          1,
+          0
+        ]
+      ],
+      "actual": []
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "last row never searched",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          [
+            1
+          ]
+        ],
+        1
+      ],
+      "expected": [
+        [
+          0,
+          0
+        ]
+      ],
+      "actual": []
+    },
+    "witness_within_analysis_bound": true
+  }
+]

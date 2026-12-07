@@ -1,0 +1,116 @@
+[
+  {
+    "id": "m1",
+    "category": "multiplicity compared (sorted strings)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": true,
+      "mutant": false,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_54.reference.same_chars tasks.HumanEval_54.mutants.m1.same_chars --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (s0='\\x00', s1='\\x00\\x00\\x00\\x00'),\n   tasks.HumanEval_54.reference.same_chars : returns True\n  tasks.HumanEval_54.mutants.m1.same_chars : returns False"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "only checks s0 is a subset of s1",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": false,
+      "mutant": true,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_54.reference.same_chars tasks.HumanEval_54.mutants.m2.same_chars --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (s0='\\x00', s1='\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x02'),\n   tasks.HumanEval_54.reference.same_chars : returns False\n  tasks.HumanEval_54.mutants.m2.same_chars : returns True"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "case-insensitive comparison",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": false,
+      "mutant": true,
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_54.reference.same_chars tasks.HumanEval_54.mutants.m3.same_chars --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (s0='\u014b', s1='\u014a'),\n   tasks.HumanEval_54.reference.same_chars : returns False\n  tasks.HumanEval_54.mutants.m3.same_chars : returns True"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "compares the number of distinct characters only",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": false,
+      "mutant": true,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_54.reference.same_chars tasks.HumanEval_54.mutants.m4.same_chars --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (s0='\\x00\\x02', s1='\\x02\\x01\\x02\\x02\\x02'),\n   tasks.HumanEval_54.reference.same_chars : returns False\n  tasks.HumanEval_54.mutants.m4.same_chars : returns True"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "last character of s1 ignored",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": true,
+      "mutant": false,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_54.reference.same_chars tasks.HumanEval_54.mutants.m5.same_chars --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (s0='\\x00', s1='\\x00\\x00\\x00\\x00\\x01'),\n   tasks.HumanEval_54.reference.same_chars : returns False\n  tasks.HumanEval_54.mutants.m5.same_chars : returns True"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "only checks s1 is a subset of s0",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": false,
+      "mutant": true,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_54.reference.same_chars tasks.HumanEval_54.mutants.m6.same_chars --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (s0='\\x03\\x01\\x03\\x03\\x03\\x01\\x02', s1='\\x02'),\n   tasks.HumanEval_54.reference.same_chars : returns False\n  tasks.HumanEval_54.mutants.m6.same_chars : returns True"
+    }
+  }
+]

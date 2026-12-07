@@ -1,0 +1,131 @@
+[
+  {
+    "id": "m1",
+    "category": "containment instead of prefix match",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [],
+      "mutant": [
+        "ba"
+      ],
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_29.reference.filter_by_prefix tasks.HumanEval_29.mutants.m1.filter_by_prefix --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (strings=['\\x00\\x02\\x01\\x00\\x01', '\\x02\\x00\\x00', '\\x00\\x00\\x01', '\\x01\\x00\\x01'], prefix='\\x01\\x00\\x01'),\n   tasks.HumanEval_29.reference.filter_by_prefix : returns ['\\x01\\x00\\x01']\n  tasks.HumanEval_29.mutants.m1.filter_by_prefix : returns ['\\x00\\x02\\x01\\x00\\x01', '\\x01\\x00\\x01']"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "suffix match instead of prefix match",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        "ab"
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_29.reference.filter_by_prefix tasks.HumanEval_29.mutants.m2.filter_by_prefix --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (strings=['\\x00\\x00\\x01', '\\x02\\x00', '\\x00\\x00\\x01', '\\x00\\x01', '\\x00\\x00\\x01'], prefix='\\x00'),\n   tasks.HumanEval_29.reference.filter_by_prefix : returns ['\\x00\\x00\\x01', '\\x00\\x00\\x01', '\\x00\\x01', '\\x00\\x00\\x01']\n  tasks.HumanEval_29.mutants.m2.filter_by_prefix : returns ['\\x02\\x00']"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "case-insensitive prefix match",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [],
+      "mutant": [
+        "Ab"
+      ],
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_29.reference.filter_by_prefix tasks.HumanEval_29.mutants.m3.filter_by_prefix --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (strings=['\ua66a'], prefix='\ua66b'),\n   tasks.HumanEval_29.reference.filter_by_prefix : returns []\n  tasks.HumanEval_29.mutants.m3.filter_by_prefix : returns ['\ua66a']"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "a string equal to the prefix is excluded",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        "a"
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_29.reference.filter_by_prefix tasks.HumanEval_29.mutants.m4.filter_by_prefix --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (strings=['\\x00\\x00\\x00', '\\x00\\x00\\x00\\x00', '\\x00\\x00\\x00\\x02', '', '\\x00\\x00\\x00\\x00'], prefix='\\x00\\x00\\x00'),\n   tasks.HumanEval_29.reference.filter_by_prefix : returns ['\\x00\\x00\\x00', '\\x00\\x00\\x00\\x00', '\\x00\\x00\\x00\\x02', '\\x00\\x00\\x00\\x00']\n  tasks.HumanEval_29.mutants.m4.filter_by_prefix : returns ['\\x00\\x00\\x00\\x00', '\\x00\\x00\\x00\\x02', '\\x00\\x00\\x00\\x00']"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "roles reversed (prefix.startswith(x))",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        "ab"
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_29.reference.filter_by_prefix tasks.HumanEval_29.mutants.m5.filter_by_prefix --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (strings=['', '', '', '', '\\x00\\x00\\x00\\x00'], prefix=''),\n   tasks.HumanEval_29.reference.filter_by_prefix : returns ['', '', '', '', '\\x00\\x00\\x00\\x00']\n  tasks.HumanEval_29.mutants.m5.filter_by_prefix : returns ['', '', '', '']\nGiven: (strings=['\\x01', '\\x00\\x00'], prefix='\\x00'),\n   tasks.HumanEval_29.reference.filter_by_prefix : returns ['\\x00\\x00']\n  tasks.HumanEval_29.mutants.m5.filter_by_prefix : returns []"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "only the first match returned",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        "a",
+        "a"
+      ],
+      "mutant": [
+        "a"
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_29.reference.filter_by_prefix tasks.HumanEval_29.mutants.m6.filter_by_prefix --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (strings=['\\x00\\x00', '\\x00\\x00', '\\x00\\x00'], prefix=''),\n   tasks.HumanEval_29.reference.filter_by_prefix : returns ['\\x00\\x00', '\\x00\\x00', '\\x00\\x00']\n  tasks.HumanEval_29.mutants.m6.filter_by_prefix : returns ['\\x00\\x00']"
+    }
+  }
+]

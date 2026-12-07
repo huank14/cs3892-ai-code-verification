@@ -1,0 +1,131 @@
+[
+  {
+    "id": "m1",
+    "category": "prefix match instead of containment",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        "ba"
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_7.reference.filter_by_substring tasks.HumanEval_7.mutants.m1.filter_by_substring --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (strings=['\\x01\\x03\\x00\\x00\\x01', '\\x00\\x01\\x00', '\\x01\\x00\\x01', '\\x00\\x00\\x01'], substring='\\x00\\x00\\x01'),\n   tasks.HumanEval_7.reference.filter_by_substring : returns ['\\x01\\x03\\x00\\x00\\x01', '\\x00\\x00\\x01']\n  tasks.HumanEval_7.mutants.m1.filter_by_substring : returns ['\\x00\\x00\\x01']"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "filter inverted (keeps strings without the substring)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        "a"
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_7.reference.filter_by_substring tasks.HumanEval_7.mutants.m2.filter_by_substring --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (strings=['', '\\x01\\x00\\x00', '', '', '\\x01\\x00\\x00'], substring='\\x01\\x00\\x00'),\n   tasks.HumanEval_7.reference.filter_by_substring : returns ['\\x01\\x00\\x00', '\\x01\\x00\\x00']\n  tasks.HumanEval_7.mutants.m2.filter_by_substring : returns ['', '', '']"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "containment reversed (x in substring)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        "ab"
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_7.reference.filter_by_substring tasks.HumanEval_7.mutants.m3.filter_by_substring --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (strings=['', '', '\\x00', '\\x02', '', '\\x00'], substring='\\x02'),\n   tasks.HumanEval_7.reference.filter_by_substring : returns ['\\x02']\n  tasks.HumanEval_7.mutants.m3.filter_by_substring : returns ['', '', '\\x02', '']"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "case-insensitive match",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [],
+      "mutant": [
+        "A"
+      ],
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_7.reference.filter_by_substring tasks.HumanEval_7.mutants.m4.filter_by_substring --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (strings=['\u1e23'], substring='\u1e22'),\n   tasks.HumanEval_7.reference.filter_by_substring : returns []\n  tasks.HumanEval_7.mutants.m4.filter_by_substring : returns ['\u1e23']"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "duplicate results removed",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        "a",
+        "a"
+      ],
+      "mutant": [
+        "a"
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_7.reference.filter_by_substring tasks.HumanEval_7.mutants.m5.filter_by_substring --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (strings=['', '\\x00', '', '\\x00', ''], substring='\\x00'),\n   tasks.HumanEval_7.reference.filter_by_substring : returns ['\\x00', '\\x00']\n  tasks.HumanEval_7.mutants.m5.filter_by_substring : returns ['\\x00']"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "last string never examined",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        "a"
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_7.reference.filter_by_substring tasks.HumanEval_7.mutants.m6.filter_by_substring --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (strings=['', '', '', '', '\\x00', '', ''], substring=''),\n   tasks.HumanEval_7.reference.filter_by_substring : returns ['', '', '', '', '\\x00', '', '']\n  tasks.HumanEval_7.mutants.m6.filter_by_substring : returns ['', '', '', '', '\\x00', '']\nGiven: (strings=['', '\\x00\\x00', '\\x00\\x00', '\\x01\\x00'], substring='\\x01'),\n   tasks.HumanEval_7.reference.filter_by_substring : returns ['\\x01\\x00']\n  tasks.HumanEval_7.mutants.m6.filter_by_substring : returns []"
+    }
+  }
+]

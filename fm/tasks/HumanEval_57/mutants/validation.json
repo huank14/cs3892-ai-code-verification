@@ -1,0 +1,116 @@
+[
+  {
+    "id": "m1",
+    "category": "strict monotonicity required",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": true,
+      "mutant": false,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_57.reference.monotonic tasks.HumanEval_57.mutants.m1.monotonic --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=[512, <AddressInfo.AI_V4MAPPED_CFG: 512>, <AddressInfo.AI_NUMERICHOST: 4>]),\n   tasks.HumanEval_57.reference.monotonic : returns True\n  tasks.HumanEval_57.mutants.m1.monotonic : returns False"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "decreasing lists not accepted",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": true,
+      "mutant": false,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_57.reference.monotonic tasks.HumanEval_57.mutants.m2.monotonic --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x01', '']),\n   tasks.HumanEval_57.reference.monotonic : returns True\n  tasks.HumanEval_57.mutants.m2.monotonic : returns False"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "only the first and last elements compared",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": false,
+      "mutant": true,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_57.reference.monotonic tasks.HumanEval_57.mutants.m3.monotonic --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['oo\\x01', '', <EnumCheck.UNIQUE: 'one name per value'>, <EnumCheck.CONTINUOUS: 'no skipped integer values'>]),\n   tasks.HumanEval_57.reference.monotonic : returns False\n  tasks.HumanEval_57.mutants.m3.monotonic : returns True\nGiven: (l=[]),\n   tasks.HumanEval_57.reference.monotonic : returns True\n  tasks.HumanEval_57.mutants.m3.monotonic : raises IndexError()"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "both directions required (or becomes and)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": true,
+      "mutant": false,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_57.reference.monotonic tasks.HumanEval_57.mutants.m4.monotonic --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', '']),\n   tasks.HumanEval_57.reference.monotonic : returns True\n  tasks.HumanEval_57.mutants.m4.monotonic : returns False\nGiven: (l=[<BufferFlags.READ: 256>, 257]),\n   tasks.HumanEval_57.reference.monotonic : returns True\n  tasks.HumanEval_57.mutants.m4.monotonic : returns False"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "last element ignored",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": false,
+      "mutant": true,
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_57.reference.monotonic tasks.HumanEval_57.mutants.m5.monotonic --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['\\x00', '', '\\x00\\x01']),\n   tasks.HumanEval_57.reference.monotonic : returns False\n  tasks.HumanEval_57.mutants.m5.monotonic : returns True"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "duplicates removed before comparing (ties rejected)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": true,
+      "mutant": false,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_57.reference.monotonic tasks.HumanEval_57.mutants.m6.monotonic --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=[1, 1, 0]),\n   tasks.HumanEval_57.reference.monotonic : returns True\n  tasks.HumanEval_57.mutants.m6.monotonic : returns False"
+    }
+  }
+]

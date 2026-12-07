@@ -1,0 +1,105 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "duplicates not removed",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          1
+        ]
+      ],
+      "expected": null,
+      "actual": 1
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "smallest value returned",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": 2,
+      "actual": 1
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "second largest value returned",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2,
+          5,
+          9
+        ]
+      ],
+      "expected": 2,
+      "actual": 5
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "single distinct value not handled (< 2 becomes < 1)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": null,
+      "actual": "raises"
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "0 returned as None (truthiness test)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          -1,
+          0
+        ]
+      ],
+      "expected": 0,
+      "actual": null
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "crashes when there is no second value",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          1
+        ]
+      ],
+      "expected": null,
+      "actual": "raises"
+    },
+    "witness_within_analysis_bound": true
+  }
+]

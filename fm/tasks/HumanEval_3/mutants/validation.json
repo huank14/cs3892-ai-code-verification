@@ -1,0 +1,116 @@
+[
+  {
+    "id": "m1",
+    "category": "balance of exactly zero counted as below zero (< becomes <=)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": false,
+      "mutant": true,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_3.reference.below_zero tasks.HumanEval_3.mutants.m1.below_zero --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (operations=[401, 400, 400, 400, 400, 17869, 400, 400, 400, 400, 17869, -39339]),\n   tasks.HumanEval_3.reference.below_zero : returns False\n  tasks.HumanEval_3.mutants.m1.below_zero : returns True"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "only the final balance is checked",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": true,
+      "mutant": false,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_3.reference.below_zero tasks.HumanEval_3.mutants.m2.below_zero --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (operations=[12879, 12879, 12879, 12879, 12879, 12879, 8016, -85291, 15809, 30056, 17869, 400, 400]),\n   tasks.HumanEval_3.reference.below_zero : returns True\n  tasks.HumanEval_3.mutants.m2.below_zero : returns False"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "balance starts at 1 instead of 0",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": true,
+      "mutant": false,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_3.reference.below_zero tasks.HumanEval_3.mutants.m3.below_zero --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (operations=[400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 17869, -21870]),\n   tasks.HumanEval_3.reference.below_zero : returns True\n  tasks.HumanEval_3.mutants.m3.below_zero : returns False"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "first operation skipped",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": true,
+      "mutant": false,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_3.reference.below_zero tasks.HumanEval_3.mutants.m4.below_zero --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (operations=[12880, 400, 400, 400, 17869, -19070, 400, 400, 400, 400, 400]),\n   tasks.HumanEval_3.reference.below_zero : returns False\n  tasks.HumanEval_3.mutants.m4.below_zero : returns True\nGiven: (operations=[-1, 400, 400, 400, 400, 400, 400, 400, 400, 400]),\n   tasks.HumanEval_3.reference.below_zero : returns True\n  tasks.HumanEval_3.mutants.m4.below_zero : returns False"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "balance tested before the operation is applied",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": true,
+      "mutant": false,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_3.reference.below_zero tasks.HumanEval_3.mutants.m5.below_zero --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (operations=[400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 17869, -23070]),\n   tasks.HumanEval_3.reference.below_zero : returns True\n  tasks.HumanEval_3.mutants.m5.below_zero : returns False"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "single negative operation treated as falling below zero",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": false,
+      "mutant": true,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_3.reference.below_zero tasks.HumanEval_3.mutants.m6.below_zero --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (operations=[5685, 400, -1, 400, 400, 400, 400, 400, 400, 400]),\n   tasks.HumanEval_3.reference.below_zero : returns False\n  tasks.HumanEval_3.mutants.m6.below_zero : returns True"
+    }
+  }
+]

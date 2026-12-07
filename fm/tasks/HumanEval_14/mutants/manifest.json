@@ -1,0 +1,118 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "prefixes shifted by one: empty prefix included, full string missing",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "ab"
+      ],
+      "expected": [
+        "a",
+        "ab"
+      ],
+      "actual": [
+        "",
+        "a"
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "full string missing",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "ab"
+      ],
+      "expected": [
+        "a",
+        "ab"
+      ],
+      "actual": [
+        "a"
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "suffixes instead of prefixes",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "ab"
+      ],
+      "expected": [
+        "a",
+        "ab"
+      ],
+      "actual": [
+        "ab",
+        "b"
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "longest to shortest",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "ab"
+      ],
+      "expected": [
+        "a",
+        "ab"
+      ],
+      "actual": [
+        "ab",
+        "a"
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "empty prefix added at the start",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "a"
+      ],
+      "expected": [
+        "a"
+      ],
+      "actual": [
+        "",
+        "a"
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "prefixes lower-cased",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "A"
+      ],
+      "expected": [
+        "A"
+      ],
+      "actual": [
+        "a"
+      ]
+    },
+    "witness_within_analysis_bound": true
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "task_id": "HumanEval/120",
+  "entry_point": "maximum",
+  "source": "openai/human-eval",
+  "dataset_file": "ai/data/eval-only-human-eval-final-v2.jsonl.gz",
+  "analysis_bound": [
+    "len(arr) <= 4"
+  ],
+  "analysis_bound_note": "Harness-level small-scope bound, prepended as the first pre: for every contract in --bounded runs. Verdicts then hold only for inputs within the bound."
+}

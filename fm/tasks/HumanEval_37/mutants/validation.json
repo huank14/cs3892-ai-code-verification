@@ -1,0 +1,159 @@
+[
+  {
+    "id": "m1",
+    "category": "odd-index values sorted instead of even-index values",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "mutant": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_37.reference.sort_even tasks.HumanEval_37.mutants.m1.sort_even --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', '']),\n   tasks.HumanEval_37.reference.sort_even : returns ['', '', '\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00']\n  tasks.HumanEval_37.mutants.m1.sort_even : returns ['\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', '', '']"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "even-index values sorted in descending order",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        0,
+        2
+      ],
+      "mutant": [
+        2,
+        0,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_37.reference.sort_even tasks.HumanEval_37.mutants.m2.sort_even --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['', '\\x01\\x00\\x01\\x00\\x00\\x00\\x00']),\n   tasks.HumanEval_37.reference.sort_even : returns ['', '\\x01\\x00\\x01\\x00\\x00\\x00\\x00', '\\x01\\x00\\x01\\x00\\x00\\x00\\x00']\n  tasks.HumanEval_37.mutants.m2.sort_even : returns ['\\x01\\x00\\x01\\x00\\x00\\x00\\x00', '\\x01\\x00\\x01\\x00\\x00\\x00\\x00', '']"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "last even-index value dropped for odd lengths",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_37.reference.sort_even tasks.HumanEval_37.mutants.m3.sort_even --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['\\x00\\x00\\x00\\x00', '\\x00\\x00\\x02']),\n   tasks.HumanEval_37.reference.sort_even : returns ['\\x00\\x00\\x00\\x00', '\\x00\\x00\\x02', '\\x00\\x00\\x02']\n  tasks.HumanEval_37.mutants.m3.sort_even : returns ['\\x00\\x00\\x00\\x00', '\\x00\\x00\\x02']"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "smallest even-index value appended at the end instead of the largest",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        0,
+        2
+      ],
+      "mutant": [
+        1,
+        0,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_37.reference.sort_even tasks.HumanEval_37.mutants.m4.sort_even --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['\\x00\\x00\\x01', '\\x00\\x00\\x01', '\\x01']),\n   tasks.HumanEval_37.reference.sort_even : returns ['\\x00\\x00\\x01', '\\x00\\x00\\x01', '\\x00\\x00\\x01', '\\x01', '\\x01']\n  tasks.HumanEval_37.mutants.m4.sort_even : returns ['\\x00\\x00\\x01', '\\x00\\x00\\x01', '\\x00\\x00\\x01', '\\x01', '\\x00\\x00\\x01']"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "whole list sorted",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        0,
+        2,
+        1
+      ],
+      "mutant": [
+        0,
+        1,
+        2
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_37.reference.sort_even tasks.HumanEval_37.mutants.m5.sort_even --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=[<EnumCheck.UNIQUE: 'one name per value'>, 'one name per value']),\n   tasks.HumanEval_37.reference.sort_even : returns [<EnumCheck.UNIQUE: 'one name per value'>, 'one name per value', 'one name per value']\n  tasks.HumanEval_37.mutants.m5.sort_even : returns [<EnumCheck.UNIQUE: 'one name per value'>, 'one name per value']"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "extra element appended for even lengths (> becomes >=)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        0
+      ],
+      "mutant": [
+        1,
+        0,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_37.reference.sort_even tasks.HumanEval_37.mutants.m6.sort_even --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=[]),\n   tasks.HumanEval_37.reference.sort_even : returns []\n  tasks.HumanEval_37.mutants.m6.sort_even : raises IndexError('list index out of range')"
+    }
+  }
+]

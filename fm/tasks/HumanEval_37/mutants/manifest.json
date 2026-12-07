@@ -1,0 +1,151 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "odd-index values sorted instead of even-index values",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          0,
+          2,
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "actual": [
+        0,
+        1,
+        0,
+        2
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "even-index values sorted in descending order",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        0,
+        2
+      ],
+      "actual": [
+        2,
+        0,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "last even-index value dropped for odd lengths",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "actual": []
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "smallest even-index value appended at the end instead of the largest",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        0,
+        2
+      ],
+      "actual": [
+        1,
+        0,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "whole list sorted",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          0,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        0,
+        2,
+        1
+      ],
+      "actual": [
+        0,
+        1,
+        2
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "extra element appended for even lengths (> becomes >=)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          0
+        ]
+      ],
+      "expected": [
+        1,
+        0
+      ],
+      "actual": [
+        1,
+        0,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  }
+]

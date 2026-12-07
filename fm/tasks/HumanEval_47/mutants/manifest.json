@@ -1,0 +1,109 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "list not sorted before taking the middle",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2,
+      "actual": 1
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "even length returns the lower middle value",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": 1.5,
+      "actual": 1
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "even-length average uses integer division",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          4
+        ]
+      ],
+      "expected": 2.5,
+      "actual": 2
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "odd length takes the element left of the middle",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": 2,
+      "actual": 1
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "even length averages the wrong pair",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": 2.5,
+      "actual": 3.5
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "mean instead of median for odd lengths",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2,
+          6
+        ]
+      ],
+      "expected": 2,
+      "actual": 3.0
+    },
+    "witness_within_analysis_bound": true
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "m1",
+    "category": "upper() instead of swapcase()",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": "a",
+      "mutant": "A",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_27.reference.flip_case tasks.HumanEval_27.mutants.m1.flip_case --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string='\u01f2'),\n   tasks.HumanEval_27.reference.flip_case : returns '\u01f2'\n  tasks.HumanEval_27.mutants.m1.flip_case : returns '\u01f1'"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "lower() instead of swapcase()",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": "A",
+      "mutant": "a",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_27.reference.flip_case tasks.HumanEval_27.mutants.m2.flip_case --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string='\u1f99'),\n   tasks.HumanEval_27.reference.flip_case : returns '\u1f99'\n  tasks.HumanEval_27.mutants.m2.flip_case : returns '\u1f91'"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "only lower-case letters flipped",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": "Ab",
+      "mutant": "AB",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_27.reference.flip_case tasks.HumanEval_27.mutants.m3.flip_case --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 8 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m4",
+    "category": "title() instead of swapcase()",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": "AB",
+      "mutant": "Ab",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_27.reference.flip_case tasks.HumanEval_27.mutants.m4.flip_case --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 8 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m5",
+    "category": "only the first character flipped",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": "aB",
+      "mutant": "ab",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_27.reference.flip_case tasks.HumanEval_27.mutants.m5.flip_case --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 9 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m6",
+    "category": "result reversed",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": "AB",
+      "mutant": "BA",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_27.reference.flip_case tasks.HumanEval_27.mutants.m6.flip_case --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (string='\u00bf\\U0001d4bc\\x00'),\n   tasks.HumanEval_27.reference.flip_case : returns '\u00bf\\U0001d4bc\\x00'\n  tasks.HumanEval_27.mutants.m6.flip_case : returns '\\x00\\U0001d4bc\u00bf'"
+    }
+  }
+]

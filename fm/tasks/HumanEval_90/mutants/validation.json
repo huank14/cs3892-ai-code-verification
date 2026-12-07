@@ -1,0 +1,116 @@
+[
+  {
+    "id": "m1",
+    "category": "duplicates not removed",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": null,
+      "mutant": 1,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_90.reference.next_smallest tasks.HumanEval_90.mutants.m1.next_smallest --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (lst='\\x00\\x00\\x00\\x01\\x02\\x00'),\n   tasks.HumanEval_90.reference.next_smallest : returns '\\x01'\n  tasks.HumanEval_90.mutants.m1.next_smallest : returns '\\x00'\nGiven: (lst='\\x01\\x01\\x01\\x01'),\n   tasks.HumanEval_90.reference.next_smallest : returns None\n  tasks.HumanEval_90.mutants.m1.next_smallest : returns '\\x01'"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "smallest value returned",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 2,
+      "mutant": 1,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_90.reference.next_smallest tasks.HumanEval_90.mutants.m2.next_smallest --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (lst='\\x00\\x01\\x00\\x02\\x00\\x01'),\n   tasks.HumanEval_90.reference.next_smallest : returns '\\x01'\n  tasks.HumanEval_90.mutants.m2.next_smallest : returns '\\x00'"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "second largest value returned",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 2,
+      "mutant": 5,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_90.reference.next_smallest tasks.HumanEval_90.mutants.m3.next_smallest --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (lst='\\x03\\x02\\x01\\x03\\x00\\x03\\x03\\x01'),\n   tasks.HumanEval_90.reference.next_smallest : returns '\\x01'\n  tasks.HumanEval_90.mutants.m3.next_smallest : returns '\\x02'"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "single distinct value not handled (< 2 becomes < 1)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": null,
+      "mutant_raised": "IndexError: list index out of range",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_90.reference.next_smallest tasks.HumanEval_90.mutants.m4.next_smallest --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (lst='\\x00\\x00\\x00'),\n   tasks.HumanEval_90.reference.next_smallest : returns None\n  tasks.HumanEval_90.mutants.m4.next_smallest : raises IndexError('list index out of range')"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "0 returned as None (truthiness test)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 0,
+      "mutant": null,
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_90.reference.next_smallest tasks.HumanEval_90.mutants.m5.next_smallest --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 307 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m6",
+    "category": "crashes when there is no second value",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": null,
+      "mutant_raised": "ValueError: min() iterable argument is empty",
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_90.reference.next_smallest tasks.HumanEval_90.mutants.m6.next_smallest --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (lst='\\x00\\x00\\x00\\x00'),\n   tasks.HumanEval_90.reference.next_smallest : returns None\n  tasks.HumanEval_90.mutants.m6.next_smallest : raises ValueError('min() iterable argument is empty')\nGiven: (lst=0),\n   tasks.HumanEval_90.reference.next_smallest : raises TypeError()\n  tasks.HumanEval_90.mutants.m6.next_smallest : returns None"
+    }
+  }
+]

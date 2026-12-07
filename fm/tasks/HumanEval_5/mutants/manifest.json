@@ -1,0 +1,140 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "trailing delimiter after the last element",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        0
+      ],
+      "expected": [
+        1,
+        0,
+        2
+      ],
+      "actual": [
+        1,
+        0,
+        2,
+        0
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "empty-list guard removed (crashes on [])",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [],
+        4
+      ],
+      "expected": [],
+      "actual": "raises"
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "last element dropped",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        4
+      ],
+      "expected": [
+        1,
+        4,
+        2
+      ],
+      "actual": [
+        1,
+        4
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "delimiter placed before each element instead of after",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        4
+      ],
+      "expected": [
+        1,
+        4,
+        2
+      ],
+      "actual": [
+        4,
+        1,
+        2
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "single-element list returns []",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          7
+        ],
+        4
+      ],
+      "expected": [
+        7
+      ],
+      "actual": []
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "element repeated instead of the delimiter",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        4
+      ],
+      "expected": [
+        1,
+        4,
+        2
+      ],
+      "actual": [
+        1,
+        1,
+        2
+      ]
+    },
+    "witness_within_analysis_bound": true
+  }
+]

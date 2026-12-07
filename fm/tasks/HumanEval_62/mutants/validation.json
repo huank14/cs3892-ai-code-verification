@@ -1,0 +1,140 @@
+[
+  {
+    "id": "m1",
+    "category": "constant term kept",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [],
+      "mutant": [
+        0
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_62.reference.derivative tasks.HumanEval_62.mutants.m1.derivative --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (xs=['\\x00', '\\x00', '', '\\x00', 0]),\n   tasks.HumanEval_62.reference.derivative : returns ['\\x00', '', '\\x00\\x00\\x00', 0]\n  tasks.HumanEval_62.mutants.m1.derivative : returns ['', '\\x00', '', '\\x00\\x00\\x00', 0]"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "exponent off by one ((i + 1) * x)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1
+      ],
+      "mutant": [
+        2
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_62.reference.derivative tasks.HumanEval_62.mutants.m2.derivative --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (xs=['\\x00\\x00', '', 0, '\\x00\\x00']),\n   tasks.HumanEval_62.reference.derivative : returns ['', 0, '\\x00\\x00\\x00\\x00\\x00\\x00']\n  tasks.HumanEval_62.mutants.m2.derivative : returns ['', 0, '\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00']"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "coefficients not multiplied by the exponent",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        0,
+        2
+      ],
+      "mutant": [
+        0,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_62.reference.derivative tasks.HumanEval_62.mutants.m3.derivative --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (xs=[0, '', '\\x00\\x00\\x00\\x00\\x00']),\n   tasks.HumanEval_62.reference.derivative : returns ['', '\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00']\n  tasks.HumanEval_62.mutants.m3.derivative : returns ['', '\\x00\\x00\\x00\\x00\\x00']"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "last term dropped",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_62.reference.derivative tasks.HumanEval_62.mutants.m4.derivative --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (xs=['', '', 0, 0, '', 0, '', 0, '', 0, 0]),\n   tasks.HumanEval_62.reference.derivative : returns ['', 0, 0, '', 0, '', 0, '', 0, 0]\n  tasks.HumanEval_62.mutants.m4.derivative : returns ['', 0, 0, '', 0, '', 0, '', 0]"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "each exponent multiplied with the previous coefficient",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        0
+      ],
+      "mutant": [
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_62.reference.derivative tasks.HumanEval_62.mutants.m5.derivative --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (xs=['\\x00\\x01\\x00\\x01\\x00\\x00\\x00\\x00\\x01\\x01\\x00\\x01', '\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00']),\n   tasks.HumanEval_62.reference.derivative : returns ['\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00']\n  tasks.HumanEval_62.mutants.m5.derivative : returns ['\\x00\\x01\\x00\\x01\\x00\\x00\\x00\\x00\\x01\\x01\\x00\\x01']"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "result reversed",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        2
+      ],
+      "mutant": [
+        2,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_62.reference.derivative tasks.HumanEval_62.mutants.m6.derivative --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (xs=['', '\\x01\\x00\\x00', '\\x01\\x00\\x00', '\\x01']),\n   tasks.HumanEval_62.reference.derivative : returns ['\\x01\\x00\\x00', '\\x01\\x00\\x00\\x01\\x00\\x00', '\\x01\\x01\\x01']\n  tasks.HumanEval_62.mutants.m6.derivative : returns ['\\x01\\x01\\x01', '\\x01\\x00\\x00\\x01\\x00\\x00', '\\x01\\x00\\x00']"
+    }
+  }
+]

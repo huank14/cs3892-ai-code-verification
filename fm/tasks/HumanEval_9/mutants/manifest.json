@@ -1,0 +1,132 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "rolling minimum instead of maximum",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "actual": [
+        1,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "current element appended instead of the running maximum",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        2,
+        2
+      ],
+      "actual": [
+        2,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "running maximum starts at 0 instead of the first element",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          -1
+        ]
+      ],
+      "expected": [
+        -1
+      ],
+      "actual": [
+        0
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "first element skipped",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": [
+        5
+      ],
+      "actual": []
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "global maximum used for every position",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "actual": [
+        2,
+        2
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "maximum by absolute value",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          -2
+        ]
+      ],
+      "expected": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        -2
+      ]
+    },
+    "witness_within_analysis_bound": true
+  }
+]

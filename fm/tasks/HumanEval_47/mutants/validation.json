@@ -1,0 +1,116 @@
+[
+  {
+    "id": "m1",
+    "category": "list not sorted before taking the middle",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 2,
+      "mutant": 1,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_47.reference.median tasks.HumanEval_47.mutants.m1.median --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=[]),\n   tasks.HumanEval_47.reference.median : raises IndexError('list index out of range')\n  tasks.HumanEval_47.mutants.m1.median : raises IndexError()"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "even length returns the lower middle value",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 1.5,
+      "mutant": 1,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_47.reference.median tasks.HumanEval_47.mutants.m2.median --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=[<_ParameterKind.VAR_KEYWORD: 4>, 5]),\n   tasks.HumanEval_47.reference.median : returns 4.5\n  tasks.HumanEval_47.mutants.m2.median : returns <_ParameterKind.VAR_KEYWORD: 4>"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "even-length average uses integer division",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 2.5,
+      "mutant": 2,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_47.reference.median tasks.HumanEval_47.mutants.m3.median --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=[<AddressFamily.AF_LINK: 18>, -19]),\n   tasks.HumanEval_47.reference.median : returns -0.5\n  tasks.HumanEval_47.mutants.m3.median : returns -1"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "odd length takes the element left of the middle",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 2,
+      "mutant": 1,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_47.reference.median tasks.HumanEval_47.mutants.m4.median --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=[-1, 0, 0]),\n   tasks.HumanEval_47.reference.median : returns 0\n  tasks.HumanEval_47.mutants.m4.median : returns -1"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "even length averages the wrong pair",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 2.5,
+      "mutant": 3.5,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_47.reference.median tasks.HumanEval_47.mutants.m5.median --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=[<Format.VALUE: 1>, 1, <AddressInfo.AI_CANONNAME: 2>, <AddressInfo.AI_NUMERICSERV: 4096>]),\n   tasks.HumanEval_47.reference.median : returns 1.5\n  tasks.HumanEval_47.mutants.m5.median : returns 2049.0"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "mean instead of median for odd lengths",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": 2,
+      "mutant": 3.0,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_47.reference.median tasks.HumanEval_47.mutants.m6.median --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l=['\\x00\\x00']),\n   tasks.HumanEval_47.reference.median : returns '\\x00\\x00'\n  tasks.HumanEval_47.mutants.m6.median : raises TypeError()"
+    }
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "m1",
+    "category": "k == 0 guard removed (arr[-0:] is the whole list)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [],
+      "mutant": [
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_120.reference.maximum tasks.HumanEval_120.mutants.m1.maximum --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (arr='', k=<_ParameterKind.POSITIONAL_ONLY: 0>),\n   tasks.HumanEval_120.reference.maximum : returns []\n  tasks.HumanEval_120.mutants.m1.maximum : raises AttributeError(\"'LazyIntSymbolicStr' object has no attribute 'sort'\")"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "k smallest values returned",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        2
+      ],
+      "mutant": [
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_120.reference.maximum tasks.HumanEval_120.mutants.m2.maximum --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 420 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m3",
+    "category": "k largest values in descending order",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        2
+      ],
+      "mutant": [
+        2,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_120.reference.maximum tasks.HumanEval_120.mutants.m3.maximum --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (arr='\\x01\\x00', k=<MsgFlag.MSG_DONTROUTE: 4>),\n   tasks.HumanEval_120.reference.maximum : raises AttributeError(\"'LazyIntSymbolicStr' object has no attribute 'sort'\")\n  tasks.HumanEval_120.mutants.m3.maximum : returns ['\\x01', '\\x00']"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "slice off by one (arr[-k + 1:])",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        2
+      ],
+      "mutant": [
+        1,
+        2
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_120.reference.maximum tasks.HumanEval_120.mutants.m4.maximum --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 418 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m5",
+    "category": "duplicates removed",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        2,
+        2
+      ],
+      "mutant": [
+        2
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_120.reference.maximum tasks.HumanEval_120.mutants.m5.maximum --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (arr='\\x00\\x01\\x01\\x03\\x01\\x02', k=5),\n   tasks.HumanEval_120.reference.maximum : raises AttributeError(\"'LazyIntSymbolicStr' object has no attribute 'sort'\")\n  tasks.HumanEval_120.mutants.m5.maximum : returns ['\\x00', '\\x01', '\\x02', '\\x03']"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "array not sorted before slicing",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        2
+      ],
+      "mutant": [
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_120.reference.maximum tasks.HumanEval_120.mutants.m6.maximum --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (arr='\\x00\\x00\\x01\\x01\\x01\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x04\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', k=2),\n   tasks.HumanEval_120.reference.maximum : raises AttributeError(\"'LazyIntSymbolicStr' object has no attribute 'sort'\")\n  tasks.HumanEval_120.mutants.m6.maximum : returns '\\x00\\x00'"
+    }
+  }
+]

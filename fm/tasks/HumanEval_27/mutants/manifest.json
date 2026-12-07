@@ -1,0 +1,86 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "upper() instead of swapcase()",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "A"
+      ],
+      "expected": "a",
+      "actual": "A"
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "lower() instead of swapcase()",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "a"
+      ],
+      "expected": "A",
+      "actual": "a"
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "only lower-case letters flipped",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "aB"
+      ],
+      "expected": "Ab",
+      "actual": "AB"
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "title() instead of swapcase()",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "ab"
+      ],
+      "expected": "AB",
+      "actual": "Ab"
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "only the first character flipped",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "Ab"
+      ],
+      "expected": "aB",
+      "actual": "ab"
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "result reversed",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "ab"
+      ],
+      "expected": "AB",
+      "actual": "BA"
+    },
+    "witness_within_analysis_bound": true
+  }
+]

@@ -1,0 +1,163 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "third-index values sorted in descending order",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          0,
+          0,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "actual": [
+        2,
+        0,
+        0,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "whole list sorted",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          0,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        0,
+        2,
+        1
+      ],
+      "actual": [
+        0,
+        1,
+        2
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "every second index sorted (step 2)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        -1
+      ],
+      "actual": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "indices counted from 1 (2, 5, ... sorted)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          2,
+          0,
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "actual": [
+        2,
+        0,
+        0,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "only the sorted third-index values returned",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          5
+        ]
+      ],
+      "expected": [
+        1,
+        5
+      ],
+      "actual": [
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "last element excluded from the slice",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          2,
+          0,
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "actual": [
+        2,
+        0,
+        0,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  }
+]

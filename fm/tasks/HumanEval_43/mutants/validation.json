@@ -1,0 +1,116 @@
+[
+  {
+    "id": "m1",
+    "category": "same position may be used twice",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": false,
+      "mutant": true,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_43.reference.pairs_sum_to_zero tasks.HumanEval_43.mutants.m1.pairs_sum_to_zero --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 72 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m2",
+    "category": "only adjacent pairs checked",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": true,
+      "mutant": false,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_43.reference.pairs_sum_to_zero tasks.HumanEval_43.mutants.m2.pairs_sum_to_zero --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 82 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m3",
+    "category": "last element never used as the second element",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": true,
+      "mutant": false,
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_43.reference.pairs_sum_to_zero tasks.HumanEval_43.mutants.m3.pairs_sum_to_zero --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 64 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m4",
+    "category": "looks for equal values instead of opposite values",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": false,
+      "mutant": true,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_43.reference.pairs_sum_to_zero tasks.HumanEval_43.mutants.m4.pairs_sum_to_zero --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l='\\x01\\x02\\x00\\x03\\x04\\x00\\x00'),\n   tasks.HumanEval_43.reference.pairs_sum_to_zero : returns False\n  tasks.HumanEval_43.mutants.m4.pairs_sum_to_zero : returns True"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "value-based check (a single 0 counts as a pair)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": false,
+      "mutant": true,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_43.reference.pairs_sum_to_zero tasks.HumanEval_43.mutants.m5.pairs_sum_to_zero --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l='\\x00\\x00\\x00'),\n   tasks.HumanEval_43.reference.pairs_sum_to_zero : returns False\n  tasks.HumanEval_43.mutants.m5.pairs_sum_to_zero : raises TypeError(\"bad operand type for unary -: 'str'\")"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "negative sum accepted (== 0 becomes <= 0)",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": false,
+      "mutant": true,
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_43.reference.pairs_sum_to_zero tasks.HumanEval_43.mutants.m6.pairs_sum_to_zero --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (l='\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01'),\n   tasks.HumanEval_43.reference.pairs_sum_to_zero : returns False\n  tasks.HumanEval_43.mutants.m6.pairs_sum_to_zero : raises TypeError()"
+    }
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "m1",
+    "category": "rolling minimum instead of maximum",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        2
+      ],
+      "mutant": [
+        1,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_9.reference.rolling_max tasks.HumanEval_9.mutants.m1.rolling_max --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[12180, 12180, -47924, -47925, 12181, 12182, -47525, -47525]),\n   tasks.HumanEval_9.reference.rolling_max : returns [12180, 12180, 12180, 12180, 12181, 12182, 12182, 12182]\n  tasks.HumanEval_9.mutants.m1.rolling_max : returns [12180, 12180, -47924, -47925, -47925, -47925, -47925, -47925]"
+    }
+  },
+  {
+    "id": "m2",
+    "category": "current element appended instead of the running maximum",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        2,
+        2
+      ],
+      "mutant": [
+        2,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_9.reference.rolling_max tasks.HumanEval_9.mutants.m2.rolling_max --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[32409, -32409, -400, -400, -400, -400, -400, -400, -400, -400, 32410]),\n   tasks.HumanEval_9.reference.rolling_max : returns [32409, 32409, 32409, 32409, 32409, 32409, 32409, 32409, 32409, 32409, 32410]\n  tasks.HumanEval_9.mutants.m2.rolling_max : returns [32409, -32409, -400, -400, -400, -400, -400, -400, -400, -400, 32410]"
+    }
+  },
+  {
+    "id": "m3",
+    "category": "running maximum starts at 0 instead of the first element",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        -1
+      ],
+      "mutant": [
+        0
+      ],
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_9.reference.rolling_max tasks.HumanEval_9.mutants.m3.rolling_max --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[-17870, -33679, -25514, -25886, -30749, -33953, -47926, 401, -400, 402]),\n   tasks.HumanEval_9.reference.rolling_max : returns [-17870, -17870, -17870, -17870, -17870, -17870, -17870, 401, 401, 402]\n  tasks.HumanEval_9.mutants.m3.rolling_max : returns [0, 0, 0, 0, 0, 0, 0, 401, 401, 402]"
+    }
+  },
+  {
+    "id": "m4",
+    "category": "first element skipped",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        5
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_9.reference.rolling_max tasks.HumanEval_9.mutants.m4.rolling_max --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[32409, 17869, -400, -400, -400, -400, -400, -400, -400, -400, -400]),\n   tasks.HumanEval_9.reference.rolling_max : returns [32409, 32409, 32409, 32409, 32409, 32409, 32409, 32409, 32409, 32409, 32409]\n  tasks.HumanEval_9.mutants.m4.rolling_max : returns [17869, 17869, 17869, 17869, 17869, 17869, 17869, 17869, 17869, 17869]"
+    }
+  },
+  {
+    "id": "m5",
+    "category": "global maximum used for every position",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        2
+      ],
+      "mutant": [
+        2,
+        2
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_9.reference.rolling_max tasks.HumanEval_9.mutants.m5.rolling_max --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[17869, -17869, -17869, -17869, -17869, -17869, -17869, -17869, -17869, -17869, -17869, -17869, 17870]),\n   tasks.HumanEval_9.reference.rolling_max : returns [17869, 17869, 17869, 17869, 17869, 17869, 17869, 17869, 17869, 17869, 17869, 17869, 17870]\n  tasks.HumanEval_9.mutants.m5.rolling_max : returns [17870, 17870, 17870, 17870, 17870, 17870, 17870, 17870, 17870, 17870, 17870, 17870, 17870]"
+    }
+  },
+  {
+    "id": "m6",
+    "category": "maximum by absolute value",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        1,
+        1
+      ],
+      "mutant": [
+        1,
+        -2
+      ],
+      "passes_official_tests": true
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_9.reference.rolling_max tasks.HumanEval_9.mutants.m6.rolling_max --per_condition_timeout=20.0",
+      "exit_code": 1,
+      "output": "Given: (numbers=[-13713, -13714, -13715, -13716, -13716, -13717]),\n   tasks.HumanEval_9.reference.rolling_max : returns [-13713, -13713, -13713, -13713, -13713, -13713]\n  tasks.HumanEval_9.mutants.m6.rolling_max : returns [-13713, -13714, -13715, -13716, -13716, -13717]"
+    }
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "keeps one copy of each value (deduplication)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          1
+        ]
+      ],
+      "expected": [],
+      "actual": [
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "count threshold wrong: nothing survives (<= 1 becomes < 1)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "actual": []
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "filter removed: every element kept",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": [],
+      "actual": [
+        1,
+        1,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "output sorted instead of in input order",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        2,
+        1
+      ],
+      "actual": [
+        1,
+        2
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "only adjacent duplicates removed",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "actual": [
+        1,
+        2,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "values occurring twice are kept",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          1
+        ]
+      ],
+      "expected": [],
+      "actual": [
+        1,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  }
+]

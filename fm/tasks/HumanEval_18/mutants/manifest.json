@@ -1,0 +1,92 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "non-overlapping count (str.count)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "aaa",
+        "aa"
+      ],
+      "expected": 2,
+      "actual": 1
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "last start position never checked",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "a",
+        "a"
+      ],
+      "expected": 1,
+      "actual": 0
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "stops after the first occurrence",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "aa",
+        "a"
+      ],
+      "expected": 2,
+      "actual": 1
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "case-insensitive comparison",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "A",
+        "a"
+      ],
+      "expected": 0,
+      "actual": 1
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "scan advances by len(substring)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "xaa",
+        "aa"
+      ],
+      "expected": 1,
+      "actual": 0
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "counts characters of string that occur in substring",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "ab",
+        "ab"
+      ],
+      "expected": 1,
+      "actual": 2
+    },
+    "witness_within_analysis_bound": true
+  }
+]

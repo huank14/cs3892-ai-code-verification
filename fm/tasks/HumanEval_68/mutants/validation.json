@@ -1,0 +1,146 @@
+[
+  {
+    "id": "m1",
+    "category": "ties resolved to the largest index",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        0,
+        0
+      ],
+      "mutant": [
+        0,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_68.reference.pluck tasks.HumanEval_68.mutants.m1.pluck --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 376 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m2",
+    "category": "odd values plucked instead of even values",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [],
+      "mutant": [
+        1,
+        0
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_68.reference.pluck tasks.HumanEval_68.mutants.m2.pluck --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 374 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m3",
+    "category": "smallest value of the whole array returned",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        2,
+        1
+      ],
+      "mutant": [
+        1,
+        0
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_68.reference.pluck tasks.HumanEval_68.mutants.m3.pluck --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 367 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m4",
+    "category": "index taken within the list of even values",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        2,
+        1
+      ],
+      "mutant": [
+        2,
+        0
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_68.reference.pluck tasks.HumanEval_68.mutants.m4.pluck --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 368 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m5",
+    "category": "0 not treated as even",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        0,
+        0
+      ],
+      "mutant": [],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_68.reference.pluck tasks.HumanEval_68.mutants.m5.pluck --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 378 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  },
+  {
+    "id": "m6",
+    "category": "largest even value plucked",
+    "valid": true,
+    "has_witness": true,
+    "reference_matches_expected": true,
+    "mutant_matches_actual": true,
+    "expected_differs_from_actual": true,
+    "observed": {
+      "reference": [
+        2,
+        0
+      ],
+      "mutant": [
+        4,
+        1
+      ],
+      "passes_official_tests": false
+    },
+    "diffbehavior": {
+      "command": "/Users/zoeytang/Desktop/2026 Fall/Project/course_project/cs3892-ai-code-verification/fm/.venv/bin/python -m crosshair diffbehavior tasks.HumanEval_68.reference.pluck tasks.HumanEval_68.mutants.m6.pluck --per_condition_timeout=20.0",
+      "exit_code": 0,
+      "output": "No differences found. (attempted 386 iterations)\nConsider increasing the --max_uninteresting_iterations option."
+    }
+  }
+]

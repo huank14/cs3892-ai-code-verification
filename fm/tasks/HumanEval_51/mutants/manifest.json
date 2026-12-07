@@ -1,0 +1,86 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "upper-case vowels kept",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "A"
+      ],
+      "expected": "",
+      "actual": "A"
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "\"y\" treated as a vowel",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "y"
+      ],
+      "expected": "y",
+      "actual": ""
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "keeps only the vowels",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "b"
+      ],
+      "expected": "b",
+      "actual": ""
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "\"u\" missing from the vowel list",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "u"
+      ],
+      "expected": "",
+      "actual": "u"
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "whitespace removed as well",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "b c"
+      ],
+      "expected": "b c",
+      "actual": "bc"
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "first character always dropped",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "ba"
+      ],
+      "expected": "b",
+      "actual": ""
+    },
+    "witness_within_analysis_bound": true
+  }
+]

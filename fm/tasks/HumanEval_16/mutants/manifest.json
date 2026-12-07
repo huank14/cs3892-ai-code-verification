@@ -1,0 +1,86 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "case-sensitive count",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "aA"
+      ],
+      "expected": 1,
+      "actual": 2
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "length counted instead of distinct characters",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "aa"
+      ],
+      "expected": 1,
+      "actual": 2
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "only letters counted",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "a1"
+      ],
+      "expected": 2,
+      "actual": 1
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "empty string counted as 1",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        ""
+      ],
+      "expected": 0,
+      "actual": 1
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "only characters that occur once are counted",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "aab"
+      ],
+      "expected": 2,
+      "actual": 1
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "spaces not counted",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "a b"
+      ],
+      "expected": 3,
+      "actual": 2
+    },
+    "witness_within_analysis_bound": true
+  }
+]

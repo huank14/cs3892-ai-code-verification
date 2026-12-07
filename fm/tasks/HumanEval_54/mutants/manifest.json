@@ -1,0 +1,92 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "multiplicity compared (sorted strings)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "a",
+        "aa"
+      ],
+      "expected": true,
+      "actual": false
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "only checks s0 is a subset of s1",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "a",
+        "ab"
+      ],
+      "expected": false,
+      "actual": true
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "case-insensitive comparison",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "a",
+        "A"
+      ],
+      "expected": false,
+      "actual": true
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "compares the number of distinct characters only",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "a",
+        "b"
+      ],
+      "expected": false,
+      "actual": true
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "last character of s1 ignored",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "a",
+        "a"
+      ],
+      "expected": true,
+      "actual": false
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "only checks s1 is a subset of s0",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        "ab",
+        "a"
+      ],
+      "expected": false,
+      "actual": true
+    },
+    "witness_within_analysis_bound": true
+  }
+]

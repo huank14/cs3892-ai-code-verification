@@ -1,0 +1,151 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "duplicates kept (list instead of set)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "result in the order of l1, not sorted",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "actual": [
+        2,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "union instead of intersection",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "expected": [],
+      "actual": [
+        1,
+        2
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "difference instead of intersection",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "actual": [
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "only equal positions compared",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "actual": []
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "sorted in descending order",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "actual": [
+        2,
+        1
+      ]
+    },
+    "witness_within_analysis_bound": true
+  }
+]

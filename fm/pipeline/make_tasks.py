@@ -2,7 +2,7 @@
 
 Writes reference.py (prompt + canonical solution), tests.py (official check()),
 task.json, and an empty mutants/manifest.json. Never overwrites existing files.
-Usage (from fm/): .venv/Scripts/python -m pipeline.make_tasks HumanEval/0 HumanEval/6 ...
+Usage (from fm/): .venv/Scripts/python -m pipeline.make_tasks [--data ../ai/data/<file>.jsonl.gz] HumanEval/0 HumanEval/6 ...
 """
 from __future__ import annotations
 
@@ -34,9 +34,13 @@ def main(task_ids: list[str], data: Path = DATA) -> None:
         write_new(d / 'tests.py', '# Official HumanEval tests (evaluation only).\n' + r['test'])
         write_new(d / 'task.json', json.dumps({'task_id': tid, 'entry_point': r['entry_point'],
                                                'source': 'openai/human-eval',
-                                               'dataset_file': DATA.relative_to(FM.parent).as_posix()}, indent=2) + '\n')
+                                               'dataset_file': Path(data).resolve().relative_to(FM.parent).as_posix()}, indent=2) + '\n')
         write_new(d / 'mutants' / 'manifest.json', '[]\n')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    args = sys.argv[1:]
+    if args[:1] == ['--data']:
+        main(args[2:], Path(args[1]))
+    else:
+        main(args)

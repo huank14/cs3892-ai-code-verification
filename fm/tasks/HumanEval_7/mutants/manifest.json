@@ -1,0 +1,121 @@
+[
+  {
+    "id": "m1",
+    "file": "m1.py",
+    "category": "prefix match instead of containment",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          "ba"
+        ],
+        "a"
+      ],
+      "expected": [
+        "ba"
+      ],
+      "actual": []
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m2",
+    "file": "m2.py",
+    "category": "filter inverted (keeps strings without the substring)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          "a"
+        ],
+        "a"
+      ],
+      "expected": [
+        "a"
+      ],
+      "actual": []
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m3",
+    "file": "m3.py",
+    "category": "containment reversed (x in substring)",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          "ab"
+        ],
+        "a"
+      ],
+      "expected": [
+        "ab"
+      ],
+      "actual": []
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m4",
+    "file": "m4.py",
+    "category": "case-insensitive match",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          "A"
+        ],
+        "a"
+      ],
+      "expected": [],
+      "actual": [
+        "A"
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m5",
+    "file": "m5.py",
+    "category": "duplicate results removed",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          "a",
+          "a"
+        ],
+        "a"
+      ],
+      "expected": [
+        "a",
+        "a"
+      ],
+      "actual": [
+        "a"
+      ]
+    },
+    "witness_within_analysis_bound": true
+  },
+  {
+    "id": "m6",
+    "file": "m6.py",
+    "category": "last string never examined",
+    "author": "Zoey",
+    "witness": {
+      "args": [
+        [
+          "b",
+          "a"
+        ],
+        "a"
+      ],
+      "expected": [
+        "a"
+      ],
+      "actual": []
+    },
+    "witness_within_analysis_bound": true
+  }
+]
