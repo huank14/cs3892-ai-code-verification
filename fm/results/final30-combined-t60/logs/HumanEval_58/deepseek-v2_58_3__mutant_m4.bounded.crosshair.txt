@@ -1,0 +1,3 @@
+/home/tangk10/.venvs/cs3892-fm/bin/python -m crosshair check /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_58/deepseek-v2_58_3__mutant_m4__bounded.py --analysis_kind=PEP316 --report_all --per_condition_timeout=60.0
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_58/deepseek-v2_58_3__mutant_m4__bounded.py:31: error: false when calling common(['', '\x00'], ['']) (which returns ['\x00'])
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_58/deepseek-v2_58_3__mutant_m4__bounded.py:40: error: TypeError:  when calling common([0, '\x00'], [''])

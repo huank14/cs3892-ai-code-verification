@@ -1,0 +1,27 @@
+# Composed by fm/pipeline. contract=deepseek-v2_47_3 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/deepseek-v2/HumanEval_47_3.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_47/mutants/m1.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# Harness analysis bound (extra pre:): len(l) <= 4
+# --- contract helpers ---
+from typing import Union
+# --- implementation ---
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+# Mutant m1 of HumanEval/47 (Zoey): list not sorted before taking the middle
+
+
+def median(l: list) -> Union[int, float]:
+    """Return median of elements in the list l.
+
+    pre: len(l) <= 4
+    pre: len(l) > 0
+    post: __return__ == (sorted(l)[len(l) // 2] if len(l) % 2 == 1 else (sorted(l)[len(l) // 2 - 1] + sorted(l)[len(l) // 2]) / 2)
+
+    >>> median([3, 1, 2, 4, 5])
+    3
+    >>> median([-10, 4, 6, 1000, 10, 20])
+    15.0
+    """
+    if len(l) % 2 == 1:
+        return l[len(l) // 2]
+    else:
+        return (l[len(l) // 2 - 1] + l[len(l) // 2]) / 2.0

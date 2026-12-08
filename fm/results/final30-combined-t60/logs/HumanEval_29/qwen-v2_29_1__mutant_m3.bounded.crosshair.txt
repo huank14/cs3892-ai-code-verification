@@ -1,0 +1,7 @@
+/home/tangk10/.venvs/cs3892-fm/bin/python -m crosshair check /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_29/qwen-v2_29_1__mutant_m3__bounded.py --analysis_kind=PEP316 --report_all --per_condition_timeout=60.0
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_29/qwen-v2_29_1__mutant_m3__bounded.py:25: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_29/qwen-v2_29_1__mutant_m3__bounded.py:26: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_29/qwen-v2_29_1__mutant_m3__bounded.py:27: error: false when calling filter_by_prefix(['A'], 'a') (which returns ['A'])
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_29/qwen-v2_29_1__mutant_m3__bounded.py:28: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_29/qwen-v2_29_1__mutant_m3__bounded.py:29: error: false when calling filter_by_prefix(['Ḯ'], 'ḯ') (which returns ['Ḯ'])
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_29/qwen-v2_29_1__mutant_m3__bounded.py:30: error: false when calling filter_by_prefix(['Ꞥ'], 'ꞥ') (which returns ['Ꞥ'])

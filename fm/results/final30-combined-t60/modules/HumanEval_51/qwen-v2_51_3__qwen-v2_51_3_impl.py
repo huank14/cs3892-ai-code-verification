@@ -1,0 +1,28 @@
+# Composed by fm/pipeline. contract=qwen-v2_51_3 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_51_3.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_51_3.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+def remove_vowels(text: str) -> str:
+    """
+    remove_vowels is a function that takes string and returns string without vowels.
+    >>> remove_vowels('')
+    ''
+    >>> remove_vowels("abcdef\nghijklm")
+    'bcdf\nghjklm'
+    >>> remove_vowels('abcdef')
+    'bcdf'
+    >>> remove_vowels('aaaaa')
+    ''
+    >>> remove_vowels('aaBAA')
+    'B'
+    >>> remove_vowels('zbcd')
+    'zbcd'
+
+    Contract:
+        pre: isinstance(text, str)
+        post: isinstance(__return__, str)
+        post: all((c in text and c not in 'aeiouAEIOU') or (c not in 'aeiouAEIOU') for c in __return__)
+        post: len(__return__) == sum(1 for c in text if c not in 'aeiouAEIOU')
+        post: list(__return__) == [c for c in text if c not in 'aeiouAEIOU']
+    """
+    vowels = 'aeiouAEIOU'
+    return ''.join(c for c in text if c not in vowels)

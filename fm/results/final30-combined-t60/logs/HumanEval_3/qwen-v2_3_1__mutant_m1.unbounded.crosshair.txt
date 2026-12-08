@@ -1,0 +1,7 @@
+/home/tangk10/.venvs/cs3892-fm/bin/python -m crosshair check /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_3/qwen-v2_3_1__mutant_m1.py --analysis_kind=PEP316 --report_all --per_condition_timeout=60.0
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_3/qwen-v2_3_1__mutant_m1.py:15: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_3/qwen-v2_3_1__mutant_m1.py:16: error: false when calling below_zero([0]) (which returns True)
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_3/qwen-v2_3_1__mutant_m1.py:17: error: false when calling below_zero([0]) (which returns True)
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_3/qwen-v2_3_1__mutant_m1.py:18: error: false when calling below_zero([1]) (which returns False)
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_3/qwen-v2_3_1__mutant_m1.py:19: error: false when calling below_zero([]) (which returns False)
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_3/qwen-v2_3_1__mutant_m1.py:20: error: false when calling below_zero([]) (which returns False)

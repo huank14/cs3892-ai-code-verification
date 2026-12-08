@@ -1,0 +1,36 @@
+# Composed by fm/pipeline. contract=deepseek-v2_18_3 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/deepseek-v2/HumanEval_18_3.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_18/mutants/m3.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+from __future__ import annotations
+# --- implementation ---
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+# Mutant m3 of HumanEval/18 (Zoey): stops after the first occurrence
+
+
+def how_many_times(string: str, substring: str) -> int:
+    """Find how many times a given substring can be found in the original string.
+
+    Overlapping occurrences are counted.
+
+    pre: isinstance(string, str) and isinstance(substring, str)
+    post: isinstance(__return__, int)
+    post: __return__ == sum(1 for i in range(len(string) - len(substring) + 1) if string[i:i + len(substring)] == substring)
+
+    >>> how_many_times('', 'a')
+    0
+    >>> how_many_times('aaa', 'a')
+    3
+    >>> how_many_times('aaaa', 'aa')
+    3
+    >>> how_many_times('abc', '')
+    4
+    """
+    times = 0
+
+    for i in range(len(string) - len(substring) + 1):
+        if string[i:i+len(substring)] == substring:
+            times += 1
+            break
+
+    return times

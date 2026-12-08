@@ -1,0 +1,27 @@
+# Composed by fm/pipeline. contract=qwen-v2_7_3 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_7_3.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_7/mutants/m6.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+from typing import List
+# --- implementation ---
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+# Mutant m6 of HumanEval/7 (Zoey): last string never examined
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """Filter an input list of strings only for ones that contain given substring
+
+    pre: isinstance(strings, list) and all(isinstance(s, str) for s in strings) and isinstance(substring, str)
+    post: all(isinstance(s, str) for s in __return__)
+    post: all(substring in s for s in __return__)
+    post: all(s in strings for s in __return__)
+    post: len(__return__) == len([s for s in strings if substring in s])
+    post: __return__ == [s for s in strings if substring in s]
+
+    >>> filter_by_substring([], 'a')
+    []
+    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')
+    ['abc', 'bacd', 'array']
+    """
+    return [x for x in strings[:-1] if substring in x]

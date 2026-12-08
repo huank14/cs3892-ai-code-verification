@@ -1,0 +1,27 @@
+# Composed by fm/pipeline. contract=qwen-v2_29_3 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_29_3.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_29/reference.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+from typing import List
+# --- implementation ---
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+from typing import List
+
+
+def filter_by_prefix(strings: List[str], prefix: str) -> List[str]:
+    """Filter an input list of strings only for ones that start with a given prefix.
+
+    pre: all(isinstance(s, str) for s in strings)
+    pre: isinstance(prefix, str)
+    post: __return__ == [s for s in strings if s.startswith(prefix)]
+    post: all(isinstance(s, str) for s in __return__)
+    post: all(s.startswith(prefix) for s in __return__)
+    post: len(__return__) <= len(strings)
+    post: all(s in strings for s in __return__)
+    post: [s for s in strings if s.startswith(prefix)] == __return__
+    >>> filter_by_prefix([], 'a')
+    []
+    >>> filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')
+    ['abc', 'array']
+    """
+    return [x for x in strings if x.startswith(prefix)]

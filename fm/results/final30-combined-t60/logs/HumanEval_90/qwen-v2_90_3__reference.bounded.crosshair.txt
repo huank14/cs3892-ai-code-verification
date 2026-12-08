@@ -1,0 +1,9 @@
+/home/tangk10/.venvs/cs3892-fm/bin/python -m crosshair check /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_90/qwen-v2_90_3__reference__bounded.py --analysis_kind=PEP316 --report_all --per_condition_timeout=60.0
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_90/qwen-v2_90_3__reference__bounded.py:16: info: Confirmed over all paths.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_90/qwen-v2_90_3__reference__bounded.py:17: info: Confirmed over all paths.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_90/qwen-v2_90_3__reference__bounded.py:18: info: Confirmed over all paths.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_90/qwen-v2_90_3__reference__bounded.py:19: error: false when calling next_smallest([17868, 17869]) (which returns 17869)
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_90/qwen-v2_90_3__reference__bounded.py:20: info: Confirmed over all paths.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_90/qwen-v2_90_3__reference__bounded.py:21: error: false when calling next_smallest([3, 3])
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_90/qwen-v2_90_3__reference__bounded.py:22: error: false when calling next_smallest([0])
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_90/qwen-v2_90_3__reference__bounded.py:23: info: Confirmed over all paths.

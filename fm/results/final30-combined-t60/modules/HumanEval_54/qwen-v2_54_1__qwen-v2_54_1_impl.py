@@ -1,0 +1,12 @@
+# Composed by fm/pipeline. contract=qwen-v2_54_1 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_54_1.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_54_1.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+def same_chars(s0: str, s1: str) -> bool:
+    """
+    Check if two words have the same characters.
+
+    pre: isinstance(s0, str)
+    pre: isinstance(s1, str)
+    post: __return__ == (set(s0) == set(s1))
+    """
+    return set(s0) == set(s1)

@@ -1,0 +1,32 @@
+# Composed by fm/pipeline. contract=deepseek-v2_54_3 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/deepseek-v2/HumanEval_54_3.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_54/reference.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+from __future__ import annotations
+# --- implementation ---
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+
+
+def same_chars(s0: str, s1: str) -> bool:
+    """
+    Check if two words have the same characters.
+
+    pre: isinstance(s0, str)
+    pre: isinstance(s1, str)
+    post: isinstance(__return__, bool)
+    post: __return__ == (set(s0) == set(s1))
+
+    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddeddabc')
+    True
+    >>> same_chars('abcd', 'dddddddabc')
+    True
+    >>> same_chars('dddddddabc', 'abcd')
+    True
+    >>> same_chars('eabcd', 'dddddddabc')
+    False
+    >>> same_chars('abcd', 'dddddddabce')
+    False
+    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddddabc')
+    False
+    """
+    return set(s0) == set(s1)

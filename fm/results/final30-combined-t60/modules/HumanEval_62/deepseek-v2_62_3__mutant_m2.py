@@ -1,0 +1,21 @@
+# Composed by fm/pipeline. contract=deepseek-v2_62_3 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/deepseek-v2/HumanEval_62_3.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_62/mutants/m2.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+from __future__ import annotations
+# --- implementation ---
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+# Mutant m2 of HumanEval/62 (Zoey): exponent off by one ((i + 1) * x)
+
+
+def derivative(xs: list) -> list:
+    """Return the derivative of a polynomial represented by coefficients.
+
+    The polynomial is:
+        xs[0] + xs[1] * x + xs[2] * x**2 + ...
+
+    pre: isinstance(xs, list)
+    post: isinstance(__return__, list)
+    post: __return__ == [xs[i] * i for i in range(1, len(xs))]
+    """
+    return [((i + 1) * x) for i, x in enumerate(xs)][1:]

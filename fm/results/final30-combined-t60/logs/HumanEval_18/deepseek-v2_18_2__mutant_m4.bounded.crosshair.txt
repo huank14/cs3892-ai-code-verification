@@ -1,0 +1,4 @@
+/home/tangk10/.venvs/cs3892-fm/bin/python -m crosshair check /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_18/deepseek-v2_18_2__mutant_m4__bounded.py --analysis_kind=PEP316 --report_all --per_condition_timeout=60.0
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_18/deepseek-v2_18_2__mutant_m4__bounded.py:15: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_18/deepseek-v2_18_2__mutant_m4__bounded.py:16: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_18/deepseek-v2_18_2__mutant_m4__bounded.py:17: error: false when calling how_many_times('', '') (which returns 1)

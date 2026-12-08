@@ -1,0 +1,3 @@
+/home/tangk10/.venvs/cs3892-fm/bin/python -m crosshair check /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_34/deepseek-v2_34_2__mutant_m1__bounded.py --analysis_kind=PEP316 --report_all --per_condition_timeout=60.0
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_34/deepseek-v2_34_2__mutant_m1__bounded.py:23: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_34/deepseek-v2_34_2__mutant_m1__bounded.py:24: error: Error while evaluating post condition: TypeError:  when calling unique(['', 0, 0]) (which returns ['', 0])

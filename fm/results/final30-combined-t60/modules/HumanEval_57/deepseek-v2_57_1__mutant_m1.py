@@ -1,0 +1,22 @@
+# Composed by fm/pipeline. contract=deepseek-v2_57_1 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/deepseek-v2/HumanEval_57_1.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_57/mutants/m1.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+# Mutant m1 of HumanEval/57 (Zoey): strict monotonicity required
+
+
+def monotonic(l: list) -> bool:
+    """Return True if list elements are monotonically increasing or decreasing.
+
+    >>> monotonic([1, 2, 4, 20])
+    True
+    >>> monotonic([1, 20, 4, 10])
+    False
+    >>> monotonic([4, 1, 0, -10])
+    True
+
+    pre: isinstance(l, list)
+    post: isinstance(__return__, bool)
+    post: __return__ == (all(a <= b for a, b in zip(l, l[1:])) or all(a >= b for a, b in zip(l, l[1:])))
+    """
+    return all(a < b for a, b in zip(l, l[1:])) or all(a > b for a, b in zip(l, l[1:]))

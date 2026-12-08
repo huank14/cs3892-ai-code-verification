@@ -1,0 +1,15 @@
+# Composed by fm/pipeline. contract=human (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_29/human_contract.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_29/mutants/m2.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+# Mutant m2 of HumanEval/29 (Zoey): suffix match instead of prefix match
+from typing import List
+
+
+def filter_by_prefix(strings: list[str], prefix: str) -> list[str]:
+    """Keep each input string starting with the case-sensitive prefix.
+
+    pre: isinstance(strings, list) and all((isinstance(s, str) for s in strings)) and isinstance(prefix, str)
+    post: isinstance(__return__, list) and all(isinstance(s, str) for s in __return__) and __return__ == [s for s in __old__.strings if s.startswith(prefix)]
+    """
+    return [x for x in strings if x.endswith(prefix)]

@@ -1,0 +1,2 @@
+/home/tangk10/.venvs/cs3892-fm/bin/python -m crosshair check /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_33/human__qwen-v2_33_2_impl.py --analysis_kind=PEP316 --report_all --per_condition_timeout=60.0
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_33/human__qwen-v2_33_2_impl.py:19: error: false when calling sort_third([-17869, 400]) (which returns [-17869, 400])

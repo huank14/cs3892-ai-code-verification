@@ -1,0 +1,25 @@
+# Composed by fm/pipeline. contract=deepseek-v2_7_3 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/deepseek-v2/HumanEval_7_3.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_7/reference.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# Harness analysis bound (extra pre:): len(strings) <= 3 and all(len(s) <= 3 for s in strings) and len(substring) <= 2
+# --- contract helpers ---
+from typing import List
+# --- implementation ---
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """Filter an input list of strings only for ones that contain given substring.
+
+    >>> filter_by_substring([], 'a')
+    []
+    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')
+    ['abc', 'bacd', 'array']
+
+    pre: len(strings) <= 3 and all(len(s) <= 3 for s in strings) and len(substring) <= 2
+    pre: isinstance(strings, list) and all(isinstance(s, str) for s in strings) and isinstance(substring, str)
+    post: __return__ == [s for s in strings if substring in s]
+    post: isinstance(__return__, list) and all(isinstance(s, str) for s in __return__)
+    """
+    return [x for x in strings if substring in x]

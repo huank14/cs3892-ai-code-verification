@@ -1,0 +1,20 @@
+# Composed by fm/pipeline. contract=deepseek-v2_27_2 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/deepseek-v2/HumanEval_27_2.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/deepseek-v2/HumanEval_27_2.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+from __future__ import annotations
+# --- implementation ---
+from __future__ import annotations
+
+
+def flip_case(string: str) -> str:
+    """Flip lowercase characters to uppercase and uppercase to lowercase.
+
+    pre: isinstance(string, str)
+    post: isinstance(__return__, str)
+    post: __return__ == ''.join(ch.swapcase() for ch in string)
+
+    >>> flip_case('Hello')
+    'hELLO'
+    """
+    return string.swapcase()

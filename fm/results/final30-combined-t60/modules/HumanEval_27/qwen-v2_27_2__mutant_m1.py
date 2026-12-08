@@ -1,0 +1,25 @@
+# Composed by fm/pipeline. contract=qwen-v2_27_2 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_27_2.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_27/mutants/m1.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+from typing import Any
+# --- implementation ---
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+# Mutant m1 of HumanEval/27 (Zoey): upper() instead of swapcase()
+
+
+def flip_case(string: str) -> str:
+    """For a given string, flip lowercase characters to uppercase and uppercase to lowercase.
+
+    >>> flip_case('Hello')
+    'hELLO'
+
+    pre:
+        isinstance(string, str)
+    post:
+        isinstance(__return__, str)
+        len(__return__) == len(string)
+        __return__ == string.swapcase()
+        all(((c.islower() and __return__[i].isupper()) or (c.isupper() and __return__[i].islower()) or (not c.islower() and not c.isupper() and __return__[i] == c)) for i, c in enumerate(string))
+    """
+    return string.upper()

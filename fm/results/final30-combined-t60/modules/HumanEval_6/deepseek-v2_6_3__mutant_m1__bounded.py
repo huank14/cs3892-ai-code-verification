@@ -1,0 +1,61 @@
+# Composed by fm/pipeline. contract=deepseek-v2_6_3 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/deepseek-v2/HumanEval_6_3.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_6/mutants/m1.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# Harness analysis bound (extra pre:): len(paren_string) <= 4
+# --- contract helpers ---
+from typing import List
+def _is_balanced_parens(s: str) -> bool:
+    depth = 0
+    for ch in s:
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+            if depth < 0:
+                return False
+        else:
+            return False
+    return depth == 0
+def _max_depth(s: str) -> int:
+    depth = 0
+    max_depth = 0
+    for ch in s:
+        if ch == '(':
+            depth += 1
+            if depth > max_depth:
+                max_depth = depth
+        else:
+            depth -= 1
+    return max_depth
+# --- implementation ---
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+# Mutant m1 of HumanEval/6 (Zoey): final depth instead of peak depth (always 0 for a balanced group)
+from typing import List
+
+
+def parse_nested_parens(paren_string: str) -> List[int]:
+    """Return the maximum nesting depth for each space-separated parenthesis group.
+
+    pre: len(paren_string) <= 4
+    pre: isinstance(paren_string, str)
+    pre: all(_is_balanced_parens(group) for group in paren_string.split())
+    post: isinstance(__return__, list)
+    post: all(isinstance(x, int) for x in __return__)
+    post: __return__ == [_max_depth(group) for group in paren_string.split()]
+
+    >>> parse_nested_parens('(()()) ((())) () ((())()())')
+    [2, 3, 1, 3]
+    """
+    def parse_paren_group(s):
+        depth = 0
+        max_depth = 0
+        for c in s:
+            if c == '(':
+                depth += 1
+                max_depth = max(depth, max_depth)
+            else:
+                depth -= 1
+
+        return depth
+
+    return [parse_paren_group(x) for x in paren_string.split(' ') if x]

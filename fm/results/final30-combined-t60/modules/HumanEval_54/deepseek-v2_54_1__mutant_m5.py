@@ -1,0 +1,32 @@
+# Composed by fm/pipeline. contract=deepseek-v2_54_1 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/deepseek-v2/HumanEval_54_1.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_54/mutants/m5.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+from __future__ import annotations
+# --- implementation ---
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+# Mutant m5 of HumanEval/54 (Zoey): last character of s1 ignored
+
+
+def same_chars(s0: str, s1: str) -> bool:
+    """
+    Return whether two strings contain exactly the same set of characters.
+
+    pre: isinstance(s0, str) and isinstance(s1, str)
+    post: isinstance(__return__, bool)
+    post: __return__ == (set(s0) == set(s1))
+
+    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddeddabc')
+    True
+    >>> same_chars('abcd', 'dddddddabc')
+    True
+    >>> same_chars('dddddddabc', 'abcd')
+    True
+    >>> same_chars('eabcd', 'dddddddabc')
+    False
+    >>> same_chars('abcd', 'dddddddabce')
+    False
+    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddddabc')
+    False
+    """
+    return set(s0) == set(s1[:-1])

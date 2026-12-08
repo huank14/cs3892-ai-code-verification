@@ -1,0 +1,24 @@
+# Composed by fm/pipeline. contract=qwen-v2_7_1 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_7_1.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_7/mutants/m4.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+from typing import List
+# --- implementation ---
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+# Mutant m4 of HumanEval/7 (Zoey): case-insensitive match
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """
+    Filter an input list of strings only for ones that contain given substring.
+
+    pre: isinstance(strings, list)
+    pre: all(isinstance(s, str) for s in strings)
+    pre: isinstance(substring, str)
+    post: isinstance(__return__, list)
+    post: all(isinstance(s, str) for s in __return__)
+    post: all(substring in s for s in __return__)
+    post: __return__ == [s for s in strings if substring in s]
+    """
+    return [x for x in strings if substring.lower() in x.lower()]

@@ -1,0 +1,15 @@
+# Composed by fm/pipeline. contract=human (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_14/human_contract.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_14_1.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# Harness analysis bound (extra pre:): len(string) <= 4
+from typing import List
+
+
+def all_prefixes(string: str) -> list[str]:
+    """Return all nonempty prefixes from shortest to longest.
+
+    pre: len(string) <= 4
+    pre: isinstance(string, str)
+    post: isinstance(__return__, list) and all(isinstance(s, str) for s in __return__) and __return__ == [string[:end] for end in range(1, len(string) + 1)]
+    """
+    return [string[:i] for i in range(1, len(string) + 1)]

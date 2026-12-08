@@ -1,0 +1,14 @@
+# Composed by fm/pipeline. contract=human (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_18/human_contract.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_18/mutants/m1.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+# Mutant m1 of HumanEval/18 (Zoey): non-overlapping count (str.count)
+
+
+def how_many_times(string: str, substring: str) -> int:
+    """Count all starting positions, including overlapping matches.
+
+    pre: isinstance(string, str) and isinstance(substring, str) and (len(substring) > 0)
+    post: isinstance(__return__, int) and not isinstance(__return__, bool) and __return__ == sum(string[i:i + len(substring)] == substring for i in range(len(string) - len(substring) + 1))
+    """
+    return string.count(substring)

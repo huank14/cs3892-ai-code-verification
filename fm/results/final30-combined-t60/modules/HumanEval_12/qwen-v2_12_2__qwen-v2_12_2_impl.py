@@ -1,0 +1,24 @@
+# Composed by fm/pipeline. contract=qwen-v2_12_2 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_12_2.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_12_2.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+from typing import List, Optional
+# --- implementation ---
+from typing import List, Optional
+
+
+def longest(strings: List[str]) -> Optional[str]:
+    """
+    pre:
+        isinstance(strings, list) and all(isinstance(s, str) for s in strings)
+    post:
+        (len(strings) == 0) and (__return__ is None)
+        (len(strings) > 0) and (isinstance(__return__, str)) and (__return__ in strings) and (all(len(s) <= len(__return__) for s in strings)) and (strings.index(__return__) == min((i for i in range(len(strings)) if len(strings[i]) == len(__return__))))
+    """
+    if not strings:
+        return None
+    best_index = 0
+    for i in range(1, len(strings)):
+        if len(strings[i]) > len(strings[best_index]):
+            best_index = i
+    return strings[best_index]

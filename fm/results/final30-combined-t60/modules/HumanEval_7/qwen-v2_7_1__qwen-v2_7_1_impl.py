@@ -1,0 +1,22 @@
+# Composed by fm/pipeline. contract=qwen-v2_7_1 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_7_1.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_7_1.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+from typing import List
+# --- implementation ---
+from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """
+    Filter an input list of strings only for ones that contain given substring.
+
+    pre: isinstance(strings, list)
+    pre: all(isinstance(s, str) for s in strings)
+    pre: isinstance(substring, str)
+    post: isinstance(__return__, list)
+    post: all(isinstance(s, str) for s in __return__)
+    post: all(substring in s for s in __return__)
+    post: __return__ == [s for s in strings if substring in s]
+    """
+    return [s for s in strings if substring in s]

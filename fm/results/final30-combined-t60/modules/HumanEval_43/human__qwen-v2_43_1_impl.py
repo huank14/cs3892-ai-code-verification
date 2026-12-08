@@ -1,0 +1,22 @@
+# Composed by fm/pipeline. contract=human (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_43/human_contract.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_43_1.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+def _spec_int(x) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool)
+# --- implementation ---
+from typing import List
+
+
+def pairs_sum_to_zero(l: list[int]) -> bool:
+    """Decide whether two different positions sum to zero.
+
+    pre: isinstance(l, list) and all((_spec_int(x) for x in l))
+    post: isinstance(__return__, bool) and __return__ == any(-v in __old__.l[i + 1:] for i, v in enumerate(__old__.l))
+    """
+    seen = set()
+    for x in l:
+        if -x in seen:
+            return True
+        seen.add(x)
+    return False

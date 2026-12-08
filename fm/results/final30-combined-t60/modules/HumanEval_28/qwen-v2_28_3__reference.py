@@ -1,0 +1,19 @@
+# Composed by fm/pipeline. contract=qwen-v2_28_3 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_28_3.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_28/reference.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# --- contract helpers ---
+from typing import List
+# --- implementation ---
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+from typing import List
+
+
+def concatenate(strings: List[str]) -> str:
+    """Concatenate a list of strings into a single string.
+
+    pre: isinstance(strings, list)
+    pre: all(isinstance(s, str) for s in strings)
+    post: isinstance(__return__, str)
+    post: __return__ == "".join(strings)
+    """
+    return ''.join(strings)

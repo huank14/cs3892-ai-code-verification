@@ -1,0 +1,6 @@
+/home/tangk10/.venvs/cs3892-fm/bin/python -m crosshair check /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_16/qwen-v2_16_3__mutant_m2.py --analysis_kind=PEP316 --report_all --per_condition_timeout=60.0
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_16/qwen-v2_16_3__mutant_m2.py:20: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_16/qwen-v2_16_3__mutant_m2.py:21: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_16/qwen-v2_16_3__mutant_m2.py:22: error: false when calling count_distinct_characters('İ') (which returns 2)
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_16/qwen-v2_16_3__mutant_m2.py:23: error: false when calling count_distinct_characters('İ') (which returns 2)
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_16/qwen-v2_16_3__mutant_m2.py:24: info: Not confirmed.

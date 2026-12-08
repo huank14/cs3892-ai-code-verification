@@ -1,0 +1,874 @@
+{
+  "started_utc": "2026-12-08T05:41:19Z",
+  "argv": [
+    "/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/pipeline/run_matrix.py",
+    "--tasks",
+    "all",
+    "--contracts",
+    "*",
+    "--kinds",
+    "reference,mutant,qwen,self",
+    "--samples",
+    "/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/samples.json",
+    "--timeout",
+    "60",
+    "--workers",
+    "32",
+    "--mode",
+    "combined",
+    "--contract-signature",
+    "--out",
+    "results/final30-combined-t60"
+  ],
+  "per_condition_timeout": 60.0,
+  "workers": 32,
+  "jobs": 1631,
+  "mode": "combined",
+  "analysis_bounds": {
+    "HumanEval/0": [
+      "len(numbers) <= 3"
+    ],
+    "HumanEval/12": [
+      "len(strings) <= 3 and all(len(s) <= 3 for s in strings)"
+    ],
+    "HumanEval/120": [
+      "len(arr) <= 4"
+    ],
+    "HumanEval/14": [
+      "len(string) <= 4"
+    ],
+    "HumanEval/16": [
+      "len(string) <= 4"
+    ],
+    "HumanEval/18": [
+      "len(string) <= 4 and len(substring) <= 2"
+    ],
+    "HumanEval/26": [
+      "len(numbers) <= 4"
+    ],
+    "HumanEval/27": [
+      "len(string) <= 4"
+    ],
+    "HumanEval/28": [
+      "len(strings) <= 3 and all(len(s) <= 3 for s in strings)"
+    ],
+    "HumanEval/29": [
+      "len(strings) <= 3 and all(len(s) <= 3 for s in strings) and len(prefix) <= 2"
+    ],
+    "HumanEval/3": [
+      "len(operations) <= 4"
+    ],
+    "HumanEval/33": [
+      "len(l) <= 4"
+    ],
+    "HumanEval/34": [
+      "len(l) <= 4"
+    ],
+    "HumanEval/37": [
+      "len(l) <= 4"
+    ],
+    "HumanEval/40": [
+      "len(l) <= 4"
+    ],
+    "HumanEval/43": [
+      "len(l) <= 4"
+    ],
+    "HumanEval/47": [
+      "len(l) <= 4"
+    ],
+    "HumanEval/5": [
+      "len(numbers) <= 4"
+    ],
+    "HumanEval/51": [
+      "len(text) <= 4"
+    ],
+    "HumanEval/54": [
+      "len(s0) <= 3 and len(s1) <= 3"
+    ],
+    "HumanEval/57": [
+      "len(l) <= 4"
+    ],
+    "HumanEval/58": [
+      "len(l1) <= 3 and len(l2) <= 3"
+    ],
+    "HumanEval/6": [
+      "len(paren_string) <= 4"
+    ],
+    "HumanEval/62": [
+      "len(xs) <= 4"
+    ],
+    "HumanEval/68": [
+      "len(arr) <= 4"
+    ],
+    "HumanEval/7": [
+      "len(strings) <= 3 and all(len(s) <= 3 for s in strings) and len(substring) <= 2"
+    ],
+    "HumanEval/8": [
+      "len(numbers) <= 4"
+    ],
+    "HumanEval/87": [
+      "len(lst) <= 2 and all(len(r) <= 3 for r in lst)"
+    ],
+    "HumanEval/9": [
+      "len(numbers) <= 4"
+    ],
+    "HumanEval/90": [
+      "len(lst) <= 4"
+    ]
+  },
+  "contract_signature": true,
+  "inventory": {
+    "HumanEval/0": {
+      "contracts": [
+        "human",
+        "qwen-v2_0_1",
+        "deepseek-v2_0_1",
+        "deepseek-v2_0_2",
+        "deepseek-v2_0_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_0_1_impl",
+        "deepseek-v2_0_1_impl",
+        "deepseek-v2_0_2_impl",
+        "deepseek-v2_0_3_impl"
+      ]
+    },
+    "HumanEval/12": {
+      "contracts": [
+        "human",
+        "qwen-v2_12_1",
+        "qwen-v2_12_2",
+        "qwen-v2_12_3",
+        "deepseek-v2_12_1",
+        "deepseek-v2_12_2",
+        "deepseek-v2_12_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_12_1_impl",
+        "qwen-v2_12_2_impl",
+        "qwen-v2_12_3_impl",
+        "deepseek-v2_12_1_impl",
+        "deepseek-v2_12_2_impl",
+        "deepseek-v2_12_3_impl"
+      ]
+    },
+    "HumanEval/120": {
+      "contracts": [
+        "human",
+        "qwen-v2_120_1",
+        "qwen-v2_120_2",
+        "qwen-v2_120_3",
+        "deepseek-v2_120_1",
+        "deepseek-v2_120_2",
+        "deepseek-v2_120_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_120_1_impl",
+        "qwen-v2_120_2_impl",
+        "qwen-v2_120_3_impl",
+        "deepseek-v2_120_1_impl",
+        "deepseek-v2_120_2_impl",
+        "deepseek-v2_120_3_impl"
+      ]
+    },
+    "HumanEval/14": {
+      "contracts": [
+        "human",
+        "qwen-v2_14_1",
+        "qwen-v2_14_2",
+        "qwen-v2_14_3",
+        "deepseek-v2_14_1",
+        "deepseek-v2_14_2",
+        "deepseek-v2_14_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_14_1_impl",
+        "qwen-v2_14_2_impl",
+        "qwen-v2_14_3_impl",
+        "deepseek-v2_14_1_impl",
+        "deepseek-v2_14_2_impl",
+        "deepseek-v2_14_3_impl"
+      ]
+    },
+    "HumanEval/16": {
+      "contracts": [
+        "human",
+        "qwen-v2_16_1",
+        "qwen-v2_16_2",
+        "qwen-v2_16_3",
+        "deepseek-v2_16_1",
+        "deepseek-v2_16_2",
+        "deepseek-v2_16_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_16_1_impl",
+        "qwen-v2_16_2_impl",
+        "qwen-v2_16_3_impl",
+        "deepseek-v2_16_1_impl",
+        "deepseek-v2_16_2_impl",
+        "deepseek-v2_16_3_impl"
+      ]
+    },
+    "HumanEval/18": {
+      "contracts": [
+        "human",
+        "qwen-v2_18_1",
+        "qwen-v2_18_3",
+        "deepseek-v2_18_1",
+        "deepseek-v2_18_2",
+        "deepseek-v2_18_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_18_1_impl",
+        "qwen-v2_18_3_impl",
+        "deepseek-v2_18_1_impl",
+        "deepseek-v2_18_2_impl",
+        "deepseek-v2_18_3_impl"
+      ]
+    },
+    "HumanEval/26": {
+      "contracts": [
+        "human",
+        "qwen-v2_26_1",
+        "qwen-v2_26_2",
+        "deepseek-v2_26_1",
+        "deepseek-v2_26_2",
+        "deepseek-v2_26_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_26_1_impl",
+        "qwen-v2_26_2_impl",
+        "qwen-v2_26_3_impl",
+        "deepseek-v2_26_1_impl",
+        "deepseek-v2_26_2_impl",
+        "deepseek-v2_26_3_impl"
+      ]
+    },
+    "HumanEval/27": {
+      "contracts": [
+        "human",
+        "qwen-v2_27_2",
+        "deepseek-v2_27_1",
+        "deepseek-v2_27_2",
+        "deepseek-v2_27_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_27_2_impl",
+        "deepseek-v2_27_1_impl",
+        "deepseek-v2_27_2_impl",
+        "deepseek-v2_27_3_impl"
+      ]
+    },
+    "HumanEval/28": {
+      "contracts": [
+        "human",
+        "qwen-v2_28_2",
+        "qwen-v2_28_3",
+        "deepseek-v2_28_1",
+        "deepseek-v2_28_2",
+        "deepseek-v2_28_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_28_1_impl",
+        "qwen-v2_28_2_impl",
+        "qwen-v2_28_3_impl",
+        "deepseek-v2_28_1_impl",
+        "deepseek-v2_28_2_impl",
+        "deepseek-v2_28_3_impl"
+      ]
+    },
+    "HumanEval/29": {
+      "contracts": [
+        "human",
+        "qwen-v2_29_1",
+        "qwen-v2_29_2",
+        "qwen-v2_29_3",
+        "deepseek-v2_29_1",
+        "deepseek-v2_29_2",
+        "deepseek-v2_29_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_29_1_impl",
+        "qwen-v2_29_2_impl",
+        "qwen-v2_29_3_impl",
+        "deepseek-v2_29_1_impl",
+        "deepseek-v2_29_2_impl",
+        "deepseek-v2_29_3_impl"
+      ]
+    },
+    "HumanEval/3": {
+      "contracts": [
+        "human",
+        "qwen-v2_3_1",
+        "qwen-v2_3_2",
+        "qwen-v2_3_3",
+        "deepseek-v2_3_1",
+        "deepseek-v2_3_2",
+        "deepseek-v2_3_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_3_1_impl",
+        "qwen-v2_3_2_impl",
+        "qwen-v2_3_3_impl",
+        "deepseek-v2_3_1_impl",
+        "deepseek-v2_3_2_impl",
+        "deepseek-v2_3_3_impl"
+      ]
+    },
+    "HumanEval/33": {
+      "contracts": [
+        "human",
+        "qwen-v2_33_1",
+        "qwen-v2_33_2",
+        "qwen-v2_33_3",
+        "deepseek-v2_33_1",
+        "deepseek-v2_33_2",
+        "deepseek-v2_33_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_33_1_impl",
+        "qwen-v2_33_2_impl",
+        "qwen-v2_33_3_impl",
+        "deepseek-v2_33_1_impl",
+        "deepseek-v2_33_2_impl",
+        "deepseek-v2_33_3_impl"
+      ]
+    },
+    "HumanEval/34": {
+      "contracts": [
+        "human",
+        "qwen-v2_34_1",
+        "qwen-v2_34_2",
+        "qwen-v2_34_3",
+        "deepseek-v2_34_1",
+        "deepseek-v2_34_2",
+        "deepseek-v2_34_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_34_1_impl",
+        "qwen-v2_34_2_impl",
+        "qwen-v2_34_3_impl",
+        "deepseek-v2_34_1_impl",
+        "deepseek-v2_34_2_impl",
+        "deepseek-v2_34_3_impl"
+      ]
+    },
+    "HumanEval/37": {
+      "contracts": [
+        "human",
+        "qwen-v2_37_1",
+        "qwen-v2_37_2",
+        "qwen-v2_37_3",
+        "deepseek-v2_37_1",
+        "deepseek-v2_37_2",
+        "deepseek-v2_37_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_37_1_impl",
+        "qwen-v2_37_2_impl",
+        "qwen-v2_37_3_impl",
+        "deepseek-v2_37_1_impl",
+        "deepseek-v2_37_2_impl",
+        "deepseek-v2_37_3_impl"
+      ]
+    },
+    "HumanEval/40": {
+      "contracts": [
+        "human",
+        "qwen-v2_40_1",
+        "qwen-v2_40_3",
+        "deepseek-v2_40_1",
+        "deepseek-v2_40_2",
+        "deepseek-v2_40_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_40_1_impl",
+        "qwen-v2_40_3_impl",
+        "deepseek-v2_40_1_impl",
+        "deepseek-v2_40_2_impl",
+        "deepseek-v2_40_3_impl"
+      ]
+    },
+    "HumanEval/43": {
+      "contracts": [
+        "human",
+        "qwen-v2_43_1",
+        "deepseek-v2_43_1",
+        "deepseek-v2_43_2",
+        "deepseek-v2_43_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_43_1_impl",
+        "qwen-v2_43_2_impl",
+        "qwen-v2_43_3_impl",
+        "deepseek-v2_43_1_impl",
+        "deepseek-v2_43_2_impl",
+        "deepseek-v2_43_3_impl"
+      ]
+    },
+    "HumanEval/47": {
+      "contracts": [
+        "human",
+        "qwen-v2_47_1",
+        "qwen-v2_47_2",
+        "deepseek-v2_47_1",
+        "deepseek-v2_47_2",
+        "deepseek-v2_47_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_47_1_impl",
+        "qwen-v2_47_2_impl",
+        "qwen-v2_47_3_impl",
+        "deepseek-v2_47_1_impl",
+        "deepseek-v2_47_2_impl",
+        "deepseek-v2_47_3_impl"
+      ]
+    },
+    "HumanEval/5": {
+      "contracts": [
+        "human",
+        "qwen-v2_5_1",
+        "qwen-v2_5_2",
+        "qwen-v2_5_3",
+        "deepseek-v2_5_1",
+        "deepseek-v2_5_2",
+        "deepseek-v2_5_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_5_1_impl",
+        "qwen-v2_5_2_impl",
+        "qwen-v2_5_3_impl",
+        "deepseek-v2_5_1_impl",
+        "deepseek-v2_5_2_impl",
+        "deepseek-v2_5_3_impl"
+      ]
+    },
+    "HumanEval/51": {
+      "contracts": [
+        "human",
+        "qwen-v2_51_1",
+        "qwen-v2_51_3",
+        "deepseek-v2_51_1",
+        "deepseek-v2_51_2",
+        "deepseek-v2_51_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_51_1_impl",
+        "qwen-v2_51_2_impl",
+        "qwen-v2_51_3_impl",
+        "deepseek-v2_51_1_impl",
+        "deepseek-v2_51_2_impl",
+        "deepseek-v2_51_3_impl"
+      ]
+    },
+    "HumanEval/54": {
+      "contracts": [
+        "human",
+        "qwen-v2_54_1",
+        "qwen-v2_54_2",
+        "qwen-v2_54_3",
+        "deepseek-v2_54_1",
+        "deepseek-v2_54_2",
+        "deepseek-v2_54_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_54_1_impl",
+        "qwen-v2_54_2_impl",
+        "qwen-v2_54_3_impl",
+        "deepseek-v2_54_1_impl",
+        "deepseek-v2_54_2_impl",
+        "deepseek-v2_54_3_impl"
+      ]
+    },
+    "HumanEval/57": {
+      "contracts": [
+        "human",
+        "deepseek-v2_57_1",
+        "deepseek-v2_57_2",
+        "deepseek-v2_57_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "deepseek-v2_57_1_impl",
+        "deepseek-v2_57_2_impl",
+        "deepseek-v2_57_3_impl"
+      ]
+    },
+    "HumanEval/58": {
+      "contracts": [
+        "human",
+        "qwen-v2_58_1",
+        "qwen-v2_58_2",
+        "deepseek-v2_58_1",
+        "deepseek-v2_58_2",
+        "deepseek-v2_58_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_58_1_impl",
+        "qwen-v2_58_2_impl",
+        "deepseek-v2_58_1_impl",
+        "deepseek-v2_58_2_impl",
+        "deepseek-v2_58_3_impl"
+      ]
+    },
+    "HumanEval/6": {
+      "contracts": [
+        "human",
+        "qwen-v2_6_1",
+        "qwen-v2_6_2",
+        "deepseek-v2_6_1",
+        "deepseek-v2_6_2",
+        "deepseek-v2_6_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_6_1_impl",
+        "qwen-v2_6_2_impl",
+        "qwen-v2_6_3_impl",
+        "deepseek-v2_6_1_impl",
+        "deepseek-v2_6_2_impl",
+        "deepseek-v2_6_3_impl"
+      ]
+    },
+    "HumanEval/62": {
+      "contracts": [
+        "human",
+        "qwen-v2_62_1",
+        "qwen-v2_62_2",
+        "qwen-v2_62_3",
+        "deepseek-v2_62_1",
+        "deepseek-v2_62_2",
+        "deepseek-v2_62_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_62_1_impl",
+        "qwen-v2_62_2_impl",
+        "qwen-v2_62_3_impl",
+        "deepseek-v2_62_1_impl",
+        "deepseek-v2_62_2_impl",
+        "deepseek-v2_62_3_impl"
+      ]
+    },
+    "HumanEval/68": {
+      "contracts": [
+        "human",
+        "qwen-v2_68_2",
+        "qwen-v2_68_3",
+        "deepseek-v2_68_1",
+        "deepseek-v2_68_2",
+        "deepseek-v2_68_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_68_2_impl",
+        "qwen-v2_68_3_impl",
+        "deepseek-v2_68_1_impl",
+        "deepseek-v2_68_2_impl",
+        "deepseek-v2_68_3_impl"
+      ]
+    },
+    "HumanEval/7": {
+      "contracts": [
+        "human",
+        "qwen-v2_7_1",
+        "qwen-v2_7_3",
+        "deepseek-v2_7_1",
+        "deepseek-v2_7_2",
+        "deepseek-v2_7_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_7_1_impl",
+        "qwen-v2_7_2_impl",
+        "qwen-v2_7_3_impl",
+        "deepseek-v2_7_1_impl",
+        "deepseek-v2_7_2_impl",
+        "deepseek-v2_7_3_impl"
+      ]
+    },
+    "HumanEval/8": {
+      "contracts": [
+        "human",
+        "qwen-v2_8_1",
+        "qwen-v2_8_2",
+        "qwen-v2_8_3",
+        "deepseek-v2_8_1",
+        "deepseek-v2_8_2",
+        "deepseek-v2_8_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_8_1_impl",
+        "qwen-v2_8_2_impl",
+        "qwen-v2_8_3_impl",
+        "deepseek-v2_8_1_impl",
+        "deepseek-v2_8_2_impl",
+        "deepseek-v2_8_3_impl"
+      ]
+    },
+    "HumanEval/87": {
+      "contracts": [
+        "human",
+        "qwen-v2_87_1",
+        "deepseek-v2_87_1",
+        "deepseek-v2_87_2",
+        "deepseek-v2_87_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_87_1_impl",
+        "deepseek-v2_87_1_impl",
+        "deepseek-v2_87_2_impl",
+        "deepseek-v2_87_3_impl"
+      ]
+    },
+    "HumanEval/9": {
+      "contracts": [
+        "human",
+        "qwen-v2_9_1",
+        "qwen-v2_9_2",
+        "qwen-v2_9_3",
+        "deepseek-v2_9_1",
+        "deepseek-v2_9_2",
+        "deepseek-v2_9_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_9_1_impl",
+        "qwen-v2_9_2_impl",
+        "qwen-v2_9_3_impl",
+        "deepseek-v2_9_1_impl",
+        "deepseek-v2_9_2_impl",
+        "deepseek-v2_9_3_impl"
+      ]
+    },
+    "HumanEval/90": {
+      "contracts": [
+        "human",
+        "qwen-v2_90_3",
+        "deepseek-v2_90_1",
+        "deepseek-v2_90_2",
+        "deepseek-v2_90_3"
+      ],
+      "implementations": [
+        "reference",
+        "mutant_m1",
+        "mutant_m2",
+        "mutant_m3",
+        "mutant_m4",
+        "mutant_m5",
+        "mutant_m6",
+        "qwen-v2_90_3_impl",
+        "deepseek-v2_90_1_impl",
+        "deepseek-v2_90_2_impl",
+        "deepseek-v2_90_3_impl"
+      ]
+    }
+  },
+  "versions": {
+    "python": "3.13.18 | packaged by conda-forge | (main, Nov 27 2026, 04:06:01) [GCC 15.3.0]",
+    "crosshair": "0.0.110",
+    "z3": "5.1.0",
+    "platform": "Linux-5.14.0-687.64.1.el9_8.x86_64-x86_64-AMD_EPYC_9754_128-Core_Processor-with-glibc2.34",
+    "cpu_count": 256,
+    "git_commit": "9be62bc088c839e2c8c248f5ebb0231f7677bab5",
+    "git_dirty": true
+  },
+  "finished_utc": "2026-12-08T06:48:52Z"
+}

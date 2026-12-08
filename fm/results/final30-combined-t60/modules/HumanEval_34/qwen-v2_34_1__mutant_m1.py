@@ -1,0 +1,23 @@
+# Composed by fm/pipeline. contract=qwen-v2_34_1 (from /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/ai/final/results/qwen-v2/HumanEval_34_1.py), implementation=/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/tasks/HumanEval_34/mutants/m1.py
+# The docstring below is copied verbatim from the contract source.
+# Signature annotations taken from the contract.
+# HumanEval canonical solution (MIT licence, openai/human-eval).
+# Mutant m1 of HumanEval/34 (Zoey): unique values in input order, not sorted
+
+
+def unique(l: list) -> list:
+    """Return sorted unique elements in a list.
+
+    >>> unique([5, 3, 5, 2, 3, 3, 9, 0, 123])
+    [0, 2, 3, 5, 9, 123]
+
+    pre: isinstance(l, list)
+    post: isinstance(__return__, list)
+    post: sorted(__return__) == __return__
+    post: len(__return__) == len(set(l))
+    post: set(__return__) == set(l)
+    post: all(__return__[i] <= __return__[i + 1] for i in range(len(__return__) - 1)) if len(__return__) > 1 else True
+    post: all(l[i] not in __return__ or l[i] in l for i in range(len(l)))
+    post: all(x in set(l) for x in __return__)
+    """
+    return list(dict.fromkeys(l))

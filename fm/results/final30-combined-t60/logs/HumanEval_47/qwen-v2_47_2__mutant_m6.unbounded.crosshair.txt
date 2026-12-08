@@ -1,0 +1,12 @@
+/home/tangk10/.venvs/cs3892-fm/bin/python -m crosshair check /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_47/qwen-v2_47_2__mutant_m6.py --analysis_kind=PEP316 --report_all --per_condition_timeout=60.0
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_47/qwen-v2_47_2__mutant_m6.py:16: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_47/qwen-v2_47_2__mutant_m6.py:17: error: false when calling median([float("nan")]) (which returns float("nan"))
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_47/qwen-v2_47_2__mutant_m6.py:18: error: false when calling median([0.0]) (which returns 0.0)
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_47/qwen-v2_47_2__mutant_m6.py:19: error: false when calling median([0.0]) (which returns 0.0)
+ASSERTION VIOLATION
+File: /tmp/build-via-sdist-6n6f3lsr/z3_solver-5.1.0.0/core/src/math/lp/lar_solver.cpp
+Line: 1629
+Failed to verify: m_imp->m_columns_with_changed_bounds.empty()
+
+5.1.0.0
+Please file an issue with this message and more detail about how you encountered it at https://github.com/Z3Prover/z3/issues/new

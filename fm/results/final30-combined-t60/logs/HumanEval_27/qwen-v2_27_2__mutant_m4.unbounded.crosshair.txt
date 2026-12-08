@@ -1,0 +1,5 @@
+/home/tangk10/.venvs/cs3892-fm/bin/python -m crosshair check /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_27/qwen-v2_27_2__mutant_m4.py --analysis_kind=PEP316 --report_all --per_condition_timeout=60.0
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_27/qwen-v2_27_2__mutant_m4.py:20: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_27/qwen-v2_27_2__mutant_m4.py:21: error: false when calling flip_case('ῆ') (which returns 'Η͂')
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_27/qwen-v2_27_2__mutant_m4.py:22: error: false when calling flip_case('ǆ') (which returns 'ǅ')
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_27/qwen-v2_27_2__mutant_m4.py:23: error: false when calling flip_case('ƻ\x00ƍ') (which returns 'ƻ\x00ƍ')

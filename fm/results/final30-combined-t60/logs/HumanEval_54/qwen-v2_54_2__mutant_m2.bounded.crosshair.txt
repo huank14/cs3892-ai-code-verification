@@ -1,0 +1,3 @@
+/home/tangk10/.venvs/cs3892-fm/bin/python -m crosshair check /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_54/qwen-v2_54_2__mutant_m2__bounded.py --analysis_kind=PEP316 --report_all --per_condition_timeout=60.0
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_54/qwen-v2_54_2__mutant_m2__bounded.py:23: info: Confirmed over all paths.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_54/qwen-v2_54_2__mutant_m2__bounded.py:24: error: false when calling same_chars('', '\x00\x01') (which returns True)

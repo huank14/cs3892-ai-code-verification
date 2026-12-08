@@ -1,0 +1,5 @@
+/home/tangk10/.venvs/cs3892-fm/bin/python -m crosshair check /panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_51/qwen-v2_51_3__mutant_m5__bounded.py --analysis_kind=PEP316 --report_all --per_condition_timeout=60.0
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_51/qwen-v2_51_3__mutant_m5__bounded.py:28: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_51/qwen-v2_51_3__mutant_m5__bounded.py:29: info: Not confirmed.
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_51/qwen-v2_51_3__mutant_m5__bounded.py:30: error: false when calling remove_vowels('i\t') (which returns '')
+/panfs/accrepfs.vampire/home/tangk10/cs3892-ai-code-verification/fm/results/final30-combined-t60/modules/HumanEval_51/qwen-v2_51_3__mutant_m5__bounded.py:31: error: false when calling remove_vowels('i\x1c') (which returns '')
