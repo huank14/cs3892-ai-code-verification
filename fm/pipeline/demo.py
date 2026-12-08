@@ -1,7 +1,9 @@
 """Live demo: one implementation, one or more contracts, CrossHair output streamed, then interpreted.
 
     .venv/Scripts/python -m pipeline.demo --task HumanEval/8 --contract qwen_v1_8_3 --impl reference
-    .venv/Scripts/python -m pipeline.demo --task HumanEval/6 --contract qwen_v2_6_2,human --impl mutant_m1 --bounded
+    .venv/Scripts/python -m pipeline.demo --task HumanEval/6 --contract qwen-v2_6_2,human --impl mutant_m2 --bounded
+Contracts and implementations from both the final V2 samples (ids qwen-v2_*, deepseek-v2_*) and the
+pilot samples (ids qwen_v1_*, qwen_v2_*) are available.
 
 Per contract: (1) show the contract exactly as written, (2) compose it with the implementation,
 (3) run `crosshair check` and stream its output, (4) explain each postcondition's verdict,
@@ -103,18 +105,25 @@ def demo_one(a, c, impl, entry, bound, out: Path, explain: bool) -> str:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--task', required=True)
-    ap.add_argument('--contract', required=True, help='human, qwen_v2_6_1, or several: qwen_v2_6_2,human')
-    ap.add_argument('--impl', required=True, help='reference, mutant_<id>, or qwen_<...>_impl')
+    ap.add_argument('--contract', required=True,
+                    help='human, qwen-v2_6_2, deepseek-v2_6_1, qwen_v1_40_2 (pilot), or several: qwen-v2_6_2,human')
+    ap.add_argument('--impl', required=True, help='reference, mutant_<id>, or <AI id>_impl')
     ap.add_argument('--timeout', type=float, default=30)
     ap.add_argument('--bounded', action='store_true')
     ap.add_argument('--out', default=str(Path(__file__).resolve().parent.parent / 'results' / 'scratch-demo'))
     a = ap.parse_args(argv)
 
-    samples = json.loads((REPO / 'ai/analysis/samples.json').read_text(encoding='utf-8'))
+    samples = [s for f in ('ai/final/results/samples.json', 'ai/analysis/samples.json') if (REPO / f).exists()
+               for s in json.loads((REPO / f).read_text(encoding='utf-8'))]
     entry, contracts, impls = discover(a.task, samples)
-    wanted = a.contract.split(',')
-    chosen = [next(x for x in contracts if x.contract_id == w) for w in wanted]
-    impl = next(x for x in impls if x['impl_id'] == a.impl)
+    by_c = {x.contract_id: x for x in contracts}
+    by_i = {x['impl_id']: x for x in impls}
+    missing = [w for w in a.contract.split(',') if w not in by_c] + ([a.impl] if a.impl not in by_i else [])
+    if missing:
+        sys.exit(f'unknown id(s) for {a.task}: {", ".join(missing)}\n'
+                 f'  contracts: {" ".join(by_c)}\n  implementations: {" ".join(by_i)}')
+    chosen = [by_c[w] for w in a.contract.split(',')]
+    impl = by_i[a.impl]
     bound = None
     if a.bounded:
         bound = json.loads((task_dir(a.task) / 'task.json').read_text(encoding='utf-8'))['analysis_bound']
@@ -133,7 +142,7 @@ def main(argv=None):
     if len(chosen) > 1:
         banner(f'Same implementation ({impl["impl_id"]}), {len(chosen)} contracts')
         for cid, v in verdicts:
-            print(f'   {cid:<14} {v}')
+            print(f'   {cid:<16} {v}')
     else:
         print('\n   Verdict:', verdicts[0][1])
 
