@@ -1,7 +1,6 @@
 # Validation record for the 24 added reference contracts
 
-This run covers the 24 additions to the six milestone tasks (/0, /6, /8, /12, /28 and /40). The checkout contains 30 reference contracts. Keyu’s review of the additions is pending.
-
+This run covers the 24 additions to the six milestone tasks (/0, /6, /8, /12, /28 and /40). The checkout contains 30 reference contracts. Keyu has completed the semantic review of all 24 additions.
 All 24 PEP 316 contracts compiled, parsed and composed with their canonical and six mutants, with and without search bounds. The audit checked signatures, helpers and expression-tree equality with the frozen input predicates. The integer predicates exclude Booleans.
 
 ## Results
