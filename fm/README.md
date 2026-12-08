@@ -31,7 +31,7 @@ re-executes every counterexample, and writes per-job JSON, raw CrossHair logs, a
     .venv/Scripts/python -m pipeline.make_tasks HumanEval/6          # once per task (already done for the 6 pilot tasks)
     .venv/Scripts/python -m pipeline.validate_mutants HumanEval/6     # C: check mutant witnesses
     .venv/Scripts/python -m pipeline.run_matrix --tasks all --timeout 60 --workers 12 --mode combined --contract-signature --out results/<run-name>
-    .venv/Scripts/python -m pipeline.demo --task HumanEval/40 --contract qwen_v1_40_2,human --impl mutant_m4 --bounded   # live demo
+    .venv/Scripts/python -m pipeline.demo --task HumanEval/40 --contract qwen_v1_40_2,human --impl mutant_m4 --bounded   # milestone demo (pilot contract)
     .venv/Scripts/python -m unittest discover -s pipeline/tests -t .  # pipeline self-test
 
 Analysis modes (`--mode`):
@@ -51,9 +51,13 @@ reference is annotated `l: list`, which makes CrossHair generate mixed-type list
 
 Task layout (`tasks/HumanEval_<n>/`): `reference.py` (canonical solution), `tests.py` (official tests),
 `task.json`, `human_contract.py` + `human_contract.md` (D), `mutants/m*.py` + `mutants/manifest.json` (C).
-Templates: `tasks/_templates/`. Qwen contracts and implementations are read, unchanged, from
-`../ai/analysis/samples.json` (only `contract_parser_status == parsed` contracts are checked; every
-generated module that is valid Python is also checked as an implementation against the human contract).
+Templates: `tasks/_templates/`. AI contracts and implementations are read, unchanged, from `--samples`
+(default `../ai/final/results/samples.json`, the final V2 run; the milestone pilot is `../ai/analysis/samples.json`).
+Only `contract_parser_status == parsed` contracts are checked; every generated module that is valid Python
+(status not `syntax_error` / `python_syntax_error`) is also checked as an implementation against the human contract.
+AI ids: final samples carry the model, `qwen-v2/HumanEval_6_2` -> `qwen-v2_6_2`, `deepseek-v2/HumanEval_6_2` ->
+`deepseek-v2_6_2`; pilot ids are unchanged (`qwen_v2_6_2`). Every result records `contract_model` and `impl_model`;
+`impl_kind == "qwen"` is the historical name for any AI-generated implementation, so group by model, not by kind.
 
 How a contract is applied: the contract's docstring is copied verbatim (raw source text) into the
 implementation in place of its own docstring, and the contract's top-level helpers are prepended

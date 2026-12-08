@@ -9,7 +9,7 @@ from pathlib import Path
 
 from pipeline.compose import ComposeError, compose, load_contract
 from pipeline.crosshair_run import classify, run_check
-from pipeline.run_matrix import WORKER, verdict
+from pipeline.run_matrix import REPO, WORKER, ai_id, discover, verdict
 
 CONTRACT = textwrap.dedent('''\
     def _spec_is_max(r, a, b):
@@ -103,6 +103,28 @@ class PipelineTest(unittest.TestCase):
         conds = self.worker('conditions', mod, 'biggest')
         v, _ = verdict(conds, run_check(mod, 10), [])
         self.assertIn(v, ('ACCEPTED_PROVEN', 'INCONCLUSIVE'))
+
+
+class SamplesTest(unittest.TestCase):
+    def test_ai_ids_keep_pilot_names_and_carry_the_model_for_final_samples(self):
+        self.assertEqual(ai_id('v2/HumanEval_6_2'), 'qwen_v2_6_2')
+        self.assertEqual(ai_id('qwen-v2/HumanEval_6_2'), 'qwen-v2_6_2')
+        self.assertEqual(ai_id('deepseek-v2/HumanEval_120_3'), 'deepseek-v2_120_3')
+
+    def test_final_samples_skip_unparseable_modules_and_record_the_model(self):
+        samples = json.loads((REPO / 'ai/final/results/samples.json').read_text(encoding='utf-8'))
+        for task in sorted({s['task_id'] for s in samples}):
+            if not (REPO / 'fm/tasks' / task.replace('/', '_') / 'task.json').exists():
+                continue
+            _, contracts, impls = discover(task, samples)
+            rows = [s for s in samples if s['task_id'] == task]
+            self.assertEqual(len(contracts) - any(c.contract_id == 'human' for c in contracts),
+                             sum(s['contract_parser_status'] == 'parsed' for s in rows))
+            ai_impls = [i for i in impls if i['kind'] == 'qwen']
+            self.assertEqual(len(ai_impls), sum(s['contract_parser_status'] != 'syntax_error' for s in rows))
+            for i in ai_impls:
+                self.assertTrue(i['impl_id'].startswith(('qwen-v2_', 'deepseek-v2_')), i['impl_id'])
+                self.assertIn(i['model'], ('Qwen/Qwen3.8-27B-FP8', 'deepseek-flash'))
 
 
 if __name__ == '__main__':

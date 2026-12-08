@@ -4,9 +4,15 @@ Run from fm/ with the pinned venv:
     .venv/Scripts/python -m pipeline.run_matrix --tasks HumanEval/6 --timeout 30 --out results/<name>
 
 Contracts per task:   human  (tasks/<T>/human_contract.py, if present)
-                      qwen_* (every sample with contract_parser_status == parsed in ai/analysis/samples.json)
+                      AI contracts (every sample with contract_parser_status == parsed in --samples;
+                      default ai/final/results/samples.json, the final V2 run)
 Implementations:      reference (canonical solution), mutant_* (tasks/<T>/mutants/manifest.json),
-                      qwen_*_impl (every generated module that parses as Python)
+                      <AI id>_impl (every generated module that parses as Python)
+AI ids:               final samples carry the model in the sample id: qwen-v2/HumanEval_6_2 -> qwen-v2_6_2,
+                      deepseek-v2/HumanEval_6_2 -> deepseek-v2_6_2. Pilot samples (ai/analysis/samples.json,
+                      all Qwen) keep their milestone ids: v2/HumanEval_6_2 -> qwen_v2_6_2.
+                      impl_kind 'qwen' is the historical name for any AI-generated implementation; group by
+                      contract_model / impl_model (recorded on every result) instead.
 Jobs (default):       every contract x {reference, all mutants}
                       human x every qwen implementation   (FM4AI: AI code vs reference spec)
                       qwen contract x its own implementation
@@ -56,6 +62,20 @@ def short_id(sample_id: str) -> str:            # v2/HumanEval_6_1 -> v2_6_1
     return version + '_' + rest.replace('HumanEval_', '')
 
 
+def ai_id(sample_id: str) -> str:
+    """Contract id of an AI sample: qwen-v2/HumanEval_6_2 -> qwen-v2_6_2 (final, model in the id);
+    v2/HumanEval_6_2 -> qwen_v2_6_2 (pilot ids, all Qwen, unchanged since the milestone)."""
+    sid = short_id(sample_id)
+    return sid if '-' in sample_id.split('/')[0] else 'qwen_' + sid
+
+
+def ai_model(s: dict) -> str:
+    return s.get('model') or 'Qwen/Qwen3.8-27B-FP8'     # pilot rows carry no model field; the pilot was Qwen only
+
+
+NOT_PYTHON = {'python_syntax_error', 'syntax_error'}    # pilot and final spellings of "module does not parse"
+
+
 def discover(task_id: str, samples: list[dict]):
     td = task_dir(task_id)
     meta = json.loads((td / 'task.json').read_text(encoding='utf-8'))
@@ -73,13 +93,13 @@ def discover(task_id: str, samples: list[dict]):
         if s['task_id'] != task_id:
             continue
         src = REPO / s['repository_source']
-        sid = short_id(s['sample_id'])
+        cid = ai_id(s['sample_id'])
         if s['contract_parser_status'] == 'parsed':
-            contracts.append(load_contract(src, entry, 'qwen_' + sid, task_id, {
-                'sample_id': s['sample_id'], 'repository_source': s['repository_source'],
+            contracts.append(load_contract(src, entry, cid, task_id, {
+                'sample_id': s['sample_id'], 'model': ai_model(s), 'repository_source': s['repository_source'],
                 'repository_raw_record': s['repository_raw_record'], 'normalization': s['normalization']}))
-        if s['contract_parser_status'] != 'python_syntax_error':
-            impls.append({'impl_id': 'qwen_' + sid + '_impl', 'kind': 'qwen', 'path': src,
+        if s['contract_parser_status'] not in NOT_PYTHON:
+            impls.append({'impl_id': cid + '_impl', 'kind': 'qwen', 'path': src, 'model': ai_model(s),
                           'sample_id': s['sample_id'], 'contract_parser_status': s['contract_parser_status']})
     return entry, contracts, impls
 
@@ -194,6 +214,8 @@ def run_job(c, impl, entry, out: Path, timeout: float, opts: dict | None = None)
     mod_dir.mkdir(parents=True, exist_ok=True)
     rec = {'task_id': c.task_id, 'contract_id': c.contract_id, 'impl_id': impl['impl_id'],
            'impl_kind': impl['kind'], 'impl_source': rel(impl['path']),
+           'contract_model': c.provenance.get('model', 'human' if c.contract_id == 'human' else None),
+           'impl_model': impl.get('model'),
            'contract_source': rel(c.source_path), 'contract_provenance': c.provenance,
            'mode': mode, 'analysis_bound': bound, 'contract_signature': sig}
     try:
@@ -257,8 +279,9 @@ def main(argv=None):
     ap.add_argument('--workers', type=int, default=12)
     ap.add_argument('--kinds', default='reference,mutant,qwen,self',
                     help='subset of reference,mutant,qwen,self')
-    ap.add_argument('--contracts', default='*', help='glob on contract id, e.g. "human" or "qwen_v2_*"')
-    ap.add_argument('--samples', default=str(REPO / 'ai/analysis/samples.json'))
+    ap.add_argument('--contracts', default='*', help='glob on contract id, e.g. "human" or "deepseek-v2_*"')
+    ap.add_argument('--samples', default=str(REPO / 'ai/final/results/samples.json'),
+                    help='AI samples (default: final V2 run; the pilot is ai/analysis/samples.json)')
     ap.add_argument('--out', required=True)
     ap.add_argument('--mode', choices=['unbounded', 'bounded', 'combined'], default='unbounded',
                     help='bounded: task analysis_bound (task.json) as the first pre:; '
