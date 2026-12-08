@@ -21,7 +21,7 @@ Expected result: The elements of `strings` that contain `substring` (Python `in`
 
 1. The empty list is legal (official test `[], "john"`).
 2. Repeated strings are kept (official test output `["xxx", "xxxAAA", "xxx"]`).
-3. Matching is case-sensitive: the official test with substring `"xxx"` does not return `"xxxAAA"` because of `"AAA"`, and the text says "contain", not "contain ignoring case".
+3. Matching is case-sensitive: the text says "contain", not "contain ignoring case", and the canonical solution uses Python's case-sensitive `in`. The official tests contain no mixed-case match (`"xxxAAA"` is kept for `"xxx"` because it contains `"xxx"`).
 4. The empty substring is not excluded by the text and has a clear meaning (every string contains it).
 
 ## Suggested precondition (for the human contract; D may rewrite)

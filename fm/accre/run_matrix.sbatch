@@ -85,7 +85,9 @@ fi
 # ---------- Python environment ----------
 if [[ -n ${MODULES:-} ]]; then
     IFS=':' read -r -a mods <<< "$MODULES"
-    set +u; run module load "${mods[@]}"; set -u
+    # loaded even in DRY_RUN: it is cheap and decides which python3 is found below
+    log "+ module load ${mods[*]}"
+    set +u; module load "${mods[@]}" || die "module load ${mods[*]} failed (see module spider python)"; set -u
 fi
 if [[ -z ${PYTHON:-} ]]; then
     PYTHON=$(command -v python3.13 || command -v python3 || true)
@@ -97,6 +99,12 @@ case $pyver in
     *) die "Python $pyver at $PYTHON; CrossHair 0.0.110 needs 3.10-3.13 (the pilot used 3.13)";;
 esac
 [[ $pyver == 3.13 ]] || log "WARNING: Python $pyver, the pilot used 3.13; versions are recorded in run_meta.json"
+
+# The cluster's software stack puts its own site-packages on PYTHONPATH (it disables PyPI's
+# manylinux wheels, so pip tries to compile z3 from source) and sets PIP_CONFIG_FILE to its
+# wheelhouse. The venv is self-contained: drop both so we get the exact PyPI builds.
+unset PYTHONPATH
+export PYTHONNOUSERSITE=1 PIP_CONFIG_FILE=/dev/null
 
 PY=$VENV/bin/python
 want='crosshair 0.0.110 z3 5.1.0'
