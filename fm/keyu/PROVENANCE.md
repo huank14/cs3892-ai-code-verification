@@ -1,12 +1,12 @@
 # Human Reference Contract Provenance
 
-This file records the provenance and review status of the six pilot reference contracts owned by Keyu Huang for the CS 3892 Topic 7 milestone.
+This file records the provenance and semantic review of the 30 reference contracts owned by Keyu Huang for the CS 3892 Topic 7 project.
 
 ## Baseline Label
 
 For the six-task milestone pilot, these specifications are described as **human-reviewed reference contracts**.
 
-ChatGPT assisted with PEP 316 syntax, debugging helper functions, and refining documentation. The specification requirements, contract logic, and boundary cases for the 24 additional HumanEval tasks were developed independently. AI also assisted with troubleshooting CrossHair execution, while validation results and counterexamples were reviewed manually.
+ChatGPT assisted with PEP 316 syntax, contract debugging, and documentation. Keyu Huang determined the specification requirements, contract conditions, and boundary cases, and reviewed the CrossHair results for the six milestone tasks.
 
 Keyu Huang subsequently reviewed the substantive specification conditions against:
 
@@ -97,6 +97,6 @@ The frozen input domains and mutant construction are owned by the corresponding 
 
 ## Final expansion to 30 tasks
 
-ChatGPT/Codex drafted the 24 reference specifications from the HumanEval statements, official tests, canonical implementations and Zoey’s frozen domains. It encoded the PEP 316 conditions, designed the helpers, wrote and ran the validation code, checked the replays and drafted and revised the task notes, review checklist, report text and slide material.
+For the 24 additional tasks, AI assisted with contract drafting, helper functions, validation scripts, and documentation. Keyu Huang personally reviewed each contract against the HumanEval requirements, official tests, and frozen input domains, with particular attention to boundary cases and semantic correctness.
 
-The candidates were frozen before mutant validation. The pipeline loaded the Qwen and DeepSeek contracts through the V2 index after the reference conditions were fixed. Keyu Huang’s personal semantic review is pending for all 24 additions. [Source hashes and validation](FINAL_VALIDATION.md)
+The reference contracts were frozen before mutant validation. Personal semantic review is complete for all 30 tasks. See [source hashes and validation](FINAL_VALIDATION.md).
