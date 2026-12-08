@@ -1,0 +1,15 @@
+def _spec_int(x) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def _spec_int_list(value) -> bool:
+    return isinstance(value, list) and all(_spec_int(item) for item in value)
+
+
+def common(l1: list[int], l2: list[int]) -> list[int]:
+    """Return each common value once, in increasing order.
+
+    pre: isinstance(l1, list) and isinstance(l2, list) and all((_spec_int(x) for x in l1 + l2))
+    post: _spec_int_list(__return__) and set(__return__) == set(__old__.l1).intersection(__old__.l2) and all(a < b for a, b in zip(__return__, __return__[1:]))
+    """
+    raise NotImplementedError

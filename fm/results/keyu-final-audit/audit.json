@@ -1,0 +1,6776 @@
+{
+  "tasks": [
+    0,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    14,
+    16,
+    18,
+    26,
+    27,
+    28,
+    29,
+    33,
+    34,
+    37,
+    40,
+    43,
+    47,
+    51,
+    54,
+    57,
+    58,
+    62,
+    68,
+    87,
+    90,
+    120
+  ],
+  "milestone_ids": [
+    0,
+    6,
+    8,
+    12,
+    28,
+    40
+  ],
+  "additional_ids": [
+    3,
+    5,
+    7,
+    9,
+    14,
+    16,
+    18,
+    26,
+    27,
+    29,
+    33,
+    34,
+    37,
+    43,
+    47,
+    51,
+    54,
+    57,
+    58,
+    62,
+    68,
+    87,
+    90,
+    120
+  ],
+  "all_fixture_mutant_count": 180,
+  "counts": {
+    "static": {
+      "passed": 24,
+      "total": 24
+    },
+    "official": {
+      "passed": 125,
+      "total": 125
+    },
+    "edge": {
+      "passed": 77,
+      "total": 77
+    },
+    "illegal": {
+      "passed": 90,
+      "total": 90
+    },
+    "wrong": {
+      "passed": 123,
+      "total": 123
+    },
+    "mutants": {
+      "passed": 144,
+      "total": 144
+    },
+    "median_probes": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "by_task": {
+    "3": {
+      "entry": "below_zero",
+      "hashes": {
+        "task.json": "95905cc457056b22cefdcfc0f5a5edfa63882515a626642b8479be8957c46e8d",
+        "input_domain.py": "f03bdaad2036a1f11358d17e779865db42d8bdb9fa0cc82daf9bbe38f5366a6f",
+        "input_domain.md": "ac0b01806b8142349cd9090bc7165860f28a452192ff8b5cfca34b179ae0f461",
+        "reference.py": "de664ab60ef7561dafe11c59d9d58bfed288991de020ad8bb25229a25c1d3700",
+        "tests.py": "e83d50b8e166c356ddb19feb045c4365ddfd869e29b9097acb1fb6ed7c57e655",
+        "human_contract.py": "32b728ded10e52a3ed6501bea576aee188e6db15ee84501f4cd97125248e7d18"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, -3, 1, 2, -3],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, -4, 5, 6],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "([1, -1, 2, -2, 5, -5, 4, -4],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "([1, -1, 2, -2, 5, -5, 4, -5],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "([1, -2, 2, -2, 5, -5, 4, -4],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([],)",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "args": "([-2, 4],)",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "args": "([1, -1, 0, 1, -1],)",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((),)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1.0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([],)",
+          "wrong": "True",
+          "rejected": true
+        },
+        {
+          "args": "([],)",
+          "wrong": "0",
+          "rejected": true
+        },
+        {
+          "args": "([-2, 4],)",
+          "wrong": "False",
+          "rejected": true
+        },
+        {
+          "args": "([-2, 4],)",
+          "wrong": "1",
+          "rejected": true
+        },
+        {
+          "args": "([1, -1, 0, 1, -1],)",
+          "wrong": "True",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              1,
+              -1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "False",
+          "reference_passed": true,
+          "mutant": "True",
+          "mutant_violations": [
+            17
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              -1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "True",
+          "reference_passed": true,
+          "mutant": "False",
+          "mutant_violations": [
+            17
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              -1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "True",
+          "reference_passed": true,
+          "mutant": "False",
+          "mutant_violations": [
+            17
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              -1,
+              5
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "True",
+          "reference_passed": true,
+          "mutant": "False",
+          "mutant_violations": [
+            17
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              2,
+              -3
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "True",
+          "reference_passed": true,
+          "mutant": "False",
+          "mutant_violations": [
+            17
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "False",
+          "reference_passed": true,
+          "mutant": "True",
+          "mutant_violations": [
+            17
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "5": {
+      "entry": "intersperse",
+      "hashes": {
+        "task.json": "17d3fd17764a03407884e1b83f4b3515132de7b6428d268c0e7f2a3579ca7cdc",
+        "input_domain.py": "c442fbf4163add16da7808c86dcb758cfcd1af5d8f095147244e6a26c86ad300",
+        "input_domain.md": "8adda32d19a14ebab46c5c2cafec492261382dd723538d70370d2b2c3bce73d7",
+        "reference.py": "826bdf680f39fdde669e220e0fd64c0bcc1d8b7cf3b227b9c33ed5e38273041f",
+        "tests.py": "2fa1673b3e6cb89d0247f390262310687f6bbe42e546b2150d721ee1b2d5d758",
+        "human_contract.py": "5c48617ddc017ca8cd2600672a2350a9acfb36e00d88c8301ff810c05ab53d89"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([], 7)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        },
+        {
+          "args": "([5, 6, 3, 2], 8)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[5, 8, 6, 8, 3, 8, 2]",
+          "passed": true
+        },
+        {
+          "args": "([2, 2, 2], 2)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 2, 2, 2, 2]",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([], 9)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([4], 4)",
+          "expected": "[4]",
+          "actual": "[4]",
+          "passed": true
+        },
+        {
+          "args": "([2, 0, 2], 0)",
+          "expected": "[2, 0, 0, 0, 2]",
+          "actual": "[2, 0, 0, 0, 2]",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((), 0)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([False], 0)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1], True)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([], 9)",
+          "wrong": "[9]",
+          "rejected": true
+        },
+        {
+          "args": "([], 9)",
+          "wrong": "()",
+          "rejected": true
+        },
+        {
+          "args": "([4], 4)",
+          "wrong": "[4, 4]",
+          "rejected": true
+        },
+        {
+          "args": "([2, 0, 2], 0)",
+          "wrong": "[2, 0, 2]",
+          "rejected": true
+        },
+        {
+          "args": "([2, 0, 2], 0)",
+          "wrong": "[2, False, 0, 0, 2]",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              1,
+              2
+            ],
+            0
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 0, 2]",
+          "reference_passed": true,
+          "mutant": "[1, 0, 2, 0]",
+          "mutant_violations": [
+            24
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [],
+            4
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[]",
+          "reference_passed": true,
+          "mutant": "IndexError: list index out of range",
+          "mutant_violations": [],
+          "mutant_exception": "IndexError: list index out of range",
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              1,
+              2
+            ],
+            4
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 4, 2]",
+          "reference_passed": true,
+          "mutant": "[1, 4]",
+          "mutant_violations": [
+            24
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              1,
+              2
+            ],
+            4
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 4, 2]",
+          "reference_passed": true,
+          "mutant": "[4, 1, 2]",
+          "mutant_violations": [
+            24
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              7
+            ],
+            4
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[7]",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            24
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              1,
+              2
+            ],
+            4
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 4, 2]",
+          "reference_passed": true,
+          "mutant": "[1, 1, 2]",
+          "mutant_violations": [
+            24
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "7": {
+      "entry": "filter_by_substring",
+      "hashes": {
+        "task.json": "20516c0feab936c001baee42fafcd382bef5515e6d151d1deb829126ef36c61a",
+        "input_domain.py": "173b470162a3b347bf8fea670f4c0d73f2cb4c8bbd2ee0af26db643bb995e074",
+        "input_domain.md": "cdc66e078468c355faf58b4e35e45bc927396842aff30051377e0df0195c0f3d",
+        "reference.py": "65ec653d1e567d7491a887cbd88a3e32d6954a1dea50b2f56edc7d1f7b1a34ea",
+        "tests.py": "4d07b95e2a8b5f0d9e1719ca14ad30aac9a239d8c0ae4eb68ede1229e532476c",
+        "human_contract.py": "4ff88de89ead3407ba08a5e876cb9e3f0ae808dc078e2a0945a8c21a94ce11b4"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([], 'john')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        },
+        {
+          "args": "(['xxx', 'asd', 'xxy', 'john doe', 'xxxAAA', 'xxx'], 'xxx')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "['xxx', 'xxxAAA', 'xxx']",
+          "passed": true
+        },
+        {
+          "args": "(['xxx', 'asd', 'aaaxxy', 'john doe', 'xxxAAA', 'xxx'], 'xx')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "['xxx', 'aaaxxy', 'xxxAAA', 'xxx']",
+          "passed": true
+        },
+        {
+          "args": "(['grunt', 'trumpet', 'prune', 'gruesome'], 'run')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "['grunt', 'prune']",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([], '')",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "(['', '\u00e9', '\u00e9'], '')",
+          "expected": "['', '\u00e9', '\u00e9']",
+          "actual": "['', '\u00e9', '\u00e9']",
+          "passed": true
+        },
+        {
+          "args": "(['xa', 'Ax', 'xa', 'a'], 'a')",
+          "expected": "['xa', 'xa', 'a']",
+          "actual": "['xa', 'xa', 'a']",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((), '')",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(['a', 1], 'a')",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([], None)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([], '')",
+          "wrong": "['']",
+          "rejected": true
+        },
+        {
+          "args": "(['', '\u00e9', '\u00e9'], '')",
+          "wrong": "['\u00e9', '\u00e9']",
+          "rejected": true
+        },
+        {
+          "args": "(['xa', 'Ax', 'xa', 'a'], 'a')",
+          "wrong": "['a']",
+          "rejected": true
+        },
+        {
+          "args": "(['xa', 'Ax', 'xa', 'a'], 'a')",
+          "wrong": "['xa', 'a']",
+          "rejected": true
+        },
+        {
+          "args": "(['xa', 'Ax', 'xa', 'a'], 'a')",
+          "wrong": "('xa', 'xa', 'a')",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              "ba"
+            ],
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['ba']",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              "a"
+            ],
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['a']",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              "ab"
+            ],
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['ab']",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              "A"
+            ],
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[]",
+          "reference_passed": true,
+          "mutant": "['A']",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              "a",
+              "a"
+            ],
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['a', 'a']",
+          "reference_passed": true,
+          "mutant": "['a']",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              "b",
+              "a"
+            ],
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['a']",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "9": {
+      "entry": "rolling_max",
+      "hashes": {
+        "task.json": "edb391166fb5eead44a14509b3d7049fee9cf34b446914258072ce9d369beb9a",
+        "input_domain.py": "4d7b2e9564067e0eef429a42dac7280821172c6001164a9128e8ed6a45995de5",
+        "input_domain.md": "48c88495c51f0e469d2f38edb2be087f15355573e2811e5d1d2aa7e8a0128db0",
+        "reference.py": "cf329512184c4309317e4d15f0c1dfbde30b09fb9a21de0f21a8b578682e4034",
+        "tests.py": "2d0b12d76fbf15ef5356e8c9bdd081fa2da01d884931dd31d7bfb828c18a1589",
+        "human_contract.py": "cecc765edf52486d01b3e4fe537a947ca41722715ba86bf394ba4fb8d2fa557c"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, 3, 4],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[1, 2, 3, 4]",
+          "passed": true
+        },
+        {
+          "args": "([4, 3, 2, 1],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[4, 4, 4, 4]",
+          "passed": true
+        },
+        {
+          "args": "([3, 2, 3, 100, 3],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[3, 3, 3, 100, 100]",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([],)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([-4, -8, -2, -2, -3],)",
+          "expected": "[-4, -4, -2, -2, -2]",
+          "actual": "[-4, -4, -2, -2, -2]",
+          "passed": true
+        },
+        {
+          "args": "([1],)",
+          "expected": "[1]",
+          "actual": "[1]",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((),)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1.0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([],)",
+          "wrong": "[0]",
+          "rejected": true
+        },
+        {
+          "args": "([-4, -8, -2, -2, -3],)",
+          "wrong": "[0, 0, 0, 0, 0]",
+          "rejected": true
+        },
+        {
+          "args": "([-4, -8, -2, -2, -3],)",
+          "wrong": "[-4, -8, -2, -2, -3]",
+          "rejected": true
+        },
+        {
+          "args": "([1],)",
+          "wrong": "[True]",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 2]",
+          "reference_passed": true,
+          "mutant": "[1, 1]",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              2,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[2, 2]",
+          "reference_passed": true,
+          "mutant": "[2, 1]",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              -1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[-1]",
+          "reference_passed": true,
+          "mutant": "[0]",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              5
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[5]",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 2]",
+          "reference_passed": true,
+          "mutant": "[2, 2]",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              1,
+              -2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 1]",
+          "reference_passed": true,
+          "mutant": "[1, -2]",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "14": {
+      "entry": "all_prefixes",
+      "hashes": {
+        "task.json": "52e477782cf31eb74192dd5abb2cb5eaff9462fb7d5fd46fbe0a75e5eac610b7",
+        "input_domain.py": "3d40a3e329b3e14ab718106873281d1dbdd7173a7fa9c99bafda672ee5ff378f",
+        "input_domain.md": "0c56adb440143a8aa7d681d8f4e76064b3ddced2c249a6cb43262d39d65be606",
+        "reference.py": "4ae37b54a4fbf5999d677f7afbadcff954825cd4be4ec6e3bdd46c91a10eefea",
+        "tests.py": "ba2eafe35790201c68ebe0e8c53e72795304819859f42480111eb8a3e6aac94b",
+        "human_contract.py": "bab9418ce6c5acc999cdc1b1efba7f0b05218894adb1ec05372e5c7c7c08d3ce"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "('',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        },
+        {
+          "args": "('asdfgh',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "['a', 'as', 'asd', 'asdf', 'asdfg', 'asdfgh']",
+          "passed": true
+        },
+        {
+          "args": "('WWW',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "['W', 'WW', 'WWW']",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "('',)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "('\ud834\udd1ea',)",
+          "expected": "['\ud834\udd1e', '\ud834\udd1ea']",
+          "actual": "['\ud834\udd1e', '\ud834\udd1ea']",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(b'a',)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "('',)",
+          "wrong": "['']",
+          "rejected": true
+        },
+        {
+          "args": "('\ud834\udd1ea',)",
+          "wrong": "['', '\ud834\udd1e', '\ud834\udd1ea']",
+          "rejected": true
+        },
+        {
+          "args": "('\ud834\udd1ea',)",
+          "wrong": "['\ud834\udd1ea', '\ud834\udd1e']",
+          "rejected": true
+        },
+        {
+          "args": "('\ud834\udd1ea',)",
+          "wrong": "('\ud834\udd1e', '\ud834\udd1ea')",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            "ab"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['a', 'ab']",
+          "reference_passed": true,
+          "mutant": "['', 'a']",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            "ab"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['a', 'ab']",
+          "reference_passed": true,
+          "mutant": "['a']",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            "ab"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['a', 'ab']",
+          "reference_passed": true,
+          "mutant": "['ab', 'b']",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            "ab"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['a', 'ab']",
+          "reference_passed": true,
+          "mutant": "['ab', 'a']",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['a']",
+          "reference_passed": true,
+          "mutant": "['', 'a']",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            "A"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['A']",
+          "reference_passed": true,
+          "mutant": "['a']",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "16": {
+      "entry": "count_distinct_characters",
+      "hashes": {
+        "task.json": "05a04f744388c0fcacaff68fbd67c3309ec8539bbb5ede07a51019f843561d1e",
+        "input_domain.py": "c53e99bbabb2f2fdf2711b58e31d90a8d2da08d44f0e10961eb9923a00d714b2",
+        "input_domain.md": "f39304b8a6c6526c0fb5b9fe707695b5db23484f5d5c74cf81644c25cd57f45b",
+        "reference.py": "2b037e1549b1dd67c7c74cd09669953449296c059ea039a6e08bd73228240fb0",
+        "tests.py": "03bcda05c622426f8f345cfff8b43c3d725b50121fa1fcf4eaa063226952fe23",
+        "human_contract.py": "248a449fafb4dc45e42bfda78a870b7b37e030284a5741055fa2e79116b02be4"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "('',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "0",
+          "passed": true
+        },
+        {
+          "args": "('abcde',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "5",
+          "passed": true
+        },
+        {
+          "args": "('abcdecadeCADE',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "5",
+          "passed": true
+        },
+        {
+          "args": "('aaaaAAAAaaaa',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "1",
+          "passed": true
+        },
+        {
+          "args": "('Jerry jERRY JeRRRY',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "5",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "('',)",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "args": "('aA! 1!',)",
+          "expected": "4",
+          "actual": "4",
+          "passed": true
+        },
+        {
+          "args": "('\\x00\\x7fA',)",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "('\u00e9',)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "('',)",
+          "wrong": "False",
+          "rejected": true
+        },
+        {
+          "args": "('',)",
+          "wrong": "1",
+          "rejected": true
+        },
+        {
+          "args": "('aA! 1!',)",
+          "wrong": "3",
+          "rejected": true
+        },
+        {
+          "args": "('aA! 1!',)",
+          "wrong": "5",
+          "rejected": true
+        },
+        {
+          "args": "('\\x00\\x7fA',)",
+          "wrong": "2",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            "aA"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "1",
+          "reference_passed": true,
+          "mutant": "2",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            "aa"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "1",
+          "reference_passed": true,
+          "mutant": "2",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            "a1"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "2",
+          "reference_passed": true,
+          "mutant": "1",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            ""
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "0",
+          "reference_passed": true,
+          "mutant": "1",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            "aab"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "2",
+          "reference_passed": true,
+          "mutant": "1",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            "a b"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "3",
+          "reference_passed": true,
+          "mutant": "2",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "18": {
+      "entry": "how_many_times",
+      "hashes": {
+        "task.json": "8eac4f9240a43a35c4892861af370804b9d55f983e0f5de3e45fe111b8f81314",
+        "input_domain.py": "bbda5138488292a5c0906f6cfee94e444ea9d9e22c73fe72daee284314f5e8e2",
+        "input_domain.md": "1f5570e867e57ddc51c912e009747b78d51252d2c721dffa1a9e6335d9fc7f73",
+        "reference.py": "c8effec0bb8cd5dd97637a154c25c86a780271ca50869eac43461657852d7fcb",
+        "tests.py": "d4b98e55e29b8deffd51ffac34980ad97a8a58af0fe7c059d1bdd2e9e704befa",
+        "human_contract.py": "fb4e84fe13a847f8b8f18336409bd6bf9672356bca7600d063c834c03d29bcdb"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "('', 'x')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "0",
+          "passed": true
+        },
+        {
+          "args": "('xyxyxyx', 'x')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "4",
+          "passed": true
+        },
+        {
+          "args": "('cacacacac', 'cac')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "4",
+          "passed": true
+        },
+        {
+          "args": "('john doe', 'john')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "1",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "('', 'a')",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "args": "('aaa', 'aa')",
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "args": "('a', 'abc')",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "args": "('\u00e9\u00e9', '\u00e9')",
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "('a', '')",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None, 'a')",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "('a', 2)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "('', 'a')",
+          "wrong": "False",
+          "rejected": true
+        },
+        {
+          "args": "('', 'a')",
+          "wrong": "1",
+          "rejected": true
+        },
+        {
+          "args": "('aaa', 'aa')",
+          "wrong": "1",
+          "rejected": true
+        },
+        {
+          "args": "('aaa', 'aa')",
+          "wrong": "3",
+          "rejected": true
+        },
+        {
+          "args": "('a', 'abc')",
+          "wrong": "1",
+          "rejected": true
+        },
+        {
+          "args": "('\u00e9\u00e9', '\u00e9')",
+          "wrong": "1",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            "aaa",
+            "aa"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "2",
+          "reference_passed": true,
+          "mutant": "1",
+          "mutant_violations": [
+            12
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            "a",
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "1",
+          "reference_passed": true,
+          "mutant": "0",
+          "mutant_violations": [
+            12
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            "aa",
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "2",
+          "reference_passed": true,
+          "mutant": "1",
+          "mutant_violations": [
+            12
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            "A",
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "0",
+          "reference_passed": true,
+          "mutant": "1",
+          "mutant_violations": [
+            12
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            "xaa",
+            "aa"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "1",
+          "reference_passed": true,
+          "mutant": "0",
+          "mutant_violations": [
+            12
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            "ab",
+            "ab"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "1",
+          "reference_passed": true,
+          "mutant": "2",
+          "mutant_violations": [
+            12
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "26": {
+      "entry": "remove_duplicates",
+      "hashes": {
+        "task.json": "acf4923655babfc6074ed1f53387933002913be95f45da0eab90b5dc56670c49",
+        "input_domain.py": "6ed74adeb7ab323106ed0fb457a0159eeb2ff1235e4707db32e870568e17d10c",
+        "input_domain.md": "6ea54f241fbd07eaea9117c5f4554b0296788f161cbb9c4deb96a6b134d5a359",
+        "reference.py": "dcbc9be32294969d1174aef55f16861dbc5ef86e0a9ec9410fbc8cb0b29e231e",
+        "tests.py": "9dc8643fd6624acce2ded4975632272759122f0e3130f189f20f2c098a674fac",
+        "human_contract.py": "e1a7e8c402da1e9d73c40e431271fd3fbc0e3221930e94abd4784e38010e9144"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, 3, 4],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[1, 2, 3, 4]",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, 3, 2, 4, 3, 5],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[1, 4, 5]",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([],)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([9, 3, 9, 2, 2, 1],)",
+          "expected": "[3, 1]",
+          "actual": "[3, 1]",
+          "passed": true
+        },
+        {
+          "args": "([2, 2],)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((),)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1.0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([],)",
+          "wrong": "[1]",
+          "rejected": true
+        },
+        {
+          "args": "([9, 3, 9, 2, 2, 1],)",
+          "wrong": "[9, 3, 2, 1]",
+          "rejected": true
+        },
+        {
+          "args": "([9, 3, 9, 2, 2, 1],)",
+          "wrong": "[1, 3]",
+          "rejected": true
+        },
+        {
+          "args": "([9, 3, 9, 2, 2, 1],)",
+          "wrong": "[3, True]",
+          "rejected": true
+        },
+        {
+          "args": "([2, 2],)",
+          "wrong": "[2]",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              1,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[]",
+          "reference_passed": true,
+          "mutant": "[1]",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1]",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[]",
+          "reference_passed": true,
+          "mutant": "[1, 1, 1]",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              2,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[2, 1]",
+          "reference_passed": true,
+          "mutant": "[1, 2]",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[2]",
+          "reference_passed": true,
+          "mutant": "[1, 2, 1]",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              1,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[]",
+          "reference_passed": true,
+          "mutant": "[1, 1]",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "27": {
+      "entry": "flip_case",
+      "hashes": {
+        "task.json": "4367bb194d60ef202722d0ebd01be303377065856df1ecad46553dbb9e9a593f",
+        "input_domain.py": "8743a1e9d15ee9af0964d0175161686ad9f0165e8f7f539be3656b1c03e0ceac",
+        "input_domain.md": "e39ae5cafee2d56090edc9948cccf9dc7296f0d2217b8e8cc88266dcaadcff4b",
+        "reference.py": "ab44ade5dfd895d0175da58b78e38bcbb67a504233093bbad9ba2cd082afd534",
+        "tests.py": "5c94e6025ea23baeafb02b52aeba7dd0d527f4c6bc8250f1474e4ba70387507e",
+        "human_contract.py": "5335f73bdd1ca4cd07aea8d8c01b061079862d7acea2bddcb332468a307363f1"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "('',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "''",
+          "passed": true
+        },
+        {
+          "args": "('Hello!',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "'hELLO!'",
+          "passed": true
+        },
+        {
+          "args": "('These violent delights have violent ends',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "'tHESE VIOLENT DELIGHTS HAVE VIOLENT ENDS'",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "('',)",
+          "expected": "''",
+          "actual": "''",
+          "passed": true
+        },
+        {
+          "args": "('aZ-2!\\n',)",
+          "expected": "'Az-2!\\n'",
+          "actual": "'Az-2!\\n'",
+          "passed": true
+        },
+        {
+          "args": "('\\x00\\x7f',)",
+          "expected": "'\\x00\\x7f'",
+          "actual": "'\\x00\\x7f'",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "('\u00e9',)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(b'A',)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "('',)",
+          "wrong": "None",
+          "rejected": true
+        },
+        {
+          "args": "('aZ-2!\\n',)",
+          "wrong": "'az-2!\\n'",
+          "rejected": true
+        },
+        {
+          "args": "('aZ-2!\\n',)",
+          "wrong": "'Az-2!'",
+          "rejected": true
+        },
+        {
+          "args": "('\\x00\\x7f',)",
+          "wrong": "''",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            "A"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "'a'",
+          "reference_passed": true,
+          "mutant": "'A'",
+          "mutant_violations": [
+            22
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "'A'",
+          "reference_passed": true,
+          "mutant": "'a'",
+          "mutant_violations": [
+            22
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            "aB"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "'Ab'",
+          "reference_passed": true,
+          "mutant": "'AB'",
+          "mutant_violations": [
+            22
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            "ab"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "'AB'",
+          "reference_passed": true,
+          "mutant": "'Ab'",
+          "mutant_violations": [
+            22
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            "Ab"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "'aB'",
+          "reference_passed": true,
+          "mutant": "'ab'",
+          "mutant_violations": [
+            22
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            "ab"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "'AB'",
+          "reference_passed": true,
+          "mutant": "'BA'",
+          "mutant_violations": [
+            22
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "29": {
+      "entry": "filter_by_prefix",
+      "hashes": {
+        "task.json": "9f346ca9092cfd359139a849634075ce0fa9185846a4e23332fb4fb7097c89eb",
+        "input_domain.py": "ecea1b82937bc586f8737832fdaebb11b2b5fa9242de5e1b1167118b513ae73f",
+        "input_domain.md": "a35ac3436815e767db01f938bc6f24dc5e8f638c31bb915d8936a3d907b5e1e1",
+        "reference.py": "40eec799b140659eb0dc6f03e3d94aef83daac533064e3d2280b6986361a1b44",
+        "tests.py": "98a6715ea50741451a70222c6676b007728e3fc45f6d0ccd289fbc7eb1f2b15a",
+        "human_contract.py": "1ec79050286737aa9f17cfadce53496a434e05c80c6c8f6d8da1573ce9f3e5d2"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([], 'john')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        },
+        {
+          "args": "(['xxx', 'asd', 'xxy', 'john doe', 'xxxAAA', 'xxx'], 'xxx')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "['xxx', 'xxxAAA', 'xxx']",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([], 'z')",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "(['', 'a', 'a'], '')",
+          "expected": "['', 'a', 'a']",
+          "actual": "['', 'a', 'a']",
+          "passed": true
+        },
+        {
+          "args": "(['ba', 'a', 'Ab', 'ab', 'a'], 'a')",
+          "expected": "['a', 'ab', 'a']",
+          "actual": "['a', 'ab', 'a']",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((), '')",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(['a', 1], 'a')",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([], 1)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([], 'z')",
+          "wrong": "['z']",
+          "rejected": true
+        },
+        {
+          "args": "(['', 'a', 'a'], '')",
+          "wrong": "['a', 'a']",
+          "rejected": true
+        },
+        {
+          "args": "(['ba', 'a', 'Ab', 'ab', 'a'], 'a')",
+          "wrong": "['ba', 'a', 'ab', 'a']",
+          "rejected": true
+        },
+        {
+          "args": "(['ba', 'a', 'Ab', 'ab', 'a'], 'a')",
+          "wrong": "['ab', 'a']",
+          "rejected": true
+        },
+        {
+          "args": "(['ba', 'a', 'Ab', 'ab', 'a'], 'a')",
+          "wrong": "('a', 'ab', 'a')",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              "ba"
+            ],
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[]",
+          "reference_passed": true,
+          "mutant": "['ba']",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              "ab"
+            ],
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['ab']",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              "Ab"
+            ],
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[]",
+          "reference_passed": true,
+          "mutant": "['Ab']",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              "a"
+            ],
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['a']",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              "ab"
+            ],
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['ab']",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              "a",
+              "a"
+            ],
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "['a', 'a']",
+          "reference_passed": true,
+          "mutant": "['a']",
+          "mutant_violations": [
+            13
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "33": {
+      "entry": "sort_third",
+      "hashes": {
+        "task.json": "4fe3d351fd62e0505f339b41bc2fe8469c298919ccfcaed2e53886c2772cbfe1",
+        "input_domain.py": "53bf5d10da7fabadb21d32bf21cc44b069f36cf0a48943a3b260633034dd438d",
+        "input_domain.md": "a0555a1cb27a17484e6c8bd9a3c9e280cc66459cec955765c7a7b6f170bb6014",
+        "reference.py": "6e0a62ee92bad082c23fa2a4b56b0a462e40b6e2973170ef2f356b73450e9831",
+        "tests.py": "14ce96d8b387ed6836e3c68b38370eb5808fd5f18306b491bb063d019b8c9734",
+        "human_contract.py": "9fe2bbe39acd7885d7d22d6da215e7395a5f93b64eae0eeab19c48f824115c4f"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([1, 2, 3],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[1, 2, 3]",
+          "passed": true
+        },
+        {
+          "args": "([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[1, 3, -5, 2, -3, 3, 5, 0, 123, 9, -10]",
+          "passed": true
+        },
+        {
+          "args": "([5, 8, -12, 4, 23, 2, 3, 11, 12, -10],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[-10, 8, -12, 3, 23, 2, 4, 11, 12, 5]",
+          "passed": true
+        },
+        {
+          "args": "([5, 6, 3, 4, 8, 9, 2],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 6, 3, 4, 8, 9, 5]",
+          "passed": true
+        },
+        {
+          "args": "([5, 8, 3, 4, 6, 9, 2],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 8, 3, 4, 6, 9, 5]",
+          "passed": true
+        },
+        {
+          "args": "([5, 6, 9, 4, 8, 3, 2],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 6, 9, 4, 8, 3, 5]",
+          "passed": true
+        },
+        {
+          "args": "([5, 6, 3, 4, 8, 9, 2, 1],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 6, 3, 4, 8, 9, 5, 1]",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([],)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([9, -1, 4, 2, 0, 7, 2],)",
+          "expected": "[2, -1, 4, 2, 0, 7, 9]",
+          "actual": "[2, -1, 4, 2, 0, 7, 9]",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((),)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1.0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([],)",
+          "wrong": "()",
+          "rejected": true
+        },
+        {
+          "args": "([9, -1, 4, 2, 0, 7, 2],)",
+          "wrong": "[2, -1, 4, 9, 0, 7, 2]",
+          "rejected": true
+        },
+        {
+          "args": "([9, -1, 4, 2, 0, 7, 2],)",
+          "wrong": "[-1, 0, 2, 2, 4, 7, 9]",
+          "rejected": true
+        },
+        {
+          "args": "([9, -1, 4, 2, 0, 7, 2],)",
+          "wrong": "[2, -1, 4, 2, False, 7, 9]",
+          "rejected": true
+        },
+        {
+          "args": "([1, 2],)",
+          "wrong": "same input list object",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              1,
+              0,
+              0,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 0, 0, 2]",
+          "reference_passed": true,
+          "mutant": "[2, 0, 0, 1]",
+          "mutant_violations": [
+            23
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              0,
+              2,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[0, 2, 1]",
+          "reference_passed": true,
+          "mutant": "[0, 1, 2]",
+          "mutant_violations": [
+            23
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[0, 0, -1]",
+          "reference_passed": true,
+          "mutant": "[-1, 0, 0]",
+          "mutant_violations": [
+            23
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              2,
+              0,
+              0,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 0, 0, 2]",
+          "reference_passed": true,
+          "mutant": "[2, 0, 0, 1]",
+          "mutant_violations": [
+            23
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              1,
+              5
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 5]",
+          "reference_passed": true,
+          "mutant": "[1]",
+          "mutant_violations": [
+            23
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              2,
+              0,
+              0,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 0, 0, 2]",
+          "reference_passed": true,
+          "mutant": "[2, 0, 0, 1]",
+          "mutant_violations": [
+            23
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "34": {
+      "entry": "unique",
+      "hashes": {
+        "task.json": "e970382e90ba1540a10a4ba054bad6c83fe0363e690382eb48dd9e2bf71450c4",
+        "input_domain.py": "79bbdf788968168a16720bbc86ce91af122a741f0309d554ff6775f0d3df67f7",
+        "input_domain.md": "4ce393ac8a22e3c5e47055c316ea392791e23fa8a17076ea820cbf1799a4d7fe",
+        "reference.py": "550672bf253f76e3342d80555f394110b231096c2e4dd7a58114a06af4c6ca84",
+        "tests.py": "3c2b09a6d8c5d095373d32964196531564af0cebd55d90515179214e4c9a795c",
+        "human_contract.py": "bf99d0e64e6c9a843265e45616b69d15bc5cf5d4b288a906394d661e80c3765c"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([5, 3, 5, 2, 3, 3, 9, 0, 123],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[0, 2, 3, 5, 9, 123]",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([],)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([4, -1, 4, 0, -1],)",
+          "expected": "[-1, 0, 4]",
+          "actual": "[-1, 0, 4]",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((),)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1.0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([],)",
+          "wrong": "()",
+          "rejected": true
+        },
+        {
+          "args": "([4, -1, 4, 0, -1],)",
+          "wrong": "[4, -1, 0]",
+          "rejected": true
+        },
+        {
+          "args": "([4, -1, 4, 0, -1],)",
+          "wrong": "[-1, -1, 0, 4]",
+          "rejected": true
+        },
+        {
+          "args": "([4, -1, 4, 0, -1],)",
+          "wrong": "[-1, False, 4]",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              2,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 2]",
+          "reference_passed": true,
+          "mutant": "[2, 1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              1,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1]",
+          "reference_passed": true,
+          "mutant": "[1, 1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 2]",
+          "reference_passed": true,
+          "mutant": "[2, 1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              1,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1]",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1]",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              -2,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[-2, 1]",
+          "reference_passed": true,
+          "mutant": "[1, -2]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "37": {
+      "entry": "sort_even",
+      "hashes": {
+        "task.json": "c217f206f43c5c3f683a5f01012cbde1d3598278af474dcfc60d50dee6b5e2f0",
+        "input_domain.py": "07d186667035f917693b940ed7e35014eb3d653f2f4196bf49419f36bf98eb89",
+        "input_domain.md": "9177940a65c8e6cd3ba0564bf7b30833e2502adfac869dbb267a2c5af7442231",
+        "reference.py": "0e95ff4a87f163eeb473d1a07a91fe987e9cb9208cf6e46874179a46b2afad4c",
+        "tests.py": "1d8bfabf5d63c07f4c15c9ff8cee77a0f1ec2480d89c59f41b7bf82f09b615b8",
+        "human_contract.py": "0ad9125d91263a1a06eda45ea21f7b47559c20b23c9a20bef976a5257d2206ab"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([1, 2, 3],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[1, 2, 3]",
+          "passed": true
+        },
+        {
+          "args": "([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[-10, 3, -5, 2, -3, 3, 5, 0, 9, 1, 123]",
+          "passed": true
+        },
+        {
+          "args": "([5, 8, -12, 4, 23, 2, 3, 11, 12, -10],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[-12, 8, 3, 4, 5, 2, 12, 11, 23, -10]",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([],)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([5, 7, 2, 0, 2],)",
+          "expected": "[2, 7, 2, 0, 5]",
+          "actual": "[2, 7, 2, 0, 5]",
+          "passed": true
+        },
+        {
+          "args": "([3, 2],)",
+          "expected": "[3, 2]",
+          "actual": "[3, 2]",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((),)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1.0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([],)",
+          "wrong": "()",
+          "rejected": true
+        },
+        {
+          "args": "([5, 7, 2, 0, 2],)",
+          "wrong": "[0, 2, 2, 5, 7]",
+          "rejected": true
+        },
+        {
+          "args": "([5, 7, 2, 0, 2],)",
+          "wrong": "[2, 7, 2, False, 5]",
+          "rejected": true
+        },
+        {
+          "args": "([3, 2],)",
+          "wrong": "[2, 3]",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              0,
+              2,
+              0,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[0, 2, 0, 1]",
+          "reference_passed": true,
+          "mutant": "[0, 1, 0, 2]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 0, 2]",
+          "reference_passed": true,
+          "mutant": "[2, 0, 1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1]",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 0, 2]",
+          "reference_passed": true,
+          "mutant": "[1, 0, 1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              0,
+              2,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[0, 2, 1]",
+          "reference_passed": true,
+          "mutant": "[0, 1, 2]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              1,
+              0
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 0]",
+          "reference_passed": true,
+          "mutant": "[1, 0, 1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "43": {
+      "entry": "pairs_sum_to_zero",
+      "hashes": {
+        "task.json": "1e33899ba22440eb733dcf720456e55aa35ded2257abd8f52f8c093c58d81a08",
+        "input_domain.py": "7c4da7217258ec7bdd55b1991c51f22d9c887393528e9cdcd29322b9343c067b",
+        "input_domain.md": "2f0ebc0144c23d5c80a046baa0a2d25910c4ce61cca8c4c8cf8e0a6d1fa061b0",
+        "reference.py": "f430b840ebb6f28056770be1fa10e8bbfc7923fba0fcb9a918e48840b9d3b899",
+        "tests.py": "d5f1b5a7a4383617b57703199d311801eecaddf05c8cacd80c231a5a7fe01dca",
+        "human_contract.py": "ed0d55e5c79b7cc88de2612355cf365e84186d65c81ad9bc5cf9a7af05a378df"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([1, 3, 5, 0],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "([1, 3, -2, 1],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, 3, 7],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "([2, 4, -5, 3, 5, 7],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "([1],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "([-3, 9, -1, 3, 2, 30],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "([-3, 9, -1, 3, 2, 31],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "([-3, 9, -1, 4, 2, 30],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "([-3, 9, -1, 4, 2, 31],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([],)",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "args": "([0],)",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "args": "([0, 0],)",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "args": "([-8, 2, 1, 8],)",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((),)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1.0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([],)",
+          "wrong": "0",
+          "rejected": true
+        },
+        {
+          "args": "([0],)",
+          "wrong": "True",
+          "rejected": true
+        },
+        {
+          "args": "([0, 0],)",
+          "wrong": "False",
+          "rejected": true
+        },
+        {
+          "args": "([0, 0],)",
+          "wrong": "1",
+          "rejected": true
+        },
+        {
+          "args": "([-8, 2, 1, 8],)",
+          "wrong": "False",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              0
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "False",
+          "reference_passed": true,
+          "mutant": "True",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              1,
+              2,
+              -1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "True",
+          "reference_passed": true,
+          "mutant": "False",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              1,
+              -1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "True",
+          "reference_passed": true,
+          "mutant": "False",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              1,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "False",
+          "reference_passed": true,
+          "mutant": "True",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              0
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "False",
+          "reference_passed": true,
+          "mutant": "True",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              1,
+              -2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "False",
+          "reference_passed": true,
+          "mutant": "True",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "47": {
+      "entry": "median",
+      "hashes": {
+        "task.json": "6a17a317e152aaaecbb46712ca61c5b62b580a50eb3c875ce4bbb553e3971ba5",
+        "input_domain.py": "e7fef8ed37a051aa609cc57883900bdb16f871898d6f8723045ce774c316eb4e",
+        "input_domain.md": "01c6b8182519b4cf8324aae4f5535909848d5359994bfdd571abc2d4ffb6bd56",
+        "reference.py": "111de85e3b8f0d59327d83583b4ac685a9ad95b43ab105b291b8ac414671cac3",
+        "tests.py": "0fcef4712d25ce8dbb434b50a86931112359eb5bfd9ba91a4aaeb27e2cec5977",
+        "human_contract.py": "55c4bf3e58b1b3a97bf9e7922dbfbb37e178e3d849f2d986a56ef925294eef3c"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([3, 1, 2, 4, 5],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "3",
+          "passed": true
+        },
+        {
+          "args": "([-10, 4, 6, 1000, 10, 20],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "8.0",
+          "passed": true
+        },
+        {
+          "args": "([5],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "5",
+          "passed": true
+        },
+        {
+          "args": "([6, 5],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "5.5",
+          "passed": true
+        },
+        {
+          "args": "([8, 1, 3, 9, 9, 2, 7],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "7",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([3],)",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "args": "([-10, 4, 6, 1000, 10, 20],)",
+          "expected": "8.0",
+          "actual": "8.0",
+          "passed": true
+        },
+        {
+          "args": "([-3, 0],)",
+          "expected": "-1.5",
+          "actual": "-1.5",
+          "passed": true
+        },
+        {
+          "args": "([10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 ... 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000],)",
+          "expected": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 ... 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 ... 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "passed": true
+        },
+        {
+          "args": "([10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 ... 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000],)",
+          "expected": "0.0",
+          "actual": "0.0",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "([],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "((),)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1.0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([3],)",
+          "wrong": "3.0",
+          "rejected": true
+        },
+        {
+          "args": "([3],)",
+          "wrong": "True",
+          "rejected": true
+        },
+        {
+          "args": "([-10, 4, 6, 1000, 10, 20],)",
+          "wrong": "15.0",
+          "rejected": true
+        },
+        {
+          "args": "([-10, 4, 6, 1000, 10, 20],)",
+          "wrong": "8",
+          "rejected": true
+        },
+        {
+          "args": "([-3, 0],)",
+          "wrong": "-2.0",
+          "rejected": true
+        },
+        {
+          "args": "([10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 ... 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000],)",
+          "wrong": "None",
+          "rejected": true
+        },
+        {
+          "args": "([10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 ... 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000],)",
+          "wrong": "0",
+          "rejected": true
+        },
+        {
+          "args": "([10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 ... 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000],)",
+          "wrong": "1.0",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "2",
+          "reference_passed": true,
+          "mutant": "1",
+          "mutant_violations": [
+            29
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "1.5",
+          "reference_passed": true,
+          "mutant": "1",
+          "mutant_violations": [
+            29
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              1,
+              4
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "2.5",
+          "reference_passed": true,
+          "mutant": "2",
+          "mutant_violations": [
+            29
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "2",
+          "reference_passed": true,
+          "mutant": "1",
+          "mutant_violations": [
+            29
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "2.5",
+          "reference_passed": true,
+          "mutant": "3.5",
+          "mutant_violations": [
+            29
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              1,
+              2,
+              6
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "2",
+          "reference_passed": true,
+          "mutant": "3.0",
+          "mutant_violations": [
+            29
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": [
+        {
+          "call": "median([10**308, 10**308])",
+          "frozen_domain": true,
+          "pre": [
+            true
+          ],
+          "within_size_bound": true,
+          "finite_mean_representable": true,
+          "representable_midpoint_satisfies_post": true,
+          "canonical_exception": "OverflowError: int too large to convert to float",
+          "expected_diagnostic_reproduced": true
+        },
+        {
+          "call": "median([10**400, 10**400])",
+          "frozen_domain": true,
+          "pre": [
+            true
+          ],
+          "within_size_bound": true,
+          "finite_mean_representable": false,
+          "representable_midpoint_satisfies_post": null,
+          "canonical_exception": "OverflowError: int too large to convert to float",
+          "expected_diagnostic_reproduced": true
+        }
+      ]
+    },
+    "51": {
+      "entry": "remove_vowels",
+      "hashes": {
+        "task.json": "d749769bded422a3768b025fcd91af636aadf62f105ccef35565542726c4af77",
+        "input_domain.py": "cb8dd68039dc92d08ab2905131738cb6d9f7b31e64b63e9a47231420197697f6",
+        "input_domain.md": "2f29f64f86dcd461a15c3a8db5ce48ac340957d48af0060fe8483b790231e39c",
+        "reference.py": "62c2347019834a6d86a48b73c3a55534c48834d8360f44101d473a20ef014b15",
+        "tests.py": "94b33ec0374636babf7faf88f0dd18ed43fe3a19cd3a9985629d810e0bbb0103",
+        "human_contract.py": "81891d59c09bcfb12eecfb3402e8f6751ce33e9bbb379d7ebd8989365049b6ef"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "('',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "''",
+          "passed": true
+        },
+        {
+          "args": "('abcdef\\nghijklm',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "'bcdf\\nghjklm'",
+          "passed": true
+        },
+        {
+          "args": "('fedcba',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "'fdcb'",
+          "passed": true
+        },
+        {
+          "args": "('eeeee',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "''",
+          "passed": true
+        },
+        {
+          "args": "('acBAA',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "'cB'",
+          "passed": true
+        },
+        {
+          "args": "('EcBOO',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "'cB'",
+          "passed": true
+        },
+        {
+          "args": "('ybcd',)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "'ybcd'",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "('',)",
+          "expected": "''",
+          "actual": "''",
+          "passed": true
+        },
+        {
+          "args": "('AEiou',)",
+          "expected": "''",
+          "actual": "''",
+          "passed": true
+        },
+        {
+          "args": "('Yy\\nA!a',)",
+          "expected": "'Yy\\n!'",
+          "actual": "'Yy\\n!'",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "('\u00e9',)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "('',)",
+          "wrong": "[]",
+          "rejected": true
+        },
+        {
+          "args": "('AEiou',)",
+          "wrong": "'AE'",
+          "rejected": true
+        },
+        {
+          "args": "('Yy\\nA!a',)",
+          "wrong": "'Yy!'",
+          "rejected": true
+        },
+        {
+          "args": "('Yy\\nA!a',)",
+          "wrong": "'\\n!'",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            "A"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "''",
+          "reference_passed": true,
+          "mutant": "'A'",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            "y"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "'y'",
+          "reference_passed": true,
+          "mutant": "''",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            "b"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "'b'",
+          "reference_passed": true,
+          "mutant": "''",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            "u"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "''",
+          "reference_passed": true,
+          "mutant": "'u'",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            "b c"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "'b c'",
+          "reference_passed": true,
+          "mutant": "'bc'",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            "ba"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "'b'",
+          "reference_passed": true,
+          "mutant": "''",
+          "mutant_violations": [
+            16
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "54": {
+      "entry": "same_chars",
+      "hashes": {
+        "task.json": "14374ae1c14d0c241521cf1b47b9be48a0ec986779322576495fb6e34e040fe2",
+        "input_domain.py": "c16a6324b03224b8e8b52a590caaa6a84cbc238edca4c68f254305250d230a1f",
+        "input_domain.md": "b303783a38b23161a614ba47b2ecc47b19da337acf89eb3053c4beba5e3586b8",
+        "reference.py": "a932938d4da1e3b4b355a1d65d1fc7ea96db9ca959aab038cd94c1f3fe323f11",
+        "tests.py": "e61780036a40dec3b18d1c21caa95ad4bf32ac7c3598d564ec9e0ed291adbdac",
+        "human_contract.py": "9785aa5349f99a5e9482f5027a5cae35fe99d8b92505a790598c89a2a117409f"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "('eabcdzzzz', 'dddzzzzzzzddeddabc')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "('abcd', 'dddddddabc')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "('dddddddabc', 'abcd')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "('eabcd', 'dddddddabc')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "('abcd', 'dddddddabcf')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "('eabcdzzzz', 'dddzzzzzzzddddabc')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "('aabb', 'aaccc')",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "('', '')",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "args": "('a\u00e9\u00e9', '\u00e9aa')",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "args": "('aA', 'a')",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "args": "('\u00e9', 'e\u0301')",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "(None, '')",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "('', 0)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "('', '')",
+          "wrong": "False",
+          "rejected": true
+        },
+        {
+          "args": "('', '')",
+          "wrong": "1",
+          "rejected": true
+        },
+        {
+          "args": "('a\u00e9\u00e9', '\u00e9aa')",
+          "wrong": "False",
+          "rejected": true
+        },
+        {
+          "args": "('aA', 'a')",
+          "wrong": "True",
+          "rejected": true
+        },
+        {
+          "args": "('aA', 'a')",
+          "wrong": "0",
+          "rejected": true
+        },
+        {
+          "args": "('\u00e9', 'e\u0301')",
+          "wrong": "True",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            "a",
+            "aa"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "True",
+          "reference_passed": true,
+          "mutant": "False",
+          "mutant_violations": [
+            12
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            "a",
+            "ab"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "False",
+          "reference_passed": true,
+          "mutant": "True",
+          "mutant_violations": [
+            12
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            "a",
+            "A"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "False",
+          "reference_passed": true,
+          "mutant": "True",
+          "mutant_violations": [
+            12
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            "a",
+            "b"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "False",
+          "reference_passed": true,
+          "mutant": "True",
+          "mutant_violations": [
+            12
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            "a",
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "True",
+          "reference_passed": true,
+          "mutant": "False",
+          "mutant_violations": [
+            12
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            "ab",
+            "a"
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "False",
+          "reference_passed": true,
+          "mutant": "True",
+          "mutant_violations": [
+            12
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "57": {
+      "entry": "monotonic",
+      "hashes": {
+        "task.json": "97496c57b351d13176d12a63776b1373c0e95688aabf55b09dc3859a25589488",
+        "input_domain.py": "b375d15aaa44ad245bc6daa955a67c7ea1bb929bc125484c9633c2625d890e01",
+        "input_domain.md": "743faf5d563f54ff753a4dba05940cb13d232985620204c9de6035c7e885df1e",
+        "reference.py": "3ecc36acb2de33255523005cfee1ae694a21493120d87b6156b000c1906cd4af",
+        "tests.py": "42f07ba208e14b4b94226009ca0e4bd23be9b1f6ec61ca24cbf8307777d5ab84",
+        "human_contract.py": "6a1df8ae946a4afaaf2ca1fe1172f191eaff07e6a6ce26dea2f97434b92dd9db"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([1, 2, 4, 10],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, 4, 20],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "([1, 20, 4, 10],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "([4, 1, 0, -10],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "([4, 1, 1, 0],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, 3, 2, 5, 60],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "False",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, 3, 4, 5, 60],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        },
+        {
+          "args": "([9, 9, 9, 9],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "True",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([],)",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "args": "([3],)",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "args": "([4, 4, 1, 0],)",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "args": "([0, 1, 1],)",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "args": "([2, 1, 2],)",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((),)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1.0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([],)",
+          "wrong": "False",
+          "rejected": true
+        },
+        {
+          "args": "([],)",
+          "wrong": "1",
+          "rejected": true
+        },
+        {
+          "args": "([3],)",
+          "wrong": "False",
+          "rejected": true
+        },
+        {
+          "args": "([4, 4, 1, 0],)",
+          "wrong": "False",
+          "rejected": true
+        },
+        {
+          "args": "([0, 1, 1],)",
+          "wrong": "False",
+          "rejected": true
+        },
+        {
+          "args": "([2, 1, 2],)",
+          "wrong": "True",
+          "rejected": true
+        },
+        {
+          "args": "([2, 1, 2],)",
+          "wrong": "0",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              1,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "True",
+          "reference_passed": true,
+          "mutant": "False",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              2,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "True",
+          "reference_passed": true,
+          "mutant": "False",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              1,
+              3,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "False",
+          "reference_passed": true,
+          "mutant": "True",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "True",
+          "reference_passed": true,
+          "mutant": "False",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "False",
+          "reference_passed": true,
+          "mutant": "True",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "True",
+          "reference_passed": true,
+          "mutant": "False",
+          "mutant_violations": [
+            19
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "58": {
+      "entry": "common",
+      "hashes": {
+        "task.json": "dc9a3ad5d9e6f988f95433b169f46fa98691bab76a05aa85f30c0639a34d8ba4",
+        "input_domain.py": "0a0d9e3405b2e09fbd14a5e164711d9cc2d87786eacf334c21468542f33b894a",
+        "input_domain.md": "03debdad59f948c84eb4d504533cd98b590834c70c5a2be6f7b3f01a5e0523f0",
+        "reference.py": "70cd189eb3e3b357f1b78ec2580643d964c7add23e2ee77df3a5388244e74d13",
+        "tests.py": "74b2c332959067d0fc74e609c8ca4f40ec67fd5044b3d7c2daa0b090baa39ddb",
+        "human_contract.py": "89437c1d31d24539acfcfb67059257a8f2c1f49f4dfa32f19443640cdbb489b8"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[1, 5, 653]",
+          "passed": true
+        },
+        {
+          "args": "([5, 3, 2, 8], [3, 2])",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 3]",
+          "passed": true
+        },
+        {
+          "args": "([4, 3, 2, 8], [3, 2, 4])",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 3, 4]",
+          "passed": true
+        },
+        {
+          "args": "([4, 3, 2, 8], [])",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([], [2])",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([3, -1, 3, 2, 0], [0, 3, 3, -1])",
+          "expected": "[-1, 0, 3]",
+          "actual": "[-1, 0, 3]",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((), [])",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([], ())",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True], [])",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([], [1.0])",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([], [2])",
+          "wrong": "[2]",
+          "rejected": true
+        },
+        {
+          "args": "([3, -1, 3, 2, 0], [0, 3, 3, -1])",
+          "wrong": "[3, -1, 0]",
+          "rejected": true
+        },
+        {
+          "args": "([3, -1, 3, 2, 0], [0, 3, 3, -1])",
+          "wrong": "[-1, 0, 3, 3]",
+          "rejected": true
+        },
+        {
+          "args": "([3, -1, 3, 2, 0], [0, 3, 3, -1])",
+          "wrong": "[-1, False, 3]",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              1,
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1]",
+          "reference_passed": true,
+          "mutant": "[1, 1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 2]",
+          "reference_passed": true,
+          "mutant": "[2, 1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[]",
+          "reference_passed": true,
+          "mutant": "[1, 2]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              1,
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[2]",
+          "reference_passed": true,
+          "mutant": "[1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 2]",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 2]",
+          "reference_passed": true,
+          "mutant": "[2, 1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "62": {
+      "entry": "derivative",
+      "hashes": {
+        "task.json": "5a400c6a68cc5c36d2458831a7928353b5dd9fe809f597027a9819a7c3c808fa",
+        "input_domain.py": "5e9010a2237f2848b88675dcac439b41f5573dff7b0b812cb69d9440445eb2e8",
+        "input_domain.md": "8f8102b1744ab2966608fce719a8f6108498b62834ab3fda191f035082e4691a",
+        "reference.py": "c6c83b58f8cdbc64b8355ab036fa929d17d82ed4061d237af89e371185bd1cdf",
+        "tests.py": "eef11e6ee030a0822ac505aa1a423452e89d6318a14f108ab5ad5f6ec2f83b59",
+        "human_contract.py": "17504bf4088af0edfc9a0ca9de3967527b750f37e463445c543b0102550fa039"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([3, 1, 2, 4, 5],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[1, 4, 12, 20]",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, 3],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 6]",
+          "passed": true
+        },
+        {
+          "args": "([3, 2, 1],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 2]",
+          "passed": true
+        },
+        {
+          "args": "([3, 2, 1, 0, 4],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 2, 0, 16]",
+          "passed": true
+        },
+        {
+          "args": "([1],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([],)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([7],)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([8, 1, 0, -3, 0],)",
+          "expected": "[1, 0, -9, 0]",
+          "actual": "[1, 0, -9, 0]",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((),)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1.0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([],)",
+          "wrong": "[0]",
+          "rejected": true
+        },
+        {
+          "args": "([7],)",
+          "wrong": "[7]",
+          "rejected": true
+        },
+        {
+          "args": "([8, 1, 0, -3, 0],)",
+          "wrong": "[1, 0, -9]",
+          "rejected": true
+        },
+        {
+          "args": "([8, 1, 0, -3, 0],)",
+          "wrong": "[1, 0, -3, 0]",
+          "rejected": true
+        },
+        {
+          "args": "([8, 1, 0, -3, 0],)",
+          "wrong": "[True, 0, -9, 0]",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              5
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[]",
+          "reference_passed": true,
+          "mutant": "[0]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              0,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1]",
+          "reference_passed": true,
+          "mutant": "[2]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[0, 2]",
+          "reference_passed": true,
+          "mutant": "[0, 1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              0,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1]",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              1,
+              0
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[0]",
+          "reference_passed": true,
+          "mutant": "[1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 2]",
+          "reference_passed": true,
+          "mutant": "[2, 1]",
+          "mutant_violations": [
+            18
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "68": {
+      "entry": "pluck",
+      "hashes": {
+        "task.json": "40543980bd09988cc05f12fa7619b5fbf732b178439de8cd8d07640d7f754645",
+        "input_domain.py": "f6d47a7f6ebe96dbc6aa2fa75bdc10b4f0f6a43d7a6345c39d4ca867bd2739d6",
+        "input_domain.md": "ccb2b3ef2d984feb99f97af436480fb23de6ea0993b6a71bd9ddc7b499075457",
+        "reference.py": "7a3b497f3f868a8c1c9ec03b1c410fc0fce6b3723a3af7d6d421501b0caede50",
+        "tests.py": "8f2624115811f07ecb675918be9aaea53f60359057f761d4805b3de381dd9c0b",
+        "human_contract.py": "05cd3a333553c184afc9ac17929d17efc5691dbf846abe5dc811c6b8088318d8"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([4, 2, 3],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 1]",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, 3],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 1]",
+          "passed": true
+        },
+        {
+          "args": "([],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        },
+        {
+          "args": "([5, 0, 3, 0, 4, 2],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[0, 1]",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, 3, 0, 5, 3],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[0, 3]",
+          "passed": true
+        },
+        {
+          "args": "([5, 4, 8, 4, 8],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[4, 1]",
+          "passed": true
+        },
+        {
+          "args": "([7, 6, 7, 1],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[6, 1]",
+          "passed": true
+        },
+        {
+          "args": "([7, 9, 7, 1],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([],)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([7, 3, 5],)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([4, 0, 8, 0, 2],)",
+          "expected": "[0, 1]",
+          "actual": "[0, 1]",
+          "passed": true
+        },
+        {
+          "args": "([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ... 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],)",
+          "expected": "[2, 9999]",
+          "actual": "[2, 9999]",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([-1],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "((),)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1.0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([],)",
+          "wrong": "[0, 0]",
+          "rejected": true
+        },
+        {
+          "args": "([7, 3, 5],)",
+          "wrong": "None",
+          "rejected": true
+        },
+        {
+          "args": "([4, 0, 8, 0, 2],)",
+          "wrong": "[0, 3]",
+          "rejected": true
+        },
+        {
+          "args": "([4, 0, 8, 0, 2],)",
+          "wrong": "[4, 0]",
+          "rejected": true
+        },
+        {
+          "args": "([4, 0, 8, 0, 2],)",
+          "wrong": "[False, 1]",
+          "rejected": true
+        },
+        {
+          "args": "([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ... 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],)",
+          "wrong": "[2, 9998]",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              0,
+              0
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[0, 0]",
+          "reference_passed": true,
+          "mutant": "[0, 1]",
+          "mutant_violations": [
+            28
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[]",
+          "reference_passed": true,
+          "mutant": "[1, 0]",
+          "mutant_violations": [
+            28
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[2, 1]",
+          "reference_passed": true,
+          "mutant": "[1, 0]",
+          "mutant_violations": [
+            28
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[2, 1]",
+          "reference_passed": true,
+          "mutant": "[2, 0]",
+          "mutant_violations": [
+            28
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              0
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[0, 0]",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            28
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              2,
+              4
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[2, 0]",
+          "reference_passed": true,
+          "mutant": "[4, 1]",
+          "mutant_violations": [
+            28
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "87": {
+      "entry": "get_row",
+      "hashes": {
+        "task.json": "769d34a078045fca16c0247be7e202590cf5a8a1e1c14992aab5edcb661152ff",
+        "input_domain.py": "0bb6e8c1d016bbe83b02c16a91345b43bf08ab418b525866b8cce274805030b2",
+        "input_domain.md": "f2d81baf5b165012d47e2801dba47227165b83d482b4e08278a0c5c3a1ffb64c",
+        "reference.py": "7146ebf250307a2493d64b71c670e33ca8e49fab3d186a489d5630cd2651752e",
+        "tests.py": "9990342afece277e95b29b01ac6214e34db47f5bfd07b01cb208a8d3ae0966d6",
+        "human_contract.py": "92ebbbff2416be50d8afb7a3e231df1928444386e310b55e324c2002821bef02"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 1, 6], [1, 2, 3, 4, 5, 1]], 1)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]",
+          "passed": true
+        },
+        {
+          "args": "([[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6]], 2)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[(0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1)]",
+          "passed": true
+        },
+        {
+          "args": "([[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6], [1, 1, 3, 4, 5, 6], [1, 2, 1, 4, 5, 6], [1, 2, 3, 1, 5, 6], [1, 2, 3, 4, 1, 6], [1, 2, 3, 4, 5, 1]], 1)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[(0, 0), (1, 0), (2, 1), (2, 0), (3, 2), (3, 0), (4, 3), (4, 0), (5, 4), (5, 0), (6, 5), (6, 0)]",
+          "passed": true
+        },
+        {
+          "args": "([], 1)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        },
+        {
+          "args": "([[1]], 2)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        },
+        {
+          "args": "([[], [1], [1, 2, 3]], 3)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[(2, 2)]",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([], 1)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([[], [1, 2, 1], [1], []], 1)",
+          "expected": "[(1, 2), (1, 0), (2, 0)]",
+          "actual": "[(1, 2), (1, 0), (2, 0)]",
+          "passed": true
+        },
+        {
+          "args": "([[2], []], 3)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "(([],), 1)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([(1,)], 1)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([[False]], 1)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([], False)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([], 1)",
+          "wrong": "()",
+          "rejected": true
+        },
+        {
+          "args": "([[], [1, 2, 1], [1], []], 1)",
+          "wrong": "[(1, 0), (1, 2), (2, 0)]",
+          "rejected": true
+        },
+        {
+          "args": "([[], [1, 2, 1], [1], []], 1)",
+          "wrong": "[(2, 0), (1, 2), (1, 0)]",
+          "rejected": true
+        },
+        {
+          "args": "([[], [1, 2, 1], [1], []], 1)",
+          "wrong": "[[1, 2], [1, 0], [2, 0]]",
+          "rejected": true
+        },
+        {
+          "args": "([[], [1, 2, 1], [1], []], 1)",
+          "wrong": "[(True, 2), (1, 0), (2, 0)]",
+          "rejected": true
+        },
+        {
+          "args": "([[2], []], 3)",
+          "wrong": "[(0, 0)]",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              [
+                1,
+                1
+              ]
+            ],
+            1
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[(0, 1), (0, 0)]",
+          "reference_passed": true,
+          "mutant": "[(0, 0), (0, 1)]",
+          "mutant_violations": [
+            22
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ],
+            1
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[(1, 0)]",
+          "reference_passed": true,
+          "mutant": "[(0, 1)]",
+          "mutant_violations": [
+            22
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ],
+            1
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[(0, 0), (1, 0)]",
+          "reference_passed": true,
+          "mutant": "[(1, 0), (0, 0)]",
+          "mutant_violations": [
+            22
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              [
+                1,
+                1
+              ]
+            ],
+            1
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[(0, 1), (0, 0)]",
+          "reference_passed": true,
+          "mutant": "[(0, 0)]",
+          "mutant_violations": [
+            22
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              [],
+              [
+                1
+              ]
+            ],
+            1
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[(1, 0)]",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            22
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              [
+                1
+              ]
+            ],
+            1
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[(0, 0)]",
+          "reference_passed": true,
+          "mutant": "[]",
+          "mutant_violations": [
+            22
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "90": {
+      "entry": "next_smallest",
+      "hashes": {
+        "task.json": "5bd3a7f2090480da2a0f81b53ea6167aa150d839a5597645a55f9818c1f66f99",
+        "input_domain.py": "aa7ee1100adb408aebfc2e4b67bf7e189fc64d7f6f72b133c75440718d065322",
+        "input_domain.md": "4df75f8180e09e54695f897cbb4d7cb62c4e38a095f27d24bbc8c103f54b9a3c",
+        "reference.py": "dcc4ab1c19b487f77f19040f22a68005cd9b1bbd58d4766b34b5ee7bdfae1a83",
+        "tests.py": "bda4f00470a955e18de7db8012a486cd29b9090a417cb85ea9973ee54cdb25e2",
+        "human_contract.py": "9ab97903916c40785b9d19ad2b8381fb360e334a0c6b6a7b0b10737c694ab262"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([1, 2, 3, 4, 5],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "2",
+          "passed": true
+        },
+        {
+          "args": "([5, 1, 4, 3, 2],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "2",
+          "passed": true
+        },
+        {
+          "args": "([],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "None",
+          "passed": true
+        },
+        {
+          "args": "([1, 1],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "None",
+          "passed": true
+        },
+        {
+          "args": "([1, 1, 1, 1, 0],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "1",
+          "passed": true
+        },
+        {
+          "args": "([1, 1],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "None",
+          "passed": true
+        },
+        {
+          "args": "([-35, 34, 12, -45],)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "-35",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([],)",
+          "expected": "None",
+          "actual": "None",
+          "passed": true
+        },
+        {
+          "args": "([1, 1],)",
+          "expected": "None",
+          "actual": "None",
+          "passed": true
+        },
+        {
+          "args": "([-2, 1, -2, 5],)",
+          "expected": "1",
+          "actual": "1",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "((),)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1.0],)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "(None,)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([],)",
+          "wrong": "0",
+          "rejected": true
+        },
+        {
+          "args": "([1, 1],)",
+          "wrong": "1",
+          "rejected": true
+        },
+        {
+          "args": "([-2, 1, -2, 5],)",
+          "wrong": "-2",
+          "rejected": true
+        },
+        {
+          "args": "([-2, 1, -2, 5],)",
+          "wrong": "True",
+          "rejected": true
+        },
+        {
+          "args": "([-2, 1, -2, 5],)",
+          "wrong": "None",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              1,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "None",
+          "reference_passed": true,
+          "mutant": "1",
+          "mutant_violations": [
+            20
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "2",
+          "reference_passed": true,
+          "mutant": "1",
+          "mutant_violations": [
+            20
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              1,
+              2,
+              5,
+              9
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "2",
+          "reference_passed": true,
+          "mutant": "5",
+          "mutant_violations": [
+            20
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "None",
+          "reference_passed": true,
+          "mutant": "IndexError: list index out of range",
+          "mutant_violations": [],
+          "mutant_exception": "IndexError: list index out of range",
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              -1,
+              0
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "0",
+          "reference_passed": true,
+          "mutant": "None",
+          "mutant_violations": [
+            20
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              1,
+              1
+            ]
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "None",
+          "reference_passed": true,
+          "mutant": "ValueError: min() iterable argument is empty",
+          "mutant_violations": [],
+          "mutant_exception": "ValueError: min() iterable argument is empty",
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    },
+    "120": {
+      "entry": "maximum",
+      "hashes": {
+        "task.json": "e5f337a0df1746f2439ea0a38ee0b6ad453c7a767f1fa7af694353c545453869",
+        "input_domain.py": "ee0b260df0604cf69c60e0f9410c0c25c0eb37f4a4699cf8c2186d1a948b277c",
+        "input_domain.md": "d80d3077626f7025752be5645107ce171d81440885ec3013414aa5d0d8fe7ca5",
+        "reference.py": "5424d2a153c11dec0cee6e5fc51034d384d206c7e3e2cffb52ed118172f2bc7e",
+        "tests.py": "f5954ce8cc1385244c6c7182581d3f7d345db5f5deae12a10cf82554a7b2e2f3",
+        "human_contract.py": "7d0bc5ad5d85dd35ff4a5440c2d38a411b55773a1a35018c8b34bbfced56faf9"
+      },
+      "static": {
+        "module_compiles": true,
+        "pre_clauses": 1,
+        "post_clauses": 1,
+        "bounded_pre_clauses": 2,
+        "domain_ast_equal": true,
+        "domain_helpers_equal": true,
+        "helpers_resolve": true,
+        "required_annotations": true,
+        "same_parameters": true,
+        "signature_injected": true,
+        "bounds_match_task_json": true,
+        "prepended_bounds_only": true
+      },
+      "official": [
+        {
+          "args": "([-3, -4, 5], 3)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[-4, -3, 5]",
+          "passed": true
+        },
+        {
+          "args": "([4, -4, 4], 2)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[4, 4]",
+          "passed": true
+        },
+        {
+          "args": "([-3, 2, 1, 2, -1, -2, 1], 1)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2]",
+          "passed": true
+        },
+        {
+          "args": "([123, -123, 20, 0, 1, 2, -3], 3)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[2, 20, 123]",
+          "passed": true
+        },
+        {
+          "args": "([-123, 20, 0, 1, 2, -3], 4)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[0, 1, 2, 20]",
+          "passed": true
+        },
+        {
+          "args": "([5, 15, 0, 3, -13, -8, 0], 7)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[-13, -8, 0, 0, 3, 5, 15]",
+          "passed": true
+        },
+        {
+          "args": "([-1, 0, 2, 5, 3, -10], 2)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[3, 5]",
+          "passed": true
+        },
+        {
+          "args": "([1, 0, 5, -7], 1)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[5]",
+          "passed": true
+        },
+        {
+          "args": "([4, -4], 2)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[-4, 4]",
+          "passed": true
+        },
+        {
+          "args": "([-10, 10], 2)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[-10, 10]",
+          "passed": true
+        },
+        {
+          "args": "([1, 2, 3, -23, 243, -400, 0], 0)",
+          "kwargs": "{}",
+          "in_domain": true,
+          "pre": true,
+          "return": "[]",
+          "passed": true
+        }
+      ],
+      "edge": [
+        {
+          "args": "([8, -4], 0)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "args": "([4, -1, 4, 2], 3)",
+          "expected": "[2, 4, 4]",
+          "actual": "[2, 4, 4]",
+          "passed": true
+        },
+        {
+          "args": "([-1000, 1000, 0], 3)",
+          "expected": "[-1000, 0, 1000]",
+          "actual": "[-1000, 0, 1000]",
+          "passed": true
+        },
+        {
+          "args": "([-1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -10 ... 0, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, 1000], 1)",
+          "expected": "[1000]",
+          "actual": "[1000]",
+          "passed": true
+        }
+      ],
+      "illegal": [
+        {
+          "args": "([], 0)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1001], 1)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([-1001], 0)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([True], 1)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1], -1)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1], 2)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "([1], False)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        },
+        {
+          "args": "((1,), 1)",
+          "domain": false,
+          "pre": [
+            false
+          ],
+          "rejected": true
+        }
+      ],
+      "wrong": [
+        {
+          "args": "([8, -4], 0)",
+          "wrong": "[-4, 8]",
+          "rejected": true
+        },
+        {
+          "args": "([4, -1, 4, 2], 3)",
+          "wrong": "[4, 4, 2]",
+          "rejected": true
+        },
+        {
+          "args": "([4, -1, 4, 2], 3)",
+          "wrong": "[2, 4]",
+          "rejected": true
+        },
+        {
+          "args": "([-1000, 1000, 0], 3)",
+          "wrong": "[-1000, False, 1000]",
+          "rejected": true
+        },
+        {
+          "args": "([-1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -10 ... 0, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, -1000, 1000], 1)",
+          "wrong": "[-1000]",
+          "rejected": true
+        },
+        {
+          "args": "([1, 2], 1)",
+          "wrong": "overwrite arr with [99, 99] and return [99]",
+          "rejected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "m1",
+          "args": [
+            [
+              1
+            ],
+            0
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[]",
+          "reference_passed": true,
+          "mutant": "[1]",
+          "mutant_violations": [
+            17
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m2",
+          "args": [
+            [
+              1,
+              2
+            ],
+            1
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[2]",
+          "reference_passed": true,
+          "mutant": "[1]",
+          "mutant_violations": [
+            17
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m3",
+          "args": [
+            [
+              1,
+              2
+            ],
+            2
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[1, 2]",
+          "reference_passed": true,
+          "mutant": "[2, 1]",
+          "mutant_violations": [
+            17
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m4",
+          "args": [
+            [
+              1,
+              2
+            ],
+            1
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[2]",
+          "reference_passed": true,
+          "mutant": "[1, 2]",
+          "mutant_violations": [
+            17
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m5",
+          "args": [
+            [
+              2,
+              2
+            ],
+            2
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[2, 2]",
+          "reference_passed": true,
+          "mutant": "[2]",
+          "mutant_violations": [
+            17
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        },
+        {
+          "id": "m6",
+          "args": [
+            [
+              2,
+              1
+            ],
+            1
+          ],
+          "within_bound": true,
+          "in_domain": true,
+          "bounded_and_plain_composed": true,
+          "reference": "[2]",
+          "reference_passed": true,
+          "mutant": "[1]",
+          "mutant_violations": [
+            17
+          ],
+          "mutant_exception": null,
+          "mutant_contract_errors": [],
+          "discriminating": true
+        }
+      ],
+      "known_domain_exceptions": []
+    }
+  }
+}

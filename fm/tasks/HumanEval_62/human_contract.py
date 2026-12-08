@@ -1,0 +1,15 @@
+def _spec_int(x) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def _spec_int_list(value) -> bool:
+    return isinstance(value, list) and all(_spec_int(item) for item in value)
+
+
+def derivative(xs: list[int]) -> list[int]:
+    """Return derivative coefficients in ascending degree order.
+
+    pre: isinstance(xs, list) and all((_spec_int(x) for x in xs))
+    post: _spec_int_list(__return__) and len(__return__) == max(0, len(__old__.xs) - 1) and all(value == (j + 1) * __old__.xs[j + 1] for j, value in enumerate(__return__))
+    """
+    raise NotImplementedError

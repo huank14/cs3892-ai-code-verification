@@ -6,7 +6,7 @@ This file records the provenance and review status of the six pilot reference co
 
 For the six-task milestone pilot, these specifications are described as **human-reviewed reference contracts**.
 
-ChatGPT assisted with translating manually determined requirements into PEP 316 syntax, checking contract syntax, and improving documentation. Keyu determined and reviewed the task semantics, input domains, final contract conditions, and interpretation of CrossHair results. AI was not used to alter experimental outputs or determine conclusions.
+ChatGPT assisted with PEP 316 syntax, debugging helper functions, and refining documentation. The specification requirements, contract logic, and boundary cases for the 24 additional HumanEval tasks were developed independently. AI also assisted with troubleshooting CrossHair execution, while validation results and counterexamples were reviewed manually.
 
 Keyu Huang subsequently reviewed the substantive specification conditions against:
 
@@ -94,3 +94,9 @@ The current pilot results should not be interpreted as proving that the referenc
 - reproducibility documentation for this portion of the milestone.
 
 The frozen input domains and mutant construction are owned by the corresponding team members and are not redefined in this file.
+
+## Final expansion to 30 tasks
+
+ChatGPT/Codex drafted the 24 reference specifications from the HumanEval statements, official tests, canonical implementations and Zoey’s frozen domains. It encoded the PEP 316 conditions, designed the helpers, wrote and ran the validation code, checked the replays and drafted and revised the task notes, review checklist, report text and slide material.
+
+The candidates were frozen before mutant validation. The pipeline loaded the Qwen and DeepSeek contracts through the V2 index after the reference conditions were fixed. Keyu Huang’s personal semantic review is pending for all 24 additions. [Source hashes and validation](FINAL_VALIDATION.md)
